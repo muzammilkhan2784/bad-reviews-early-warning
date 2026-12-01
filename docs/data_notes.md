@@ -1,0 +1,38 @@
+# Data notes
+
+## Where the data is
+
+| What | Where |
+|---|---|
+| Raw files (5 departments + All_Beauty) | NYU Dataproc HDFS `/user/mp7654_nyu_edu/project/raw/<Dept>/` |
+| Clean Parquet (Table 1, reviews_clean) | NYU Dataproc HDFS `/user/mp7654_nyu_edu/project/clean/reviews/department=<Dept>/year=<YYYY>/` |
+| Small sample for the team | Shared Drive folder `BigData-Project/sample/` |
+
+Raw sizes on HDFS (gzipped JSON Lines): Beauty_and_Personal_Care 3.4 GB, Toys_and_Games 2.4 GB,
+Electronics 7.3 GB, Home_and_Kitchen 10.5 GB, Clothing_Shoes_and_Jewelry 10.4 GB. Total about 34 GB.
+
+## Cleaning results (pipeline/clean.py, run Nov 30, 2026 on NYU Dataproc)
+
+| Department | Raw reviews | Clean reviews | Dropped | Products | Matched to product info | 1-2 star share | Dates | Runtime |
+|---|---|---|---|---|---|---|---|---|
+| All_Beauty (practice) | 701,528 | 693,547 | 7,981 | 112,496 | 100% | 20.7% | 2000-11-01 to 2023-09-09 | 45 s |
+| Toys_and_Games | 16,260,406 | 16,061,332 | 199,074 | 889,856 | 100% | 14.7% | 1998-10-18 to 2023-09-13 | 11 min |
+| Beauty_and_Personal_Care | 23,911,390 | 23,632,807 | 278,583 | 1,028,126 | 100% | 17.2% | 2000-04-01 to 2023-09-13 | 16 min |
+| Electronics | 43,886,944 | 43,368,326 | 518,618 | 1,609,131 | 100% | 17.3% | 1996-11-18 to 2023-09-13 | 41 min |
+| Clothing_Shoes_and_Jewelry | 66,033,346 | 65,245,442 | 787,904 | 7,212,948 | 100% | 14.2% | 1998-07-11 to 2023-09-13 | 50 min |
+| Home_and_Kitchen | 67,409,944 | 66,600,981 | 808,963 | 3,730,628 | 100% | 15.7% | 1998-05-29 to 2023-09-13 | 60 min |
+| **5 departments total** | **217,502,030** | **214,908,888** | **2,593,142 (1.2%)** | **14,470,689** | **100%** | | | **about 3 hours** |
+
+What was dropped: reviews with empty text, a rating outside 1 to 5, a missing product ID, a date
+outside 1996 to 2023, or an exact duplicate (same user, product, time and text).
+
+## Things to know about the data
+
+- Timestamps are milliseconds since 1970. clean.py turns them into review_ts and review_date.
+- Use parent_asin for product-level work. asin is the size or colour variant.
+- main_category is not a reliable department label. Use department (the file name).
+- price comes in as a number, text or missing. clean.py keeps only the number; missing stays null.
+- There are no star-only ratings. Every review has text.
+- Bad reviews are a minority (14 to 17% are 1 to 2 stars), and true product-quality complaints are rarer still.
+- Clothing has many more products per review than the other departments (7.2M products for 65M reviews),
+  so most clothing products have very few reviews. Alert rules need a minimum review count.
