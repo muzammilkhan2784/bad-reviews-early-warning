@@ -36,3 +36,21 @@ outside 1996 to 2023, or an exact duplicate (same user, product, time and text).
 - Bad reviews are a minority (14 to 17% are 1 to 2 stars), and true product-quality complaints are rarer still.
 - Clothing has many more products per review than the other departments (7.2M products for 65M reviews),
   so most clothing products have very few reviews. Alert rules need a minimum review count.
+
+## Team sample (pipeline/sample.py, 0.3% of products, every review for each one)
+
+File: `reviews_sample.parquet` (153 MB) in the shared Drive folder `BigData-Project/sample/`.
+Same 21 columns as the full clean data. Open it with `pd.read_parquet("reviews_sample.parquet")`.
+
+| Department | Reviews | Products | 1-2 star share |
+|---|---|---|---|
+| Beauty_and_Personal_Care | 69,367 | 3,047 | 16.8% |
+| Clothing_Shoes_and_Jewelry | 206,512 | 21,532 | 14.4% |
+| Electronics | 106,108 | 4,798 | 17.6% |
+| Home_and_Kitchen | 159,598 | 11,208 | 15.7% |
+| Toys_and_Games | 48,787 | 2,735 | 17.2% |
+| All_Beauty (practice set) | 4,006 | 322 | 13.3% |
+| **Total** | **594,378** | | |
+
+Dates: 2000-01-02 to 2023-09-12. All_Beauty is the practice department; filter it out
+(`df[df.department != "All_Beauty"]`) when reporting results for the five main departments.
