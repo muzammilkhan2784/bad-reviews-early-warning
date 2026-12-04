@@ -39,8 +39,9 @@ outside 1996 to 2023, or an exact duplicate (same user, product, time and text).
 
 ## Team sample (pipeline/sample.py, 0.3% of products, every review for each one)
 
-File: `reviews_sample.parquet` (153 MB) in the shared Drive folder `BigData-Project/sample/`.
-Same 21 columns as the full clean data. Open it with `pd.read_parquet("reviews_sample.parquet")`.
+Files: folder `reviews_sample/` (22 pieces, part-00 to part-21, 92 MB) in the shared Drive folder `BigData-Project/sample/`.
+Download the whole folder (Drive gives a zip), unzip it, and read the folder as one table.
+Same 21 columns as the full clean data. Open it with `pd.read_parquet("reviews_sample")` (the folder name, not one file).
 
 | Department | Reviews | Products | 1-2 star share |
 |---|---|---|---|
