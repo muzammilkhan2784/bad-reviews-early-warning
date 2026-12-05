@@ -1,0 +1,501 @@
+department	kind	rank	term	bad_reviews	share_of_bad_reviews
+Beauty_and_Personal_Care	phrase	1	not worth	151615	0.0373
+Beauty_and_Personal_Care	phrase	2	not buy	137279	0.0338
+Beauty_and_Personal_Care	phrase	3	not work	131046	0.0323
+Beauty_and_Personal_Care	phrase	4	not recommend	104968	0.0258
+Beauty_and_Personal_Care	phrase	5	doesn't work	99806	0.0246
+Beauty_and_Personal_Care	phrase	6	don't waste	93940	0.0231
+Beauty_and_Personal_Care	phrase	7	don't buy	90993	0.0224
+Beauty_and_Personal_Care	phrase	8	didn't work	79267	0.0195
+Beauty_and_Personal_Care	phrase	9	not good	75473	0.0186
+Beauty_and_Personal_Care	phrase	10	not sure	66241	0.0163
+Beauty_and_Personal_Care	phrase	11	first time	56122	0.0138
+Beauty_and_Personal_Care	phrase	12	don't know	48473	0.0119
+Beauty_and_Personal_Care	phrase	13	poor quality	46981	0.0116
+Beauty_and_Personal_Care	phrase	14	stopped working	46162	0.0114
+Beauty_and_Personal_Care	phrase	15	not happy	38272	0.0094
+Beauty_and_Personal_Care	phrase	16	sensitive skin	37741	0.0093
+Beauty_and_Personal_Care	phrase	17	definitely not	35902	0.0088
+Beauty_and_Personal_Care	phrase	18	not purchase	32015	0.0079
+Beauty_and_Personal_Care	phrase	19	nail polish	28039	0.0069
+Beauty_and_Personal_Care	phrase	20	doesn't last	27995	0.0069
+Beauty_and_Personal_Care	phrase	21	not stay	25941	0.0064
+Beauty_and_Personal_Care	phrase	22	no longer	25748	0.0063
+Beauty_and_Personal_Care	phrase	23	no matter	25524	0.0063
+Beauty_and_Personal_Care	phrase	24	not impressed	24990	0.0062
+Beauty_and_Personal_Care	phrase	25	not last	24970	0.0061
+Beauty_and_Personal_Care	phrase	26	every time	23855	0.0059
+Beauty_and_Personal_Care	phrase	27	don't recommend	23512	0.0058
+Beauty_and_Personal_Care	phrase	28	last long	23483	0.0058
+Beauty_and_Personal_Care	phrase	29	wouldn't recommend	23206	0.0057
+Beauty_and_Personal_Care	phrase	30	good product	23145	0.0057
+Beauty_and_Personal_Care	phrase	31	not use	22559	0.0056
+Beauty_and_Personal_Care	phrase	32	not great	22352	0.0055
+Beauty_and_Personal_Care	phrase	33	first use	21767	0.0054
+Beauty_and_Personal_Care	phrase	34	buyer beware	20659	0.0051
+Beauty_and_Personal_Care	phrase	35	never buy	20362	0.0050
+Beauty_and_Personal_Care	phrase	36	thick hair	20112	0.0050
+Beauty_and_Personal_Care	phrase	37	don't think	20092	0.0049
+Beauty_and_Personal_Care	phrase	38	not waste	19248	0.0047
+Beauty_and_Personal_Care	phrase	39	long time	19193	0.0047
+Beauty_and_Personal_Care	phrase	40	not hold	18793	0.0046
+Beauty_and_Personal_Care	phrase	41	good quality	18638	0.0046
+Beauty_and_Personal_Care	phrase	42	no good	18564	0.0046
+Beauty_and_Personal_Care	phrase	43	something else	18306	0.0045
+Beauty_and_Personal_Care	phrase	44	can't use	17762	0.0044
+Beauty_and_Personal_Care	phrase	45	fell apart	17600	0.0043
+Beauty_and_Personal_Care	phrase	46	won't buy	17450	0.0043
+Beauty_and_Personal_Care	phrase	47	not smell	17401	0.0043
+Beauty_and_Personal_Care	phrase	48	can't return	17382	0.0043
+Beauty_and_Personal_Care	phrase	49	don't work	17096	0.0042
+Beauty_and_Personal_Care	phrase	50	second time	16828	0.0041
+Beauty_and_Personal_Care	word	1	hair	626854	0.1543
+Beauty_and_Personal_Care	word	2	work	453954	0.1118
+Beauty_and_Personal_Care	word	3	money	438520	0.1080
+Beauty_and_Personal_Care	word	4	good	434100	0.1069
+Beauty_and_Personal_Care	word	5	disappointed	320296	0.0789
+Beauty_and_Personal_Care	word	6	waste	295462	0.0727
+Beauty_and_Personal_Care	word	7	smell	266779	0.0657
+Beauty_and_Personal_Care	word	8	skin	261443	0.0644
+Beauty_and_Personal_Care	word	9	great	248756	0.0612
+Beauty_and_Personal_Care	word	10	first	238218	0.0586
+Beauty_and_Personal_Care	word	11	color	231746	0.0571
+Beauty_and_Personal_Care	word	12	bad	220457	0.0543
+Beauty_and_Personal_Care	word	13	quality	207649	0.0511
+Beauty_and_Personal_Care	word	14	tried	207586	0.0511
+Beauty_and_Personal_Care	word	15	star	199752	0.0492
+Beauty_and_Personal_Care	word	16	better	198280	0.0488
+Beauty_and_Personal_Care	word	17	recommend	191949	0.0473
+Beauty_and_Personal_Care	word	18	dry	190708	0.0470
+Beauty_and_Personal_Care	word	19	return	190384	0.0469
+Beauty_and_Personal_Care	word	20	worth	188922	0.0465
+Beauty_and_Personal_Care	word	21	now	186806	0.0460
+Beauty_and_Personal_Care	word	22	bottle	185241	0.0456
+Beauty_and_Personal_Care	word	23	smells	178441	0.0439
+Beauty_and_Personal_Care	word	24	came	176532	0.0435
+Beauty_and_Personal_Care	word	25	received	173412	0.0427
+Beauty_and_Personal_Care	word	26	nothing	168232	0.0414
+Beauty_and_Personal_Care	word	27	last	164148	0.0404
+Beauty_and_Personal_Care	word	28	long	163654	0.0403
+Beauty_and_Personal_Care	word	29	cheap	163216	0.0402
+Beauty_and_Personal_Care	word	30	look	162815	0.0401
+Beauty_and_Personal_Care	word	31	put	154885	0.0381
+Beauty_and_Personal_Care	word	32	face	154874	0.0381
+Beauty_and_Personal_Care	word	33	stars	153554	0.0378
+Beauty_and_Personal_Care	word	34	day	152232	0.0375
+Beauty_and_Personal_Care	word	35	try	151033	0.0372
+Beauty_and_Personal_Care	word	36	hard	150242	0.0370
+Beauty_and_Personal_Care	word	37	small	147211	0.0362
+Beauty_and_Personal_Care	word	38	scent	147073	0.0362
+Beauty_and_Personal_Care	word	39	thought	145088	0.0357
+Beauty_and_Personal_Care	word	40	horrible	142966	0.0352
+Beauty_and_Personal_Care	word	41	little	139970	0.0345
+Beauty_and_Personal_Care	word	42	different	139418	0.0343
+Beauty_and_Personal_Care	word	43	love	137639	0.0339
+Beauty_and_Personal_Care	word	44	reviews	137127	0.0338
+Beauty_and_Personal_Care	word	45	see	133513	0.0329
+Beauty_and_Personal_Care	word	46	terrible	131765	0.0324
+Beauty_and_Personal_Care	word	47	broke	130980	0.0322
+Beauty_and_Personal_Care	word	48	something	128680	0.0317
+Beauty_and_Personal_Care	word	49	price	127311	0.0313
+Beauty_and_Personal_Care	word	50	times	125016	0.0308
+Clothing_Shoes_and_Jewelry	phrase	1	poor quality	319517	0.0344
+Clothing_Shoes_and_Jewelry	phrase	2	not worth	249564	0.0269
+Clothing_Shoes_and_Jewelry	phrase	3	not buy	207473	0.0223
+Clothing_Shoes_and_Jewelry	phrase	4	not recommend	174888	0.0188
+Clothing_Shoes_and_Jewelry	phrase	5	not fit	150300	0.0162
+Clothing_Shoes_and_Jewelry	phrase	6	don't buy	149996	0.0161
+Clothing_Shoes_and_Jewelry	phrase	7	first time	137142	0.0148
+Clothing_Shoes_and_Jewelry	phrase	8	runs small	130367	0.0140
+Clothing_Shoes_and_Jewelry	phrase	9	not good	121989	0.0131
+Clothing_Shoes_and_Jewelry	phrase	10	don't waste	113629	0.0122
+Clothing_Shoes_and_Jewelry	phrase	11	not true	106711	0.0115
+Clothing_Shoes_and_Jewelry	phrase	12	fell apart	97280	0.0105
+Clothing_Shoes_and_Jewelry	phrase	13	year old	93078	0.0100
+Clothing_Shoes_and_Jewelry	phrase	14	not sure	90894	0.0098
+Clothing_Shoes_and_Jewelry	phrase	15	good quality	87390	0.0094
+Clothing_Shoes_and_Jewelry	phrase	16	cheap material	87335	0.0094
+Clothing_Shoes_and_Jewelry	phrase	17	not happy	84801	0.0091
+Clothing_Shoes_and_Jewelry	phrase	18	definitely not	84303	0.0091
+Clothing_Shoes_and_Jewelry	phrase	19	not comfortable	80074	0.0086
+Clothing_Shoes_and_Jewelry	phrase	20	falling apart	72733	0.0078
+Clothing_Shoes_and_Jewelry	phrase	21	didn't fit	71517	0.0077
+Clothing_Shoes_and_Jewelry	phrase	22	cheap looking	63924	0.0069
+Clothing_Shoes_and_Jewelry	phrase	23	low quality	62564	0.0067
+Clothing_Shoes_and_Jewelry	phrase	24	don't know	60992	0.0066
+Clothing_Shoes_and_Jewelry	phrase	25	bad quality	57615	0.0062
+Clothing_Shoes_and_Jewelry	phrase	26	run small	53910	0.0058
+Clothing_Shoes_and_Jewelry	phrase	27	thin material	53442	0.0058
+Clothing_Shoes_and_Jewelry	phrase	28	not work	52906	0.0057
+Clothing_Shoes_and_Jewelry	phrase	29	super cute	52007	0.0056
+Clothing_Shoes_and_Jewelry	phrase	30	doesn't fit	51623	0.0056
+Clothing_Shoes_and_Jewelry	phrase	31	not look	50987	0.0055
+Clothing_Shoes_and_Jewelry	phrase	32	not flattering	49913	0.0054
+Clothing_Shoes_and_Jewelry	phrase	33	wrong size	48057	0.0052
+Clothing_Shoes_and_Jewelry	phrase	34	no support	47510	0.0051
+Clothing_Shoes_and_Jewelry	phrase	35	size chart	46338	0.0050
+Clothing_Shoes_and_Jewelry	phrase	36	first day	45465	0.0049
+Clothing_Shoes_and_Jewelry	phrase	37	normally wear	44142	0.0047
+Clothing_Shoes_and_Jewelry	phrase	38	can't wear	43851	0.0047
+Clothing_Shoes_and_Jewelry	phrase	39	not great	42896	0.0046
+Clothing_Shoes_and_Jewelry	phrase	40	better quality	42273	0.0045
+Clothing_Shoes_and_Jewelry	phrase	41	not stay	41949	0.0045
+Clothing_Shoes_and_Jewelry	phrase	42	not purchase	41223	0.0044
+Clothing_Shoes_and_Jewelry	phrase	43	coming apart	40319	0.0043
+Clothing_Shoes_and_Jewelry	phrase	44	cheap quality	40232	0.0043
+Clothing_Shoes_and_Jewelry	phrase	45	buyer beware	39423	0.0042
+Clothing_Shoes_and_Jewelry	phrase	46	small not	39330	0.0042
+Clothing_Shoes_and_Jewelry	phrase	47	return window	38997	0.0042
+Clothing_Shoes_and_Jewelry	phrase	48	zipper broke	38679	0.0042
+Clothing_Shoes_and_Jewelry	phrase	49	looks cheap	38469	0.0041
+Clothing_Shoes_and_Jewelry	phrase	50	no longer	38411	0.0041
+Clothing_Shoes_and_Jewelry	word	1	small	1523786	0.1640
+Clothing_Shoes_and_Jewelry	word	2	size	1415227	0.1523
+Clothing_Shoes_and_Jewelry	word	3	fit	1338208	0.1440
+Clothing_Shoes_and_Jewelry	word	4	quality	1098242	0.1182
+Clothing_Shoes_and_Jewelry	word	5	wear	918496	0.0988
+Clothing_Shoes_and_Jewelry	word	6	cheap	837119	0.0901
+Clothing_Shoes_and_Jewelry	word	7	material	822601	0.0885
+Clothing_Shoes_and_Jewelry	word	8	ordered	782088	0.0841
+Clothing_Shoes_and_Jewelry	word	9	disappointed	752054	0.0809
+Clothing_Shoes_and_Jewelry	word	10	good	730714	0.0786
+Clothing_Shoes_and_Jewelry	word	11	return	640605	0.0689
+Clothing_Shoes_and_Jewelry	word	12	look	589914	0.0635
+Clothing_Shoes_and_Jewelry	word	13	big	561360	0.0604
+Clothing_Shoes_and_Jewelry	word	14	first	549352	0.0591
+Clothing_Shoes_and_Jewelry	word	15	money	536992	0.0578
+Clothing_Shoes_and_Jewelry	word	16	shoes	531048	0.0571
+Clothing_Shoes_and_Jewelry	word	17	looks	512183	0.0551
+Clothing_Shoes_and_Jewelry	word	18	large	475301	0.0511
+Clothing_Shoes_and_Jewelry	word	19	poor	469810	0.0505
+Clothing_Shoes_and_Jewelry	word	20	great	468907	0.0505
+Clothing_Shoes_and_Jewelry	word	21	cute	461302	0.0496
+Clothing_Shoes_and_Jewelry	word	22	returned	458230	0.0493
+Clothing_Shoes_and_Jewelry	word	23	thin	451531	0.0486
+Clothing_Shoes_and_Jewelry	word	24	color	441951	0.0476
+Clothing_Shoes_and_Jewelry	word	25	shirt	428616	0.0461
+Clothing_Shoes_and_Jewelry	word	26	star	427032	0.0459
+Clothing_Shoes_and_Jewelry	word	27	nice	426178	0.0459
+Clothing_Shoes_and_Jewelry	word	28	shoe	423612	0.0456
+Clothing_Shoes_and_Jewelry	word	29	tight	422771	0.0455
+Clothing_Shoes_and_Jewelry	word	30	fabric	420971	0.0453
+Clothing_Shoes_and_Jewelry	word	31	broke	405300	0.0436
+Clothing_Shoes_and_Jewelry	word	32	came	397114	0.0427
+Clothing_Shoes_and_Jewelry	word	33	stars	390441	0.0420
+Clothing_Shoes_and_Jewelry	word	34	wearing	379516	0.0408
+Clothing_Shoes_and_Jewelry	word	35	right	375988	0.0405
+Clothing_Shoes_and_Jewelry	word	36	see	375144	0.0404
+Clothing_Shoes_and_Jewelry	word	37	long	373999	0.0402
+Clothing_Shoes_and_Jewelry	word	38	comfortable	371080	0.0399
+Clothing_Shoes_and_Jewelry	word	39	bad	370559	0.0399
+Clothing_Shoes_and_Jewelry	word	40	pair	369792	0.0398
+Clothing_Shoes_and_Jewelry	word	41	picture	368190	0.0396
+Clothing_Shoes_and_Jewelry	word	42	expected	364663	0.0392
+Clothing_Shoes_and_Jewelry	word	43	work	357553	0.0385
+Clothing_Shoes_and_Jewelry	word	44	now	347564	0.0374
+Clothing_Shoes_and_Jewelry	word	45	top	341119	0.0367
+Clothing_Shoes_and_Jewelry	word	46	received	333132	0.0358
+Clothing_Shoes_and_Jewelry	word	47	order	324987	0.0350
+Clothing_Shoes_and_Jewelry	word	48	apart	322301	0.0347
+Clothing_Shoes_and_Jewelry	word	49	looking	321569	0.0346
+Clothing_Shoes_and_Jewelry	word	50	waste	316927	0.0341
+Electronics	phrase	1	not work	528039	0.0702
+Electronics	phrase	2	stopped working	372798	0.0496
+Electronics	phrase	3	not buy	297191	0.0395
+Electronics	phrase	4	doesn't work	292309	0.0389
+Electronics	phrase	5	not worth	236733	0.0315
+Electronics	phrase	6	didn't work	223180	0.0297
+Electronics	phrase	7	don't buy	205921	0.0274
+Electronics	phrase	8	not recommend	186976	0.0249
+Electronics	phrase	9	sound quality	166077	0.0221
+Electronics	phrase	10	not fit	156860	0.0209
+Electronics	phrase	11	don't waste	153132	0.0204
+Electronics	phrase	12	customer service	152018	0.0202
+Electronics	phrase	13	no longer	140396	0.0187
+Electronics	phrase	14	poor quality	123665	0.0164
+Electronics	phrase	15	not sure	106743	0.0142
+Electronics	phrase	16	battery life	101645	0.0135
+Electronics	phrase	17	not good	101426	0.0135
+Electronics	phrase	18	not working	93264	0.0124
+Electronics	phrase	19	worked great	92501	0.0123
+Electronics	phrase	20	don't know	86438	0.0115
+Electronics	phrase	21	every time	80722	0.0107
+Electronics	phrase	22	first time	73427	0.0098
+Electronics	phrase	23	worked fine	72376	0.0096
+Electronics	phrase	24	tech support	68318	0.0091
+Electronics	phrase	25	don't work	64040	0.0085
+Electronics	phrase	26	doesn't fit	63444	0.0084
+Electronics	phrase	27	no matter	63347	0.0084
+Electronics	phrase	28	not happy	62744	0.0083
+Electronics	phrase	29	return window	60937	0.0081
+Electronics	phrase	30	brand new	59673	0.0079
+Electronics	phrase	31	something else	56855	0.0076
+Electronics	phrase	32	not charge	56739	0.0075
+Electronics	phrase	33	quit working	54930	0.0073
+Electronics	phrase	34	buyer beware	54381	0.0072
+Electronics	phrase	35	not stay	52802	0.0070
+Electronics	phrase	36	stay away	52186	0.0069
+Electronics	phrase	37	buy another	51446	0.0068
+Electronics	phrase	38	stop working	51203	0.0068
+Electronics	phrase	39	never worked	50618	0.0067
+Electronics	phrase	40	works fine	49671	0.0066
+Electronics	phrase	41	customer support	49522	0.0066
+Electronics	phrase	42	year old	49200	0.0065
+Electronics	phrase	43	hard drive	47225	0.0063
+Electronics	phrase	44	not compatible	45681	0.0061
+Electronics	phrase	45	never buy	45392	0.0060
+Electronics	phrase	46	not purchase	44866	0.0060
+Electronics	phrase	47	works great	44243	0.0059
+Electronics	phrase	48	sd card	44007	0.0059
+Electronics	phrase	49	not hold	43121	0.0057
+Electronics	phrase	50	screen protector	42855	0.0057
+Electronics	word	1	work	1679607	0.2234
+Electronics	word	2	good	934733	0.1243
+Electronics	word	3	quality	786904	0.1047
+Electronics	word	4	money	779960	0.1037
+Electronics	word	5	working	771627	0.1026
+Electronics	word	6	now	730121	0.0971
+Electronics	word	7	months	705090	0.0938
+Electronics	word	8	great	681368	0.0906
+Electronics	word	9	worked	648768	0.0863
+Electronics	word	10	first	620659	0.0825
+Electronics	word	11	return	588675	0.0783
+Electronics	word	12	sound	562834	0.0749
+Electronics	word	13	tried	534580	0.0711
+Electronics	word	14	works	508800	0.0677
+Electronics	word	15	waste	484478	0.0644
+Electronics	word	16	new	477481	0.0635
+Electronics	word	17	stopped	476321	0.0634
+Electronics	word	18	better	475558	0.0633
+Electronics	word	19	bad	470450	0.0626
+Electronics	word	20	star	464001	0.0617
+Electronics	word	21	amazon	456730	0.0607
+Electronics	word	22	disappointed	446708	0.0594
+Electronics	word	23	fit	444781	0.0592
+Electronics	word	24	phone	431977	0.0575
+Electronics	word	25	another	426362	0.0567
+Electronics	word	26	case	416829	0.0554
+Electronics	word	27	screen	415946	0.0553
+Electronics	word	28	charge	401176	0.0534
+Electronics	word	29	right	392249	0.0522
+Electronics	word	30	battery	386168	0.0514
+Electronics	word	31	last	379439	0.0505
+Electronics	word	32	device	373443	0.0497
+Electronics	word	33	thing	370270	0.0492
+Electronics	word	34	recommend	367356	0.0489
+Electronics	word	35	cheap	365126	0.0486
+Electronics	word	36	poor	362842	0.0483
+Electronics	word	37	problem	356419	0.0474
+Electronics	word	38	fine	355239	0.0472
+Electronics	word	39	broke	355160	0.0472
+Electronics	word	40	camera	351463	0.0467
+Electronics	word	41	days	351236	0.0467
+Electronics	word	42	day	349499	0.0465
+Electronics	word	43	worth	335656	0.0446
+Electronics	word	44	something	330091	0.0439
+Electronics	word	45	different	326544	0.0434
+Electronics	word	46	returned	324365	0.0431
+Electronics	word	47	support	321601	0.0428
+Electronics	word	48	need	317831	0.0423
+Electronics	word	49	see	317352	0.0422
+Electronics	word	50	power	315075	0.0419
+Home_and_Kitchen	phrase	1	not worth	450365	0.0432
+Home_and_Kitchen	phrase	2	not buy	385150	0.0369
+Home_and_Kitchen	phrase	3	not recommend	304130	0.0292
+Home_and_Kitchen	phrase	4	poor quality	284624	0.0273
+Home_and_Kitchen	phrase	5	don't buy	257459	0.0247
+Home_and_Kitchen	phrase	6	not work	250278	0.0240
+Home_and_Kitchen	phrase	7	stopped working	246343	0.0236
+Home_and_Kitchen	phrase	8	don't waste	228250	0.0219
+Home_and_Kitchen	phrase	9	doesn't work	178880	0.0172
+Home_and_Kitchen	phrase	10	first time	154175	0.0148
+Home_and_Kitchen	phrase	11	not fit	147117	0.0141
+Home_and_Kitchen	phrase	12	not good	135607	0.0130
+Home_and_Kitchen	phrase	13	not sure	128156	0.0123
+Home_and_Kitchen	phrase	14	customer service	121031	0.0116
+Home_and_Kitchen	phrase	15	didn't work	118602	0.0114
+Home_and_Kitchen	phrase	16	not happy	110236	0.0106
+Home_and_Kitchen	phrase	17	no longer	104967	0.0101
+Home_and_Kitchen	phrase	18	put together	91585	0.0088
+Home_and_Kitchen	phrase	19	definitely not	90382	0.0087
+Home_and_Kitchen	phrase	20	not stay	87983	0.0084
+Home_and_Kitchen	phrase	21	don't know	87016	0.0083
+Home_and_Kitchen	phrase	22	every time	82884	0.0079
+Home_and_Kitchen	phrase	23	first use	77713	0.0075
+Home_and_Kitchen	phrase	24	not sturdy	77345	0.0074
+Home_and_Kitchen	phrase	25	worked great	74483	0.0071
+Home_and_Kitchen	phrase	26	not purchase	74441	0.0071
+Home_and_Kitchen	phrase	27	arrived broken	72578	0.0070
+Home_and_Kitchen	phrase	28	fell apart	72142	0.0069
+Home_and_Kitchen	phrase	29	good quality	68774	0.0066
+Home_and_Kitchen	phrase	30	not hold	68288	0.0065
+Home_and_Kitchen	phrase	31	return window	67501	0.0065
+Home_and_Kitchen	phrase	32	no matter	64364	0.0062
+Home_and_Kitchen	phrase	33	buyer beware	63484	0.0061
+Home_and_Kitchen	phrase	34	low quality	61972	0.0059
+Home_and_Kitchen	phrase	35	something else	58917	0.0056
+Home_and_Kitchen	phrase	36	better quality	56717	0.0054
+Home_and_Kitchen	phrase	37	doesn't fit	56319	0.0054
+Home_and_Kitchen	phrase	38	not come	53794	0.0052
+Home_and_Kitchen	phrase	39	cheap plastic	52733	0.0051
+Home_and_Kitchen	phrase	40	year old	52273	0.0050
+Home_and_Kitchen	phrase	41	stainless steel	51131	0.0049
+Home_and_Kitchen	phrase	42	not waste	50241	0.0048
+Home_and_Kitchen	phrase	43	coffee maker	49925	0.0048
+Home_and_Kitchen	phrase	44	wouldn't recommend	49725	0.0048
+Home_and_Kitchen	phrase	45	cheap looking	49286	0.0047
+Home_and_Kitchen	phrase	46	don't recommend	47952	0.0046
+Home_and_Kitchen	phrase	47	came broken	47909	0.0046
+Home_and_Kitchen	phrase	48	not great	47827	0.0046
+Home_and_Kitchen	phrase	49	last long	47422	0.0045
+Home_and_Kitchen	phrase	50	falling apart	46286	0.0044
+Home_and_Kitchen	word	1	money	1074431	0.1030
+Home_and_Kitchen	word	2	quality	1011021	0.0969
+Home_and_Kitchen	word	3	good	956711	0.0917
+Home_and_Kitchen	word	4	disappointed	938708	0.0900
+Home_and_Kitchen	word	5	work	934199	0.0896
+Home_and_Kitchen	word	6	first	803607	0.0771
+Home_and_Kitchen	word	7	cheap	785133	0.0753
+Home_and_Kitchen	word	8	return	765934	0.0734
+Home_and_Kitchen	word	9	now	702393	0.0674
+Home_and_Kitchen	word	10	great	688848	0.0661
+Home_and_Kitchen	word	11	small	684753	0.0657
+Home_and_Kitchen	word	12	waste	668261	0.0641
+Home_and_Kitchen	word	13	months	636988	0.0611
+Home_and_Kitchen	word	14	put	634409	0.0608
+Home_and_Kitchen	word	15	came	585889	0.0562
+Home_and_Kitchen	word	16	broke	569991	0.0547
+Home_and_Kitchen	word	17	worth	564967	0.0542
+Home_and_Kitchen	word	18	recommend	511002	0.0490
+Home_and_Kitchen	word	19	broken	497362	0.0477
+Home_and_Kitchen	word	20	poor	490917	0.0471
+Home_and_Kitchen	word	21	looks	486521	0.0467
+Home_and_Kitchen	word	22	plastic	482148	0.0462
+Home_and_Kitchen	word	23	better	480213	0.0460
+Home_and_Kitchen	word	24	star	478417	0.0459
+Home_and_Kitchen	word	25	fit	471161	0.0452
+Home_and_Kitchen	word	26	box	465967	0.0447
+Home_and_Kitchen	word	27	look	453905	0.0435
+Home_and_Kitchen	word	28	received	439604	0.0422
+Home_and_Kitchen	word	29	bad	437858	0.0420
+Home_and_Kitchen	word	30	working	433649	0.0416
+Home_and_Kitchen	word	31	nice	432436	0.0415
+Home_and_Kitchen	word	32	water	421792	0.0404
+Home_and_Kitchen	word	33	tried	418690	0.0401
+Home_and_Kitchen	word	34	top	410349	0.0393
+Home_and_Kitchen	word	35	returned	406398	0.0390
+Home_and_Kitchen	word	36	size	403717	0.0387
+Home_and_Kitchen	word	37	price	399767	0.0383
+Home_and_Kitchen	word	38	last	396667	0.0380
+Home_and_Kitchen	word	39	thing	394424	0.0378
+Home_and_Kitchen	word	40	worked	391836	0.0376
+Home_and_Kitchen	word	41	thin	388464	0.0372
+Home_and_Kitchen	word	42	little	384370	0.0369
+Home_and_Kitchen	word	43	arrived	382606	0.0367
+Home_and_Kitchen	word	44	ordered	380913	0.0365
+Home_and_Kitchen	word	45	something	375546	0.0360
+Home_and_Kitchen	word	46	see	374539	0.0359
+Home_and_Kitchen	word	47	stars	373673	0.0358
+Home_and_Kitchen	word	48	right	372987	0.0358
+Home_and_Kitchen	word	49	enough	371323	0.0356
+Home_and_Kitchen	word	50	hard	369176	0.0354
+Toys_and_Games	phrase	1	not worth	132476	0.0560
+Toys_and_Games	phrase	2	year old	103662	0.0439
+Toys_and_Games	phrase	3	not buy	80683	0.0341
+Toys_and_Games	phrase	4	poor quality	68161	0.0288
+Toys_and_Games	phrase	5	not work	64773	0.0274
+Toys_and_Games	phrase	6	not recommend	58960	0.0249
+Toys_and_Games	phrase	7	don't waste	56198	0.0238
+Toys_and_Games	phrase	8	don't buy	56176	0.0238
+Toys_and_Games	phrase	9	doesn't work	47262	0.0200
+Toys_and_Games	phrase	10	didn't work	40772	0.0172
+Toys_and_Games	phrase	11	stopped working	36832	0.0156
+Toys_and_Games	phrase	12	missing pieces	29898	0.0126
+Toys_and_Games	phrase	13	put together	28164	0.0119
+Toys_and_Games	phrase	14	first time	27605	0.0117
+Toys_and_Games	phrase	15	not good	26267	0.0111
+Toys_and_Games	phrase	16	not sure	24131	0.0102
+Toys_and_Games	phrase	17	not happy	23184	0.0098
+Toys_and_Games	phrase	18	definitely not	21625	0.0091
+Toys_and_Games	phrase	19	not stay	21561	0.0091
+Toys_and_Games	phrase	20	fell apart	20091	0.0085
+Toys_and_Games	phrase	21	broke within	19881	0.0084
+Toys_and_Games	phrase	22	christmas gift	19440	0.0082
+Toys_and_Games	phrase	23	not fit	19394	0.0082
+Toys_and_Games	phrase	24	first day	17700	0.0075
+Toys_and_Games	phrase	25	yr old	16227	0.0069
+Toys_and_Games	phrase	26	not come	16053	0.0068
+Toys_and_Games	phrase	27	cheap plastic	15975	0.0068
+Toys_and_Games	phrase	28	don't know	15710	0.0066
+Toys_and_Games	phrase	29	no longer	15475	0.0065
+Toys_and_Games	phrase	30	good quality	14433	0.0061
+Toys_and_Games	phrase	31	not purchase	14255	0.0060
+Toys_and_Games	phrase	32	dollar store	14025	0.0059
+Toys_and_Games	phrase	33	not hold	13970	0.0059
+Toys_and_Games	phrase	34	low quality	13712	0.0058
+Toys_and_Games	phrase	35	not durable	13627	0.0058
+Toys_and_Games	phrase	36	missing parts	13394	0.0057
+Toys_and_Games	phrase	37	customer service	13274	0.0056
+Toys_and_Games	phrase	38	within minutes	12965	0.0055
+Toys_and_Games	phrase	39	stay together	12793	0.0054
+Toys_and_Games	phrase	40	buyer beware	12637	0.0053
+Toys_and_Games	phrase	41	better quality	12616	0.0053
+Toys_and_Games	phrase	42	return window	12253	0.0052
+Toys_and_Games	phrase	43	something else	12154	0.0051
+Toys_and_Games	phrase	44	don't work	12135	0.0051
+Toys_and_Games	phrase	45	right away	12062	0.0051
+Toys_and_Games	phrase	46	new batteries	11953	0.0051
+Toys_and_Games	phrase	47	not waste	11882	0.0050
+Toys_and_Games	phrase	48	every time	11770	0.0050
+Toys_and_Games	phrase	49	falling apart	11733	0.0050
+Toys_and_Games	phrase	50	arrived broken	11640	0.0049
+Toys_and_Games	word	1	money	279124	0.1181
+Toys_and_Games	word	2	disappointed	272920	0.1154
+Toys_and_Games	word	3	work	230971	0.0977
+Toys_and_Games	word	4	quality	230612	0.0976
+Toys_and_Games	word	5	box	183881	0.0778
+Toys_and_Games	word	6	small	178590	0.0755
+Toys_and_Games	word	7	cheap	175775	0.0744
+Toys_and_Games	word	8	good	172522	0.0730
+Toys_and_Games	word	9	pieces	172362	0.0729
+Toys_and_Games	word	10	waste	167029	0.0707
+Toys_and_Games	word	11	worth	161991	0.0685
+Toys_and_Games	word	12	broke	159928	0.0677
+Toys_and_Games	word	13	came	159452	0.0674
+Toys_and_Games	word	14	old	158090	0.0669
+Toys_and_Games	word	15	first	158054	0.0669
+Toys_and_Games	word	16	toy	145425	0.0615
+Toys_and_Games	word	17	put	132225	0.0559
+Toys_and_Games	word	18	great	131077	0.0554
+Toys_and_Games	word	19	return	130060	0.0550
+Toys_and_Games	word	20	missing	128180	0.0542
+Toys_and_Games	word	21	year	127329	0.0539
+Toys_and_Games	word	22	together	124801	0.0528
+Toys_and_Games	word	23	kids	121364	0.0513
+Toys_and_Games	word	24	gift	119073	0.0504
+Toys_and_Games	word	25	broken	117317	0.0496
+Toys_and_Games	word	26	son	117065	0.0495
+Toys_and_Games	word	27	star	116923	0.0495
+Toys_and_Games	word	28	little	114813	0.0486
+Toys_and_Games	word	29	plastic	112830	0.0477
+Toys_and_Games	word	30	received	112544	0.0476
+Toys_and_Games	word	31	poor	111233	0.0471
+Toys_and_Games	word	32	now	109687	0.0464
+Toys_and_Games	word	33	play	106220	0.0449
+Toys_and_Games	word	34	price	103178	0.0436
+Toys_and_Games	word	35	recommend	100358	0.0425
+Toys_and_Games	word	36	day	98958	0.0419
+Toys_and_Games	word	37	daughter	95083	0.0402
+Toys_and_Games	word	38	hard	95020	0.0402
+Toys_and_Games	word	39	better	93814	0.0397
+Toys_and_Games	word	40	cute	93072	0.0394
+Toys_and_Games	word	41	christmas	92737	0.0392
+Toys_and_Games	word	42	bad	91841	0.0388
+Toys_and_Games	word	43	stars	91751	0.0388
+Toys_and_Games	word	44	piece	90299	0.0382
+Toys_and_Games	word	45	apart	89279	0.0378
+Toys_and_Games	word	46	set	85842	0.0363
+Toys_and_Games	word	47	thought	84632	0.0358
+Toys_and_Games	word	48	right	83850	0.0355
+Toys_and_Games	word	49	thing	82783	0.0350
+Toys_and_Games	word	50	opened	82127	0.0347

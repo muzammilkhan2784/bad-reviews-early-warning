@@ -1,0 +1,20 @@
+Raw gzipped JSON (per department):
+128.1 M  128.1 M  /user/mp7654_nyu_edu/project/raw/All_Beauty
+3.4 G    3.4 G    /user/mp7654_nyu_edu/project/raw/Beauty_and_Personal_Care
+10.4 G   10.4 G   /user/mp7654_nyu_edu/project/raw/Clothing_Shoes_and_Jewelry
+7.3 G    7.3 G    /user/mp7654_nyu_edu/project/raw/Electronics
+10.5 G   10.5 G   /user/mp7654_nyu_edu/project/raw/Home_and_Kitchen
+2.4 G    2.4 G    /user/mp7654_nyu_edu/project/raw/Toys_and_Games
+
+Clean Parquet (per department):
+0        0        /user/mp7654_nyu_edu/project/clean/reviews/_SUCCESS
+176.8 M  176.8 M  /user/mp7654_nyu_edu/project/clean/reviews/department=All_Beauty
+6.0 G    6.0 G    /user/mp7654_nyu_edu/project/clean/reviews/department=Beauty_and_Personal_Care
+15.4 G   15.4 G   /user/mp7654_nyu_edu/project/clean/reviews/department=Clothing_Shoes_and_Jewelry
+12.6 G   12.6 G   /user/mp7654_nyu_edu/project/clean/reviews/department=Electronics
+17.4 G   17.4 G   /user/mp7654_nyu_edu/project/clean/reviews/department=Home_and_Kitchen
+4.1 G    4.1 G    /user/mp7654_nyu_edu/project/clean/reviews/department=Toys_and_Games
+
+Totals:
+34.1 G  34.1 G  /user/mp7654_nyu_edu/project/raw
+55.7 G  55.7 G  /user/mp7654_nyu_edu/project/clean/reviews

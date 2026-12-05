@@ -1,0 +1,12 @@
+RESULT 1. raw JSON, Toys_and_Games: 118.4 seconds
+RESULT    Toys_and_Games: reviews=16,260,406 bad=2,399,039 avg=4.211
+RESULT 2. Parquet, Toys_and_Games: 17.6 seconds
+RESULT    Toys_and_Games: reviews=16,061,332 bad=2,364,010 avg=4.212
+RESULT 3. Parquet, all 5 departments: 95.5 seconds
+RESULT    Beauty_and_Personal_Care: reviews=23,632,807 bad=4,061,828 avg=4.113
+RESULT    Clothing_Shoes_and_Jewelry: reviews=65,245,442 bad=9,294,165 avg=4.18
+RESULT    Electronics: reviews=43,368,326 bad=7,518,641 avg=4.1
+RESULT    Home_and_Kitchen: reviews=66,600,981 bad=10,428,688 avg=4.176
+RESULT    Toys_and_Games: reviews=16,061,332 bad=2,364,010 avg=4.212
+RESULT Parquet is 7x faster than raw JSON for Toys_and_Games
+RESULT All 5 departments on Parquet took 95.5s vs 118.4s for one department on JSON

@@ -67,6 +67,9 @@ Dates: 2000-01-02 to 2023-09-12. All_Beauty is the practice department; filter i
 Bad reviews per department: Home_and_Kitchen 10,428,688; Clothing_Shoes_and_Jewelry 9,294,165;
 Electronics 7,518,641; Beauty_and_Personal_Care 4,061,828; Toys_and_Games 2,364,010.
 
+Full output: `docs/results/top_words.tsv`. Readable version with starting keyword lists for the
+complaint classifier: `docs/word_lists.md` (also in Drive `BigData-Project/results/`).
+
 ## Speed test: raw JSON vs Parquet (pipeline/speed_test.py, Dec 4, 2026)
 
 Question asked each time: reviews, 1-2 star reviews and average rating per department.
@@ -83,3 +86,32 @@ Question asked each time: reviews, 1-2 star reviews and average rating per depar
   Parquet is many column files, so all cores work at once and only the rating column is read.
 - The raw JSON count is a little higher (16,260,406 vs 16,061,332) because it still has the
   empty and duplicate reviews that cleaning removed.
+
+Chart: `docs/charts/full_speed_test.png`. Raw output: `docs/results/speed_test.txt`.
+
+## Storage sizes on HDFS (hdfs dfs -du, Dec 4, 2026)
+
+| Department | Raw gzipped JSON | Clean Parquet |
+|---|---|---|
+| Home_and_Kitchen | 10.5 GB | 17.4 GB |
+| Clothing_Shoes_and_Jewelry | 10.4 GB | 15.4 GB |
+| Electronics | 7.3 GB | 12.6 GB |
+| Beauty_and_Personal_Care | 3.4 GB | 6.0 GB |
+| Toys_and_Games | 2.4 GB | 4.1 GB |
+| All_Beauty (practice) | 128 MB | 177 MB |
+| **Total** | **34.1 GB** | **55.7 GB** |
+
+The clean Parquet is about 1.6x **bigger** than the raw files, not smaller. Parquet was chosen for speed,
+not size. Why it is bigger:
+
+- The raw files use gzip, which squeezes text hard. Spark's Parquet uses snappy by default, which is
+  faster to read but compresses less.
+- The join copies the product columns (product_title, store, main_category, price) onto every review
+  instead of storing them once per product.
+- New columns were added: review_id (a 64-character code), review_ts, review_date, year, month,
+  is_negative, text_len and trust_score. review_id is random-looking, so it hardly compresses.
+
+If space mattered, we could write with zstd or gzip compression, keep product details in a separate
+table, and use a shorter review_id. None of this is needed for the project: we have 1.4 TB free.
+
+Chart: `docs/charts/full_storage_size.png`. Raw output: `docs/results/sizes.txt`.
