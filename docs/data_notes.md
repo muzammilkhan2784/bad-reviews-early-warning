@@ -55,3 +55,31 @@ Same 21 columns as the full clean data. Open it with `pd.read_parquet("reviews_s
 
 Dates: 2000-01-02 to 2023-09-12. All_Beauty is the practice department; filter it out
 (`df[df.department != "All_Beauty"]`) when reporting results for the five main departments.
+
+## MapReduce word count (mapreduce/, run Dec 4, 2026 on NYU Dataproc)
+
+| Step | Result |
+|---|---|
+| Spark export of 1-2 star reviews (5 departments) | 33,667,332 bad reviews, about 19 min |
+| Hadoop Streaming word + phrase count (20 reducers) | 293 seconds |
+| Output | top 50 words and top 50 two-word phrases per department, with the share of bad reviews that mention each (`top_words.tsv`) |
+
+Bad reviews per department: Home_and_Kitchen 10,428,688; Clothing_Shoes_and_Jewelry 9,294,165;
+Electronics 7,518,641; Beauty_and_Personal_Care 4,061,828; Toys_and_Games 2,364,010.
+
+## Speed test: raw JSON vs Parquet (pipeline/speed_test.py, Dec 4, 2026)
+
+Question asked each time: reviews, 1-2 star reviews and average rating per department.
+
+| Test | Data | Time |
+|---|---|---|
+| 1. Raw gzipped JSON | Toys_and_Games (16.3M reviews) | 118.4 s |
+| 2. Clean Parquet | Toys_and_Games (16.1M reviews) | 17.6 s |
+| 3. Clean Parquet | All 5 departments (214.9M reviews) | 95.5 s |
+
+- Parquet is about 7x faster than raw JSON on the same department.
+- Parquet answers for all five departments (13x more reviews) faster than raw JSON answers for one.
+- Why: a .jsonl.gz file cannot be split, so one CPU core must unzip and parse the whole file.
+  Parquet is many column files, so all cores work at once and only the rating column is read.
+- The raw JSON count is a little higher (16,260,406 vs 16,061,332) because it still has the
+  empty and duplicate reviews that cleaning removed.
