@@ -33,16 +33,29 @@ One row per review, already joined to its product.
 
 ## Table 2: reviews_labeled (Tanisha)
 
-Joins to Table 1 on review_id.
+Joins to Table 1 on review_id. **Only 1 to 2 star reviews** (is_negative = true, about 34M rows),
+not all 215M. A review that is not in this table counts as complaint_type = none.
 
 | Column | Meaning |
 |---|---|
 | review_id | Same ID as Table 1 |
-| complaint_type | defect, safety, fake, expired, shipping, packaging, price, fit, other, none |
+| complaint_type | defect, safety, fake, expired, shipping, packaging, price, fit, not_as_described, other |
 | owner | vendor or amazon (who should fix it) |
 | failure_days | Days until it failed, if the review says so |
 | failure_bucket | dead_on_arrival, early, durability, wear_out, unknown |
 | failed_part | e.g. battery, handle, zipper |
+
+Labeling rules (agreed Dec 6):
+
+- **defect** means something physically broke, stopped working or is missing (pump broke,
+  dryer died, zipper split, missing pieces). An electric device that "didn't work" is a defect.
+- **"Didn't work for me"** about a cream, shampoo or similar (the product did nothing, or did not
+  suit the person's hair or skin) is **other**, not defect.
+- **not_as_described** (owner vendor): the item is different from the listing (looks different,
+  wrong colour or material, not compatible, much smaller than pictured).
+- If a review fits more than one type, pick the most serious:
+  safety > defect > fake > expired > not_as_described > fit > packaging > shipping > price > other.
+- Reviews that only say the person is unhappy ("not worth it", "don't buy") are **other**.
 
 ## Table 3: product_daily (Quincy)
 
@@ -75,4 +88,7 @@ One row per flagged product.
 
 - Tanisha: start from the raw review file. You only need text and rating.
 - Quincy: treat every review with is_negative = true as a problem for now. Switch to complaint_type when Table 2 exists.
+  Table 2 only has 1 to 2 star reviews, so left-join it to Table 1 and treat missing rows as none.
+  Count a review as a problem when complaint_type is anything except other or price (or missing).
+  n_reviews_30d still counts every review from Table 1.
 - Rohit: use made-up rows with these column names, then swap in the real tables.
