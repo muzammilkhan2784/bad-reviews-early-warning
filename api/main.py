@@ -156,3 +156,24 @@ def live_feed(request: Request, limit: Limit = 50):
     except ConnectionFailure:
         return {"status": "unavailable", "run": None, "alerts": []}
     return {"status": "replaying" if info else "waiting", "run": info, "alerts": entries}
+
+
+@app.get("/api/products/{parent_asin}/similar-complaints")
+def similar_complaints(parent_asin: str, data: Dataset, limit: Annotated[int, Query(ge=1, le=50)] = 8):
+    from pymilvus.exceptions import MilvusException
+
+    from vector.search import evidence_for_product, milvus
+
+    db, active = data
+    snapshot = active["snapshot"]
+    if not db.products.find_one({"snapshot": snapshot, "parent_asin": parent_asin}):
+        raise HTTPException(404, "Product not found in the imported results")
+    index = db.vector_indexes.find_one({"_id": snapshot})
+    if index is None:
+        return {"status": "not_indexed", "complaints": []}
+    try:
+        with milvus() as client:
+            evidence = evidence_for_product(db, client, snapshot, index, parent_asin, limit)
+    except MilvusException as exc:
+        raise HTTPException(503, "The complaint search is temporarily unavailable") from exc
+    return {"status": "ready", "complaints": evidence}

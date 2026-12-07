@@ -202,9 +202,26 @@ function Product() {
             <p className="recommendation">{card.recommendation}</p>
           </div> : <p className="empty">No action card has been imported for this product.</p>}
         </Panel>
+        {history.length > 0 && <SimilarComplaints asin={asin} />}
       </>;
     }}</LoadState>
   </>;
+}
+
+function SimilarComplaints({ asin }) {
+  const evidence = useApi(`/products/${encodeURIComponent(asin)}/similar-complaints?limit=5`, 12000);
+  return <Panel title="Similar complaints" description="Review excerpts ranked by similarity to that product’s main issue.">
+    <LoadState result={evidence}>{({ status, complaints }) => {
+      if (status === 'not_indexed') return <p className="empty">The vector index is still being prepared or has yet to be imported.</p>;
+      if (!complaints.length) return <p className="empty">No matching complaints were found.</p>;
+      return <ul className="evidence-list">
+        {complaints.map((item) => <li key={item.review_id}>
+          <strong>{item.title || pretty(item.complaint_type)}</strong>
+          <p>{item.text}</p>
+        </li>)}
+      </ul>;
+    }}</LoadState>
+  </Panel>;
 }
 
 function Live() {
