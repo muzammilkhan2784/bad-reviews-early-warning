@@ -1,0 +1,8 @@
+measure,median,p10,p90
+extra_bad_reviews_per_product,1.565,0.704,2.355
+bad_reviews_avoided_per_product,0.516,0.211,0.957
+unhappy_buyers_avoided_per_product,9.24,3.513,19.888
+returns_avoided_per_product,4.565,1.689,10.191
+money_saved_per_product,47.068,18.184,105.361
+flagged_products_per_year,12000.0,9333.333,14666.667
+money_saved_per_year_5_departments,554340.277,211862.113,1291143.922
