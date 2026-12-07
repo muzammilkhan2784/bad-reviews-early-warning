@@ -20,8 +20,15 @@ Amazon Reviews 2023 (McAuley Lab, UCSD): https://amazon-reviews-2023.github.io/
 Five departments: Electronics, Home_and_Kitchen, Clothing_Shoes_and_Jewelry,
 Toys_and_Games, Beauty_and_Personal_Care. All_Beauty is the small practice set.
 
-No data is stored in this repo. Raw and clean data live on the NYU Dataproc
-cluster (HDFS). A small sample is on the team's shared Drive.
+Raw and clean data live on the NYU Dataproc cluster (HDFS). A small sample is
+on the team's shared Drive.
+
+The repo holds only small files:
+
+- `classify/hand_labels.xlsx`: the 300 hand-labelled reviews (review text and
+  our labels), used to test the classifier.
+- `classify/results/` and `docs/results/`: summary CSVs (counts, metrics,
+  action cards).
 
 ## Folders
 
