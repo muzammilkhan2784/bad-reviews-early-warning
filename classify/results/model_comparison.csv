@@ -1,0 +1,13 @@
+reviews,method,accuracy,macro_f1,quality_precision,quality_recall,quality_f1,n
+"test rows, random (headline)",A word lists,0.474,0.318,0.757,0.483,0.589,135
+"test rows, random (headline)",B model (weak labels),0.481,0.406,0.725,0.5,0.592,135
+"test rows, random (headline)","C model (hand labels, CV)",0.422,0.176,0.643,0.466,0.54,135
+"test rows, random (headline)",D hybrid,0.496,0.321,0.762,0.552,0.64,135
+"test rows, all",A word lists,0.495,0.502,0.745,0.487,0.589,200
+"test rows, all",B model (weak labels),0.43,0.35,0.698,0.474,0.565,200
+"test rows, all","C model (hand labels, CV)",0.36,0.149,0.581,0.462,0.514,200
+"test rows, all",D hybrid,0.51,0.506,0.75,0.538,0.627,200
+"tune rows, all (rules were tuned on these)",A word lists,0.81,0.794,0.947,0.947,0.947,100
+"tune rows, all (rules were tuned on these)",B model (weak labels),0.55,0.383,0.821,0.605,0.697,100
+"tune rows, all (rules were tuned on these)","C model (hand labels, CV)",0.33,0.124,0.531,0.447,0.486,100
+"tune rows, all (rules were tuned on these)",D hybrid,0.8,0.788,0.923,0.947,0.935,100

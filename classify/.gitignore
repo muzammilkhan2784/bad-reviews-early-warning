@@ -1,0 +1,8 @@
+reviews_sample/
+reviews_labeled/
+action_cards/
+models/
+__pycache__/
+spark-warehouse/
+metastore_db/
+*.log

@@ -1,0 +1,11 @@
+complaint_type,owner,n,pct
+other,,42606,45.5
+defect,vendor,27912,29.8
+fit,vendor,9930,10.6
+not_as_described,vendor,7918,8.5
+shipping,amazon,1586,1.7
+safety,vendor,1424,1.5
+price,vendor,1009,1.1
+fake,vendor,744,0.8
+packaging,amazon,213,0.2
+expired,vendor,210,0.2
