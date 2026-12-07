@@ -30,7 +30,10 @@ async def lifespan(app):
             yield
 
 
-app = FastAPI(title="Before the Bad Reviews Pile Up", lifespan=lifespan)
+app = FastAPI(
+    title="Before the Bad Reviews Pile Up", lifespan=lifespan,
+    docs_url="/api/docs", redoc_url="/api/redoc", openapi_url="/api/openapi.json",
+)
 
 
 @app.exception_handler(ConnectionFailure)

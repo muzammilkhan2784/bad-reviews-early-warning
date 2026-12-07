@@ -1,0 +1,104 @@
+name: bad-reviews-dashboard
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: api/Dockerfile
+    target: backend
+  environment:
+    MONGO_URI: mongodb://mongo:27017
+    MONGO_DB: bad_reviews_dashboard
+    LIVE_MONGO_URI: ${LIVE_MONGO_URI:-}
+    LIVE_MONGO_DB: ${LIVE_MONGO_DB:-bad_reviews}
+    MILVUS_URI: http://milvus:19530
+  volumes:
+    - ./data:/data
+
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - dashboard_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
+
+  milvus:
+    image: milvusdb/milvus:v2.5.27
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus_data:/var/lib/milvus
+      - ./vector/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9091/healthz"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 20
+
+  seed:
+    <<: *backend
+    command: ["/bin/sh", "-ec", "python -m api.import_results --demo --if-empty && python -m api.recalls --seed-demo --if-ready"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  vector-index:
+    image: bad-reviews-dashboard-embedding
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: embedding
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB: bad_reviews_dashboard
+      MILVUS_URI: http://milvus:19530
+      MINILM_MODEL_PATH: ${MINILM_MODEL_PATH:-}
+      HF_HOME: /models
+      HF_HUB_DISABLE_XET: "1"
+    volumes:
+      - model_cache:/models
+      - ./data:/data
+    command: ["python", "-m", "vector.search", "index", "--seed-demo", "--if-ready"]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      milvus:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health').close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  dashboard_mongo:
+  milvus_data:
+  model_cache:
