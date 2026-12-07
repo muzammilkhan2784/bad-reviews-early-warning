@@ -3,6 +3,7 @@ pandas
 pyarrow
 matplotlib
 jupyter
+openpyxl
 requests
 kafka-python
 pymongo
