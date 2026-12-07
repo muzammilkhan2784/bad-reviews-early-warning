@@ -1,5 +1,5 @@
 import {
-  Activity, ArrowLeft, ArrowRight, Bell, ChevronRight, CircleHelp, Clock3, Database,
+  Activity, ArrowLeft, ArrowRight, Bell, ChevronRight, CircleHelp, Clock3, Database, Download,
   Flame, LayoutGrid, Radar, Radio, ShieldAlert, SquareActivity, Star, TriangleAlert,
 } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
@@ -13,6 +13,7 @@ const nav = [
   ['/timing', 'Failure timing', Clock3],
   ['/alerts', 'Flagged products', ShieldAlert],
   ['/live', 'Live alert feed', Radio],
+  ['/recalls', 'Recall checks', TriangleAlert],
 ];
 
 function LoadState({ result, children, empty = 'No results available for this view.' }) {
@@ -255,6 +256,45 @@ function Live() {
   </>;
 }
 
+const recallOutcomes = {
+  before_recall: 'Alert before recall',
+  same_day: 'Same-day alert',
+  after_recall: 'Alert after recall',
+  no_alert: 'No alert',
+};
+
+function Recalls() {
+  const result = useApi('/recalls');
+  return <>
+    <PageHeading label="HISTORICAL VALIDATION" title="Recall checks"
+      description="Compare first alert dates with U.S. Consumer Product Safety Commission recall dates." />
+    <LoadState result={result}>{({ source, total, matches }) => (
+      <Panel title="Product and recall matches"
+        description={source === 'demo' ? 'Synthetic matches for demonstrating the date comparison.'
+          : source ? `Showing ${number(matches.length)} of ${number(total)} candidate matches by brand and product name.`
+          : 'Matches appear after a recall check runs for the active dataset.'}
+        action={source && <a className="text-link" href="/api/recalls.csv"><Download size={15} /> Download CSV</a>}>
+        {matches.length ? <div className="table-scroll">
+          <table>
+            <thead><tr><th>Product and brand</th><th>Recall date</th><th>First alert</th><th>Result</th><th className="numeric">Lead days</th></tr></thead>
+            <tbody>{matches.map((row) => <tr key={`${row.parent_asin}:${row.recall_id}`}>
+              <td>{row.alert_date ? <Link className="table-link" to={`/products/${encodeURIComponent(row.parent_asin)}`}>
+                <strong>{row.product_title}</strong><small>{row.store}</small>
+              </Link> : <span className="table-link"><strong>{row.product_title}</strong><small>{row.store}</small></span>}</td>
+              <td>{row.recall_url ? <a className="text-link" href={row.recall_url} target="_blank" rel="noreferrer">
+                {dateLabel(row.recall_date)}
+              </a> : dateLabel(row.recall_date)}</td>
+              <td>{dateLabel(row.alert_date)}</td>
+              <td><span className={row.alert_before_recall ? 'panel-tag active-tag' : 'panel-tag'}>{recallOutcomes[row.outcome]}</span></td>
+              <td className="numeric">{row.lead_days ?? '—'}</td>
+            </tr>)}</tbody>
+          </table>
+        </div> : <p className="empty">{source ? 'No product and recall pairs matched.' : 'No completed recall check yet.'}</p>}
+      </Panel>
+    )}</LoadState>
+  </>;
+}
+
 export function App() {
   const dataset = useApi('/dataset');
   return <div className="shell">
@@ -283,6 +323,7 @@ export function App() {
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/products/:asin" element={<Product />} />
           <Route path="/live" element={<Live />} />
+          <Route path="/recalls" element={<Recalls />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

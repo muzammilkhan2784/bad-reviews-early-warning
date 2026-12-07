@@ -5,7 +5,7 @@ import os
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
 
@@ -177,3 +177,32 @@ def similar_complaints(parent_asin: str, data: Dataset, limit: Annotated[int, Qu
     except MilvusException as exc:
         raise HTTPException(503, "The complaint search is temporarily unavailable") from exc
     return {"status": "ready", "complaints": evidence}
+
+
+def recall_rows(db, check):
+    return db.recall_matches.find(
+        {"check": check["check"]}, {"_id": 0, "check": 0},
+    ).sort([("recall_date", -1), ("parent_asin", 1)])
+
+
+@app.get("/api/recalls")
+def recall_results(data: Dataset, limit: Limit = 200):
+    db, active = data
+    check = db.recall_checks.find_one({"_id": active["snapshot"]})
+    if check is None:
+        return {"source": None, "total": 0, "matches": []}
+    return {"source": check["source"], "total": check["count"], "matches": list(recall_rows(db, check).limit(limit))}
+
+
+@app.get("/api/recalls.csv")
+def recall_csv(data: Dataset):
+    from api.recalls import csv_lines
+
+    db, active = data
+    check = db.recall_checks.find_one({"_id": active["snapshot"]})
+    if check is None:
+        raise HTTPException(404, "No recall check exists for the active results")
+    return StreamingResponse(
+        csv_lines(recall_rows(db, check)), media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="recall_matches.csv"'},
+    )
