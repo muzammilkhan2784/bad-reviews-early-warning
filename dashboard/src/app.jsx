@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { useState } from 'react';
-import { dateLabel, departmentName, number, percent, pretty, useApi } from './data';
+import { cleanText, dateLabel, departmentName, number, percent, pretty, useApi } from './data';
 import { DepartmentChart, HeatmapChart, knownCount, ProductChart, TimingChart } from './charts';
 
 const nav = [
@@ -23,9 +23,9 @@ function LoadState({ result, children, empty = 'No results available for this vi
   return children(result.data);
 }
 
-function PageHeading({ label, title, description, action }) {
+function PageHeading({ label, title, description, action, className = '' }) {
   return (
-    <header className="page-heading">
+    <header className={`page-heading ${className}`}>
       <div>
         {label && <div className="eyebrow">{label}</div>}
         <h1>{title}</h1>
@@ -86,7 +86,7 @@ function Overview() {
   const dataset = useApi('/dataset');
   return <>
     <PageHeading label="MARKETPLACE MONITOR" title="Department overview"
-      description="Track where product quality complaints are rising across Amazon reviews."
+      description="Where defect and safety complaints are rising across Amazon reviews, before the star rating drops."
       action={<Link className="button primary" to="/alerts">View flagged products <ArrowRight size={16} /></Link>} />
     <LoadState result={aggregate}>{({ summary, monthly }) => {
       const total = summary.reduce((n, row) => n + row.n_reviews, 0);
@@ -121,7 +121,7 @@ function Heatmap() {
   return <>
     <PageHeading label="DEPARTMENT ANALYSIS" title="Monthly heatmap"
       description="Find months and departments with a higher concentration of quality complaints." />
-    <Panel title="Quality problem share by month" description="Hover over a cell to see the share and review counts.">
+    <Panel title="Quality problem share by month" description="Share of reviews that are defect or safety complaints, last 8 years. Months with fewer than 100 reviews are left blank. Hover over a cell for the counts.">
       <LoadState result={aggregate}>{({ monthly }) => monthly.length
         ? <HeatmapChart monthly={monthly} /> : <p className="empty">No monthly review data yet.</p>}</LoadState>
     </Panel>
@@ -160,7 +160,7 @@ function Alerts() {
   const alerts = useApi(`/alerts?limit=200${department ? `&department=${encodeURIComponent(department)}` : ''}`);
   return <>
     <PageHeading label="EARLY WARNING" title="Flagged products"
-      description="Open a product to review its history and see what to fix." />
+      description="Products whose share of defect or safety reviews jumped to at least twice their usual level. Open one to see its history and what to fix." />
     <Panel title="First alerts" description="Up to 200 products, ordered by most recent first alert."
       action={<label className="select-label"><span className="sr-only">Department</span>
         <select aria-label="Department" value={department} onChange={(event) => setDepartment(event.target.value)}>
@@ -178,17 +178,18 @@ function Product() {
   return <>
     <Link className="text-link back-link" to="/alerts"><ArrowLeft size={15} /> Flagged products</Link>
     <LoadState result={result}>{({ product, history, action_card: card, alert_date: alertDate }) => {
-      const latest = history.at(-1);
+      // Show the numbers on the alert day: the latest window is often one or two reviews.
+      const latest = history.find((r) => r.date === alertDate) ?? history.findLast((r) => r.n_reviews_30d >= 10) ?? history.at(-1);
       return <>
         <PageHeading label={departmentName(product.department).toUpperCase()}
-          title={product.product_title || asin} description={[product.store, asin].filter(Boolean).join(' · ')} />
+          title={product.product_title || asin} description={[product.store, asin].filter(Boolean).join(' · ')} className="product-title" />
         <div className="metrics">
           <Metric label="First alert" value={dateLabel(alertDate)} detail="Date of first detection" icon={Bell} alert />
-          <Metric label="Latest average rating" value={latest?.avg_rating_30d?.toFixed(2) ?? '—'} detail="30-day rolling average" icon={Star} />
-          <Metric label="Latest problem share" value={percent(latest?.problem_share_30d ?? product.problem_share_30d)}
-            detail="Share in the last 30 days" icon={Activity} />
+          <Metric label="Rating when flagged" value={latest?.avg_rating_30d?.toFixed(2) ?? '—'} detail="30-day average on the alert day" icon={Star} />
+          <Metric label="Problem share when flagged" value={percent(latest?.problem_share_30d ?? product.problem_share_30d)}
+            detail={latest?.n_reviews_30d ? `${latest.n_problem_30d} of ${latest.n_reviews_30d} reviews in 30 days` : 'Defect or safety reviews, 30 days'} icon={Activity} />
         </div>
-        <Panel title="Rating and problem share" description="Daily 30-day rolling results from the product history.">
+        <Panel title="Rating and problem share" description="30-day rolling average rating and share of defect or safety reviews. Values hold until the next review arrives.">
           {history.length ? <ProductChart history={history} alertDate={alertDate} />
             : <p className="empty">This live product has no imported batch history yet.</p>}
         </Panel>
@@ -233,7 +234,7 @@ function Live() {
     <LoadState result={result}>{({ status, run, alerts }) => (
       <Panel title={run?.department ? departmentName(run.department) : 'Replay alerts'}
         description={run?.start ? `Replay starts ${dateLabel(run.start)}` : 'Updates every few seconds.'}
-        action={<span className={`panel-tag ${status === 'replaying' ? 'active-tag' : ''}`}><Radio size={15} />
+        action={<span className={`panel-tag ${status === 'replaying' ? 'active-tag' : ''}`}>{status === 'replaying' ? <span className="badge-live" /> : <Radio size={15} />}
           {status === 'replaying' ? 'Replay connected' : status === 'unavailable' ? 'Source unavailable' : 'Waiting for replay'}</span>}>
         {!alerts.length ? <p className="empty">
           {status === 'replaying' ? 'Waiting for the first alert.' : status === 'unavailable'
@@ -245,8 +246,8 @@ function Live() {
               <Link to={`/products/${encodeURIComponent(row.parent_asin)}`} className="table-link">
                 <strong>{row.product_title || row.parent_asin}</strong>
               </Link>
-              <small>{dateLabel(row.date)} · {departmentName(row.department)}</small>
-              {row.last_problem && <p>{row.last_problem}</p>}
+              <small>{dateLabel(row.date)} · {departmentName(row.department)}{row.n_reviews_30d ? ` · ${row.n_problem_30d} of ${row.n_reviews_30d} reviews in 30 days are problems (usual ${percent(row.baseline_share)})` : ''}</small>
+              {row.last_problem && <p>{cleanText(row.last_problem)}</p>}
             </div>
             <span className="share-tag">{percent(row.problem_share_30d)}</span>
           </article>)}

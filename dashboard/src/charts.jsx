@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { departmentName, percent } from './data';
 
-const green = '#277665';
-const mint = '#75ac96';
-const grid = '#e8eeea';
-const orange = '#be6b42';
+// Amazon colours: navy, orange, teal links, red for problems.
+const navy = '#232f3e';
+const amber = '#febd69';
+const grid = '#e7eaea';
+const orange = '#ff9900';
+const red = '#b12704';
+const teal = '#007185';
 const layoutBase = {
   paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
-  font: { family: 'system-ui, sans-serif', size: 12, color: '#52635d' },
+  font: { family: 'system-ui, sans-serif', size: 12, color: '#565959' },
   margin: { l: 165, r: 40, t: 15, b: 48 },
   xaxis: { gridcolor: grid, zeroline: false },
   yaxis: { automargin: true },
-  hoverlabel: { bgcolor: '#152b24', font: { color: '#fff' }, bordercolor: '#152b24' },
+  hoverlabel: { bgcolor: '#131921', font: { color: '#fff' }, bordercolor: '#131921' },
 };
 const config = { displayModeBar: false, responsive: true, scrollZoom: false };
 
@@ -51,14 +54,22 @@ export function DepartmentChart({ summary }) {
     type: 'bar', orientation: 'h', y: rows.map((r) => departmentName(r.department)),
     x: rows.map((r) => r.problem_share), text: rows.map((r) => percent(r.problem_share)),
     textposition: 'outside', cliponaxis: false,
-    marker: { color: rows.map((r) => r.problem_share === largest ? green : mint) },
+    marker: { color: rows.map((r) => r.problem_share === largest ? orange : amber) },
     hovertemplate: '%{y}<br>%{x:.1%} of all reviews<extra></extra>',
   }];
   return <Chart traces={traces} height={304} label="Horizontal bars comparing department problem share"
     layout={{ bargap: 0.49, xaxis: { tickformat: '.0%', gridcolor: grid, range: [0, Math.max(largest * 1.27, 0.01)] } }} />;
 }
 
-export function HeatmapChart({ monthly }) {
+// Months with very few reviews give noisy shares (1 of 2 = 50%), so they are left blank,
+// and the view covers the most recent years, where every department has enough reviews.
+const HEATMAP_MIN_REVIEWS = 100;
+const HEATMAP_MONTHS = 96;
+
+export function HeatmapChart({ monthly: allMonths }) {
+  const everyMonth = [...new Set(allMonths.map((r) => r.month))].sort();
+  const firstShown = everyMonth[Math.max(0, everyMonth.length - HEATMAP_MONTHS)];
+  const monthly = allMonths.filter((r) => r.month >= firstShown);
   const months = [...new Set(monthly.map((r) => r.month))].sort();
   const firstMonth = new Date(`${months[0]}-01T00:00:00Z`);
   const lastMonth = months.at(-1);
@@ -73,10 +84,10 @@ export function HeatmapChart({ monthly }) {
   return <Chart height={350} label="Heatmap of problem share by month and department"
     traces={[{
       type: 'heatmap', x: timeline, y: names.map(departmentName),
-      z: values.map((row) => row.map((v) => v?.problem_share ?? null)),
+      z: values.map((row) => row.map((v) => (v && v.n_reviews >= HEATMAP_MIN_REVIEWS ? v.problem_share : null))),
       customdata: values.map((row) => row.map((v) => v ? [v.n_problems, v.n_reviews] : [0, 0])),
-      colorscale: [[0, '#edf5f0'], [0.4, '#a5cebb'], [0.7, '#4e9d85'], [1, '#185c4b']],
-      xgap: 3, ygap: 4, zmin: 0,
+      colorscale: [[0, '#fff8ec'], [0.35, '#febd69'], [0.65, '#ff9900'], [1, '#b12704']],
+      xgap: 1, ygap: 4, zmin: 0,
       colorbar: { tickformat: '.0%', thickness: 11, outlinewidth: 0 },
       hoverongaps: false,
       hovertemplate: '%{y}<br>%{x|%b %Y}<br>%{z:.1%} · %{customdata[0]} of %{customdata[1]} reviews<extra></extra>',
@@ -84,11 +95,12 @@ export function HeatmapChart({ monthly }) {
     layout={{ margin: { l: 175, r: 45, t: 10, b: 55 }, xaxis: { type: 'date', tickformat: '%b %Y', nticks: 12 } }} />;
 }
 
+export const palette = { navy, orange, red, teal };
 const timing = [
-  ['dead_on_arrival', 'Dead on arrival', '#285e50'],
-  ['early', 'Early failure', '#488a76'],
-  ['durability', 'Durability', '#84b29d'],
-  ['wear_out', 'Wear-out', '#c4dace'],
+  ['dead_on_arrival', 'Dead on arrival', '#131921'],
+  ['early', 'Early failure', '#37475a'],
+  ['durability', 'Durability', '#ff9900'],
+  ['wear_out', 'Wear-out', '#febd69'],
 ];
 export const knownCount = (row) => timing.reduce((sum, [id]) => sum + row[id], 0);
 
@@ -109,22 +121,27 @@ export function TimingChart({ rows }) {
 export function ProductChart({ history, alertDate }) {
   const dates = history.map((r) => r.date);
   const traces = [{
-    type: 'scatter', mode: 'lines', name: 'Average rating', x: dates, y: history.map((r) => r.avg_rating_30d),
-    line: { color: green, width: 2.5 }, hovertemplate: '%{y:.2f} stars<extra>30-day average</extra>',
+    type: 'scatter', mode: 'lines', name: 'Average rating', x: dates, y: history.map((r) => (r.n_reviews_30d ? r.avg_rating_30d : null)),
+    line: { color: teal, width: 2.5, shape: 'hv' }, hovertemplate: '%{y:.2f} stars<extra>30-day average</extra>',
   }, {
     type: 'scatter', mode: 'lines', name: 'Problem share', x: dates,
     y: history.map((r) => r.n_reviews_30d ? r.problem_share_30d : null), yaxis: 'y2',
-    line: { color: orange, width: 2.5 }, hovertemplate: '%{y:.1%}<extra>30-day problem share</extra>',
+    line: { color: red, width: 2.5, shape: 'hv' }, hovertemplate: '%{y:.1%}<extra>30-day problem share</extra>',
   }];
   const marker = alertDate ? {
     shapes: [{ type: 'line', x0: alertDate, x1: alertDate, y0: 0, y1: 1, yref: 'paper',
-      line: { color: '#906d59', dash: 'dot', width: 1.5 } }],
+      line: { color: orange, dash: 'dot', width: 2 } }],
     annotations: [{ x: alertDate, y: 1, yref: 'paper', text: 'First alert', showarrow: false, yshift: 12 }],
   } : {};
-  const maxShare = Math.max(0.15, ...history.map((r) => r.problem_share_30d || 0));
+  // Open on the year before and after the first alert; the range buttons show more.
+  const day = 86400000;
+  const focus = alertDate ? [new Date(Date.parse(alertDate) - 365 * day).toISOString().slice(0, 10),
+    new Date(Date.parse(alertDate) + 365 * day).toISOString().slice(0, 10)] : undefined;
+  const shown = focus ? history.filter((r) => r.date >= focus[0] && r.date <= focus[1]) : history;
+  const maxShare = Math.max(0.15, ...shown.map((r) => (r.n_reviews_30d >= 5 ? r.problem_share_30d : 0) || 0));
   return <Chart traces={traces} height={360} label="Rolling star rating and problem share with first alert marker"
     layout={{ ...marker, hovermode: 'x unified', margin: { l: 54, r: 58, t: 30, b: 75 },
-      xaxis: { type: 'date', gridcolor: grid },
+      xaxis: { type: 'date', gridcolor: grid, range: focus },
       yaxis: { range: [0.9, 5.1], dtick: 1, title: { text: 'Stars' }, gridcolor: grid },
       yaxis2: { range: [0, Math.min(1, maxShare * 1.16)], tickformat: '.0%', side: 'right', overlaying: 'y', showgrid: false },
       legend: { orientation: 'h', x: 0, y: -0.24 } }} />;

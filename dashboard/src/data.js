@@ -11,6 +11,8 @@ export const departments = {
 export const departmentName = (id) => departments[id] || id || 'Unknown department';
 export const number = (value) => Number(value).toLocaleString('en-US');
 export const percent = (value) => value == null ? '—' : `${(100 * value).toFixed(1)}%`;
+// Review text can carry video tags and HTML line breaks; drop them for display.
+export const cleanText = (value) => (value || '').replace(/\[\[VIDEOID:[^\]]*\]\]/g, '').replace(/<br\s*\/?>?/gi, ' ').replace(/\s+/g, ' ').trim();
 export const pretty = (value) => value?.replaceAll('_', ' ') || '—';
 export const dateLabel = (value) => value ? new Date(`${value.slice(0, 10)}T12:00:00Z`)
   .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '—';
