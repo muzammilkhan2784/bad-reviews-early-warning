@@ -8,7 +8,7 @@ Team: Muzammilkhan Pathan, Tanisha Kanal, Quincy Oldland, Rohit Farfad.
 ## What it does
 
 Star ratings react slowly. This system reads the review text, picks out real
-product problems (broken, unsafe, fake, expired), and raises an alert when a
+quality problems (defect and safety complaints), and raises an alert when a
 product's share of those problems jumps, before the average rating drops.
 For each flagged product it shows what fails, when it fails, and who should
 fix it (the seller or Amazon).
@@ -30,6 +30,36 @@ The repo holds only small files:
 - `classify/results/` and `docs/results/`: summary CSVs (counts, metrics,
   action cards).
 
+## How it fits together
+
+```
+raw JSON (HDFS) -> Spark clean -> Parquet (reviews_clean)
+                                    |-> MapReduce word counts -> word lists
+                                    |-> classify/  complaint type, owner, failed part   (reviews_labeled)
+                                    |-> alerts/    watch list + 30-day alert, backtest  (product_daily)
+                                    |-> streaming/ Kafka -> Spark Structured Streaming  (same rule, live)
+MongoDB + Milvus <- api/ import  -> FastAPI -> React dashboard
+```
+
+One alert rule everywhere (`alerts/config.py` and `streaming/alert_rule.py`): a problem review is a
+defect or safety complaint; a product alerts when it has 10+ reviews and 3+ problem reviews in the
+last 30 days and its problem share is at least 2x its usual share.
+
+## Results so far
+
+The cleaning ran on the full data. The numbers below the first row are from the team sample
+(0.3% of products, every review for each), so read them as first results.
+
+| Part | Result |
+|---|---|
+| Cleaning (full data) | 217.5M raw reviews -> 214.9M clean, 14.5M products, about 3 hours on NYU Dataproc. Parquet is 7x faster to query than the raw JSON. |
+| Classifier | Quality problem or not: precision 0.76, recall 0.55, F1 0.64 (hybrid, 135 hand-labelled test reviews). Exact match over 10 types: 0.50. Labeller agreement 0.83 (kappa 0.79). |
+| Alerts | 329 flagged products. 18.9% are followed by a 0.3-star rating fall within a year, 1.7x a random day (11.1%). Alerts fire at a median 4.01 stars; a star-only rule fires at 3.70 and about 5 weeks later. The edge over the star-only rule on hit rate is not proven on the sample. |
+| Control vs treatment | Flagged products keep twice the 1-2 star share of matched products for the next 90 days, and lose 0.06 stars vs 0.01. |
+| Money (rough) | About $47 in avoided returns per flagged product, $554K a year across 5 departments (80% range $212K to $1.3M). Assumptions in `alerts/results/money_estimate.md`. |
+| Streaming | 17,033 Beauty reviews replayed through Kafka: 42 alerts on 15 products, identical to a plain Python run and to the batch table. |
+| Recall check | 2,506 CPSC recalls (2015 to 2023) against the sample: 3 candidate matches, none flagged. Needs the full data. |
+
 ## Folders
 
 | Folder | What is in it |
@@ -43,7 +73,7 @@ The repo holds only small files:
 | vector/ | Embeddings, Milvus, seller tips |
 | api/ | FastAPI backend |
 | dashboard/ | React + Plotly dashboard |
-| docs/ | Shared column list, data notes, charts |
+| docs/ | Shared column list, data notes, charts, dashboard screenshots, presentation |
 
 ## Shared column list
 
@@ -58,6 +88,7 @@ docker compose up --build
 ```
 
 Open [the dashboard](http://localhost:8080) or [the API docs](http://localhost:8080/api/docs).
+If port 8080 is taken, set `DASHBOARD_PORT` (for example `DASHBOARD_PORT=8090 docker compose up --build`).
 An empty database gets synthetic reviews, alerts, action cards, and three
 example recall matches. The search becomes available after the first MiniLM
 model download and indexing job finish. Use [the recall view](http://localhost:8080/recalls)
@@ -71,3 +102,28 @@ the four real input tables, the CPSC recall check, and the complaint evidence ex
 ```bash
 spark-submit pipeline/clean.py All_Beauty /user/<netid>_nyu_edu/project/raw /user/<netid>_nyu_edu/project/clean/reviews
 ```
+
+## Run the whole thing on the sample
+
+Put the unzipped `reviews_sample/` folder in the repo root, then:
+
+```bash
+# 1. Labels (Tanisha's rules) and the alert table (Quincy), see alerts/README.md
+python alerts/label_sample.py
+python alerts/product_daily.py --input reviews_sample --labeled data/reviews_labeled --output data/product_daily
+
+# 2. Dashboard with the real tables
+mkdir -p data/reviews_clean && cp reviews_sample/*.parquet data/reviews_clean/
+cp classify/results/action_cards.csv data/action_cards.csv
+docker compose up --build -d
+docker compose exec api python -m api.import_results --reviews-clean /data/reviews_clean \
+  --reviews-labeled /data/reviews_labeled --product-daily /data/product_daily --action-cards /data/action_cards.csv
+
+# 3. Live demo (see streaming/README.md), then point the dashboard at it
+LIVE_MONGO_URI=mongodb://host.docker.internal:27017 docker compose up -d api
+```
+
+## Presentation
+
+Slides and the speaker script are in [docs/presentation](docs/presentation).
+Dashboard screenshots (real sample data) are in [docs/screenshots](docs/screenshots).

@@ -1,0 +1,180 @@
+# Speaker script
+
+Final presentation, 12 to 13 minutes. The same text is in the speaker notes of the slides.
+
+| Slide | Title | Speaker | Time |
+|---|---|---|---|
+| 1 | Before the Bad Reviews Pile Up | Muzammil | 0:30 |
+| 2 | Star ratings react slowly | Muzammil | 1:00 |
+| 3 | The data: 215 million reviews | Muzammil | 1:00 |
+| 4 | How the system fits together | Muzammil | 0:45 |
+| 5 | What is the complaint about, and who fixes it | Tanisha | 1:15 |
+| 6 | How good is the classifier | Tanisha | 1:15 |
+| 7 | From one bad review to an alert | Quincy | 1:00 |
+| 8 | Do the alerts come early | Quincy | 1:15 |
+| 9 | What happens if nobody acts | Quincy | 1:00 |
+| 10 | The same rule, running live | Muzammil | 1:00 |
+| 11 | The dashboard: where to look | Rohit | 1:00 |
+| 12 | The dashboard: what to fix | Rohit | 1:15 |
+| 13 | What we learned and what is next | Muzammil | 1:00 |
+| 14 | Thank you | All | 0:15 |
+
+## Slide 1: Before the Bad Reviews Pile Up (Muzammil, 0:30)
+
+Hi everyone. We are Muzammil, Tanisha, Quincy and Rohit.
+
+Our project is called Before the Bad Reviews Pile Up.
+
+The idea is simple. We read Amazon reviews and catch products that are starting to go bad, before the star rating shows it.
+
+## Slide 2: Star ratings react slowly (Muzammil, 1:00)
+
+Here is the problem. A star rating is an average of every review a product ever got.
+
+So when a product starts to break, the rating barely moves at first. Hundreds of old good reviews hide the new bad ones.
+
+This is a real product from our data, an iPad case. The blue line on top is the share of reviews that report a defect. It jumps in April 2020.
+
+The black line below is the rating shoppers see. It only falls by 0.3 stars about three months later. 27 more bad reviews came in between.
+
+That gap is what we go after. The text of the reviews knows first.
+
+## Slide 3: The data: 215 million reviews (Muzammil, 1:00)
+
+We used the Amazon Reviews 2023 dataset, five departments: Electronics, Home and Kitchen, Clothing, Toys, and Beauty.
+
+That is 34 gigabytes of raw JSON, 217 million reviews and 14 million products.
+
+I cleaned it with Spark on the NYU Dataproc cluster. We dropped about 1 percent: empty text, bad dates, and exact duplicates. That left 215 million clean reviews.
+
+We saved the clean data as Parquet, split by department and year. The same question that took 118 seconds on raw JSON takes 18 seconds on Parquet, about 7 times faster.
+
+One note. The results you will see today are from our team sample, which is 0.3 percent of the products with every review for each one. The full run uses the same code.
+
+## Slide 4: How the system fits together (Muzammil, 0:45)
+
+This is the whole system in one picture.
+
+Raw reviews land in HDFS. Spark cleans them. A MapReduce job counts the words in 34 million bad reviews, and those words feed the classifier.
+
+The classifier says what each complaint is about. The alert job watches each product over time.
+
+Kafka and Spark Streaming run the same alert rule live. Results go to MongoDB and Milvus, and the dashboard reads from there.
+
+Each of us owns one part. Tanisha will start with the classifier.
+
+## Slide 5: What is the complaint about, and who fixes it (Tanisha, 1:15)
+
+Thanks. Not every bad review is a product problem. A late package is Amazon's problem. A broken zipper is the seller's problem.
+
+So for every 1 and 2 star review we answer two questions. What is the complaint about? And who should fix it?
+
+We have ten complaint types. The two that matter most are defect and safety. Those are real quality problems, and only those can raise an alert.
+
+We started from the MapReduce word counts and built word lists for each type. If a review fits more than one type, the most serious one wins.
+
+On the sample, 30 percent of bad reviews are defects and about 1.5 percent are safety. Almost half are 'other', like 'not worth it', and we leave those out on purpose.
+
+## Slide 6: How good is the classifier (Tanisha, 1:15)
+
+To test it, two of us labelled 300 reviews by hand. On the 30 reviews we both labelled, we agreed 83 percent of the time.
+
+We compared four methods: the word lists, a Spark ML model, a model trained on the hand labels, and a hybrid.
+
+The hybrid is best. Across all ten types it gets about half of the reviews exactly right. That sounds low, but ten classes is hard and many reviews are vague.
+
+What matters for alerts is one question: is this a quality problem or not. There the precision is 76 percent. So when we say defect or safety, we are right about three times out of four.
+
+We also pull out the part that failed and how long it lasted. Most failures happen in the first 90 days.
+
+Now Quincy will show how we turn these labels into alerts.
+
+## Slide 7: From one bad review to an alert (Quincy, 1:00)
+
+Thanks Tanisha. One bad review should not set off an alarm. So we use two steps.
+
+Step one is the watch list. A product goes on it after its first defect or safety review.
+
+Step two is the alert. We look at the last 30 days. The product needs at least 10 reviews, at least 3 of them problems, and the problem share has to be twice its usual level.
+
+Usual means the normal share for its department, or the product's own past share if that is higher.
+
+We build this for every product with Spark window functions. Every row only uses reviews up to that day, so there is no looking ahead.
+
+## Slide 8: Do the alerts come early (Quincy, 1:15)
+
+The big question is: do the alerts come before the rating falls?
+
+We replayed history in date order. For each flagged product we asked: does its rating fall by 0.3 stars within a year?
+
+For our alert the answer is yes 19 percent of the time. For a random day it is 11 percent. So an alert is 1.7 times more likely than chance to be followed by a fall.
+
+We also compared with a simple rule that only looks at stars. Our alert fires when the product still shows 4.0 stars. The star rule waits until 3.7. And our warning comes about five weeks earlier.
+
+To be honest about it: most alerts are not followed by a fall. And on the small sample we cannot yet prove we beat the star rule on hit rate. An alert means look at this product now.
+
+## Slide 9: What happens if nobody acts (Quincy, 1:00)
+
+Next we compared flagged products with similar products that were not flagged. Same department, same price range, same number of reviews.
+
+In the 90 days after the alert, flagged products keep getting twice the share of bad reviews. The problem does not go away by itself.
+
+When we also match on rating, flagged products lose 0.06 stars in 90 days. The matched ones lose 0.01.
+
+We also made a rough money estimate, only for returns. It comes to about 47 dollars per flagged product, or around 550 thousand dollars a year across the five departments.
+
+That number rests on assumptions, and we list every one. The range is 200 thousand to 1.3 million.
+
+Back to Muzammil for the live part.
+
+## Slide 10: The same rule, running live (Muzammil, 1:00)
+
+Everything so far was batch. But a real system has to react as reviews come in.
+
+So I replay the reviews through Kafka in date order, sped up. One week of reviews goes by every second.
+
+Spark Structured Streaming keeps a small state for each product: its last 30 days. It runs Tanisha's classifier on each new review and applies Quincy's rule.
+
+In our test we replayed 17 thousand Beauty reviews. 42 alerts fired on 15 products.
+
+We checked it two ways. The alerts match a plain Python run exactly. And the 15 products are the same 15 that the batch job flags. So live and batch agree.
+
+Rohit will show you where all of this ends up.
+
+## Slide 11: The dashboard: where to look (Rohit, 1:00)
+
+Thanks. This is the dashboard. It is built with React and Plotly, with FastAPI and MongoDB behind it.
+
+The first page compares the departments. Electronics has the highest share of quality complaints, about 8 percent of all its reviews.
+
+The heatmap shows the same thing month by month, so you can see when a department gets worse.
+
+Then there is the list of flagged products, and a live feed that fills up while the Kafka replay runs.
+
+## Slide 12: The dashboard: what to fix (Rohit, 1:15)
+
+When you open a flagged product you see its story.
+
+This is a TCL TV. The red line is the share of defect reviews. The dotted line is our first alert, in November 2019.
+
+Under the chart is the action card. It says who should act, here the seller. It names the main complaint, the part that fails, here the screen, and when it fails.
+
+Then a short tip written for the seller, with a real quote from a buyer.
+
+Below that we show similar complaints. We turn reviews into vectors with MiniLM and search them in Milvus, so the seller can read the evidence.
+
+We also check our alerts against official product recalls from the CPSC.
+
+## Slide 13: What we learned and what is next (Muzammil, 1:00)
+
+To wrap up. Review text does warn earlier than the star rating. Our alerts fire while products still show 4 stars.
+
+The whole pipeline works end to end, from raw JSON to a live dashboard, and the batch and streaming paths give the same answer.
+
+The limits. The numbers today are from a 0.3 percent sample, so the ranges are wide. The classifier is right about three times out of four on quality problems, not always. And on the sample we found only three possible recall matches, so that check needs the full data.
+
+Next we run the alert jobs on all 215 million reviews, and add a trained model on top of the word lists.
+
+## Slide 14: Thank you (All, 0:15)
+
+Thank you. We are happy to take questions.
