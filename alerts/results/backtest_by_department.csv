@@ -1,0 +1,91 @@
+problem,window_days,department,rule,flagged_products,with_full_year_after,hit_rate_%,hit_rate_95ci,lift_vs_random,median_lead_days,bad_reviews_flag_to_fall_median,bad_reviews_flag_to_fall_total,bad_reviews_90d_after_flag_median,median_rating_at_flag,already_dropped_when_flagged_%,catchable_rating_drops,drops_flagged_early_%,drops_median_warning_days
+1-2 stars,14,Beauty_and_Personal_Care,problem-share alert,36,33,30.3,17.4-47.3,2.35,87.0,17.0,276,10.0,4.14,36.1,34.0,32.4,22.0
+1-2 stars,14,Beauty_and_Personal_Care,star-only rule,37,34,26.5,14.6-43.1,2.06,64.0,16.0,239,12.0,3.93,43.2,34.0,32.4,22.0
+1-2 stars,14,Beauty_and_Personal_Care,random eligible day,108,75,12.9,7.4-22.8,1.0,118.0,6.5,154,3.0,4.39,32.6,,,
+1-2 stars,14,Clothing_Shoes_and_Jewelry,problem-share alert,77,74,8.1,3.8-16.6,2.15,131.5,19.5,145,7.0,4.12,46.8,63.0,22.2,96.5
+1-2 stars,14,Clothing_Shoes_and_Jewelry,star-only rule,67,63,3.2,0.9-10.9,0.84,182.0,14.5,29,11.0,4.03,55.2,63.0,20.6,23.0
+1-2 stars,14,Clothing_Shoes_and_Jewelry,random eligible day,221,170,3.8,1.6-7.5,1.0,85.0,4.0,74,2.0,4.33,31.0,,,
+1-2 stars,14,Electronics,problem-share alert,58,55,16.4,8.9-28.3,1.39,120.0,16.0,160,8.0,4.04,43.1,55.0,32.7,19.0
+1-2 stars,14,Electronics,star-only rule,67,61,21.3,12.9-33.1,1.81,89.0,16.0,302,10.0,4.0,53.7,55.0,29.1,11.0
+1-2 stars,14,Electronics,random eligible day,181,145,11.8,7.5-18.0,1.0,89.0,8.5,268,4.0,4.3,33.9,,,
+1-2 stars,14,Home_and_Kitchen,problem-share alert,77,67,16.4,9.4-27.1,0.96,32.0,13.0,186,8.0,4.09,46.8,80.0,23.8,33.0
+1-2 stars,14,Home_and_Kitchen,star-only rule,80,64,12.5,6.5-22.8,0.73,32.0,27.0,182,8.0,3.98,62.5,80.0,18.8,34.0
+1-2 stars,14,Home_and_Kitchen,random eligible day,255,183,17.1,12.2-23.0,1.0,76.0,3.0,249,3.0,4.44,27.1,,,
+1-2 stars,14,Toys_and_Games,problem-share alert,33,31,32.3,18.6-49.9,2.55,45.5,15.5,172,12.0,3.87,51.5,27.0,25.9,18.0
+1-2 stars,14,Toys_and_Games,star-only rule,33,30,36.7,21.9-54.5,2.9,47.5,16.0,256,14.0,3.62,54.5,27.0,29.6,15.5
+1-2 stars,14,Toys_and_Games,random eligible day,100,78,12.6,7.1-22.0,1.0,79.0,9.0,152,3.0,4.34,36.8,,,
+1-2 stars,30,Beauty_and_Personal_Care,problem-share alert,58,55,25.5,15.8-38.3,2.16,103.5,13.5,261,7.0,3.9,36.2,63.0,36.5,76.0
+1-2 stars,30,Beauty_and_Personal_Care,star-only rule,64,57,19.3,11.1-31.3,1.64,79.0,12.0,229,7.0,3.86,43.8,63.0,33.3,62.0
+1-2 stars,30,Beauty_and_Personal_Care,random eligible day,167,120,11.8,7.1-18.6,1.0,122.0,4.0,156,2.0,4.38,30.2,,,
+1-2 stars,30,Clothing_Shoes_and_Jewelry,problem-share alert,143,136,12.5,8.0-19.1,2.17,92.0,11.0,263,4.0,4.12,41.3,134.0,29.1,41.0
+1-2 stars,30,Clothing_Shoes_and_Jewelry,star-only rule,119,106,12.3,7.3-19.9,2.13,82.0,16.0,189,5.0,3.95,54.6,134.0,13.4,32.5
+1-2 stars,30,Clothing_Shoes_and_Jewelry,random eligible day,411,312,5.8,3.7-8.9,1.0,107.0,5.0,187,1.0,4.35,25.4,,,
+1-2 stars,30,Electronics,problem-share alert,108,105,14.3,8.9-22.2,1.24,43.0,9.0,171,6.0,3.99,50.0,117.0,17.1,55.5
+1-2 stars,30,Electronics,star-only rule,124,115,15.7,10.1-23.4,1.36,43.0,8.5,238,5.0,3.81,54.0,117.0,17.1,97.5
+1-2 stars,30,Electronics,random eligible day,287,234,11.5,8.1-16.3,1.0,90.5,5.0,279,2.0,4.24,32.0,,,
+1-2 stars,30,Home_and_Kitchen,problem-share alert,139,121,21.5,15.1-29.6,1.41,44.0,7.5,291,5.0,4.02,47.5,139.0,19.4,52.0
+1-2 stars,30,Home_and_Kitchen,star-only rule,137,122,21.3,15.0-29.4,1.4,47.0,10.0,361,5.0,3.89,48.9,139.0,20.9,61.0
+1-2 stars,30,Home_and_Kitchen,random eligible day,445,329,15.2,11.7-19.5,1.0,83.0,3.0,371,2.0,4.41,24.3,,,
+1-2 stars,30,Toys_and_Games,problem-share alert,51,47,36.2,24.0-50.5,2.97,59.0,14.0,287,7.0,3.87,41.2,52.0,25.0,12.0
+1-2 stars,30,Toys_and_Games,star-only rule,61,52,34.6,23.2-48.2,2.84,54.0,14.0,375,7.0,3.75,45.9,52.0,26.9,18.0
+1-2 stars,30,Toys_and_Games,random eligible day,168,131,12.2,7.7-18.9,1.0,99.0,7.0,187,2.0,4.35,26.1,,,
+1-2 stars,60,Beauty_and_Personal_Care,problem-share alert,89,84,19.0,12.1-28.7,1.23,165.5,16.5,298,3.0,3.78,34.8,92.0,30.4,109.5
+1-2 stars,60,Beauty_and_Personal_Care,star-only rule,91,82,19.5,12.4-29.4,1.26,103.5,12.0,259,3.0,3.73,41.8,92.0,26.1,79.5
+1-2 stars,60,Beauty_and_Personal_Care,random eligible day,257,198,15.5,11.3-21.4,1.0,96.0,3.0,229,1.0,4.36,22.2,,,
+1-2 stars,60,Clothing_Shoes_and_Jewelry,problem-share alert,219,204,10.8,7.2-15.8,1.45,166.5,8.5,243,2.0,3.99,37.0,202.0,24.3,78.0
+1-2 stars,60,Clothing_Shoes_and_Jewelry,star-only rule,194,169,10.7,6.8-16.2,1.43,82.0,11.0,206,3.0,3.89,45.4,202.0,16.3,47.0
+1-2 stars,60,Clothing_Shoes_and_Jewelry,random eligible day,619,480,7.4,5.5-10.2,1.0,106.0,3.0,251,1.0,4.33,21.5,,,
+1-2 stars,60,Electronics,problem-share alert,159,150,16.7,11.6-23.4,1.16,84.0,7.0,225,4.0,3.84,45.3,165.0,20.6,68.5
+1-2 stars,60,Electronics,star-only rule,179,165,18.2,13.0-24.8,1.26,75.0,7.5,273,4.0,3.81,44.1,165.0,27.3,89.0
+1-2 stars,60,Electronics,random eligible day,421,351,14.4,11.2-18.6,1.0,100.0,4.0,330,2.0,4.25,28.0,,,
+1-2 stars,60,Home_and_Kitchen,problem-share alert,236,213,22.1,17.0-28.1,1.59,121.0,6.0,470,3.0,3.87,35.6,205.0,23.4,80.0
+1-2 stars,60,Home_and_Kitchen,star-only rule,233,204,20.6,15.6-26.7,1.48,96.0,9.0,559,3.0,3.76,40.8,205.0,21.0,74.0
+1-2 stars,60,Home_and_Kitchen,random eligible day,732,568,13.9,11.3-17.0,1.0,106.0,3.0,472,1.0,4.4,19.9,,,
+1-2 stars,60,Toys_and_Games,problem-share alert,84,76,26.3,17.7-37.2,2.49,57.0,10.5,255,4.0,3.85,36.9,72.0,29.2,53.0
+1-2 stars,60,Toys_and_Games,star-only rule,103,89,22.5,15.0-32.2,2.13,57.0,13.0,368,3.0,3.79,43.7,72.0,25.0,56.0
+1-2 stars,60,Toys_and_Games,random eligible day,253,201,10.6,6.9-15.4,1.0,95.0,4.0,175,1.0,4.35,21.3,,,
+defect+safety,14,Beauty_and_Personal_Care,problem-share alert,21,19,10.5,2.9-31.4,0.82,207.0,60.5,121,12.0,4.08,71.4,34.0,2.9,112.0
+defect+safety,14,Beauty_and_Personal_Care,star-only rule,25,23,30.4,15.6-50.9,2.37,142.0,34.0,234,16.0,3.85,56.0,34.0,23.5,6.0
+defect+safety,14,Beauty_and_Personal_Care,random eligible day,108,75,12.9,7.4-22.8,1.0,118.0,6.5,154,3.0,4.39,32.6,,,
+defect+safety,14,Clothing_Shoes_and_Jewelry,problem-share alert,29,26,0.0,0.0-12.9,,,,0,13.0,4.2,48.3,63.0,3.2,107.5
+defect+safety,14,Clothing_Shoes_and_Jewelry,star-only rule,39,35,0.0,0.0-9.9,,,,0,11.0,3.82,66.7,63.0,9.5,84.5
+defect+safety,14,Clothing_Shoes_and_Jewelry,random eligible day,221,170,3.8,1.6-7.5,1.0,85.0,4.0,74,2.0,4.33,31.0,,,
+defect+safety,14,Electronics,problem-share alert,46,41,14.6,6.9-28.4,1.24,132.5,22.0,147,11.5,4.02,54.3,55.0,18.2,93.5
+defect+safety,14,Electronics,star-only rule,41,38,10.5,4.2-24.1,0.9,58.0,11.5,47,11.0,3.82,63.4,55.0,12.7,8.0
+defect+safety,14,Electronics,random eligible day,181,145,11.8,7.5-18.0,1.0,89.0,8.5,268,4.0,4.3,33.9,,,
+defect+safety,14,Home_and_Kitchen,problem-share alert,51,44,15.9,7.9-29.4,0.93,32.0,12.0,110,13.0,4.0,54.9,80.0,16.2,31.0
+defect+safety,14,Home_and_Kitchen,star-only rule,51,43,14.0,6.6-27.3,0.81,34.5,10.0,90,11.0,3.72,64.7,80.0,12.5,50.0
+defect+safety,14,Home_and_Kitchen,random eligible day,255,183,17.1,12.2-23.0,1.0,76.0,3.0,249,3.0,4.44,27.1,,,
+defect+safety,14,Toys_and_Games,problem-share alert,24,21,19.0,7.7-40.0,1.51,22.0,14.0,105,14.0,3.86,62.5,27.0,11.1,18.0
+defect+safety,14,Toys_and_Games,star-only rule,27,24,41.7,24.5-61.2,3.3,48.0,18.0,258,21.0,3.36,66.7,27.0,14.8,15.0
+defect+safety,14,Toys_and_Games,random eligible day,100,78,12.6,7.1-22.0,1.0,79.0,9.0,152,3.0,4.34,36.8,,,
+defect+safety,30,Beauty_and_Personal_Care,problem-share alert,32,30,13.3,5.3-29.7,1.13,137.5,24.0,117,10.0,3.89,53.1,63.0,11.1,76.0
+defect+safety,30,Beauty_and_Personal_Care,star-only rule,43,42,14.3,6.7-27.8,1.21,62.0,12.5,121,10.0,3.7,65.1,63.0,11.1,98.0
+defect+safety,30,Beauty_and_Personal_Care,random eligible day,167,120,11.8,7.1-18.6,1.0,122.0,4.0,156,2.0,4.38,30.2,,,
+defect+safety,30,Clothing_Shoes_and_Jewelry,problem-share alert,54,51,7.8,3.1-18.5,1.36,87.0,15.0,74,7.5,4.11,38.9,134.0,8.2,167.0
+defect+safety,30,Clothing_Shoes_and_Jewelry,star-only rule,69,64,10.9,5.4-20.9,1.9,88.0,16.0,96,5.0,3.77,63.8,134.0,5.2,23.0
+defect+safety,30,Clothing_Shoes_and_Jewelry,random eligible day,411,312,5.8,3.7-8.9,1.0,107.0,5.0,187,1.0,4.35,25.4,,,
+defect+safety,30,Electronics,problem-share alert,98,92,17.4,11.0-26.4,1.51,92.0,10.5,248,6.0,4.02,45.9,117.0,23.9,25.5
+defect+safety,30,Electronics,star-only rule,86,79,11.4,6.1-20.3,0.99,41.0,7.0,87,6.5,3.71,65.1,117.0,10.3,89.5
+defect+safety,30,Electronics,random eligible day,287,234,11.5,8.1-16.3,1.0,90.5,5.0,279,2.0,4.24,32.0,,,
+defect+safety,30,Home_and_Kitchen,problem-share alert,101,86,23.3,15.6-33.2,1.53,64.0,9.0,297,7.0,4.05,50.5,139.0,15.8,72.0
+defect+safety,30,Home_and_Kitchen,star-only rule,93,77,26.0,17.5-36.7,1.7,42.5,10.0,297,7.0,3.64,51.6,139.0,14.4,54.5
+defect+safety,30,Home_and_Kitchen,random eligible day,445,329,15.2,11.7-19.5,1.0,83.0,3.0,371,2.0,4.41,24.3,,,
+defect+safety,30,Toys_and_Games,problem-share alert,44,38,31.6,19.1-47.5,2.59,97.0,13.0,233,9.0,3.99,43.2,52.0,21.2,22.0
+defect+safety,30,Toys_and_Games,star-only rule,46,37,27.0,15.4-43.0,2.22,58.0,15.0,184,8.0,3.58,60.9,52.0,13.5,40.0
+defect+safety,30,Toys_and_Games,random eligible day,168,131,12.2,7.7-18.9,1.0,99.0,7.0,187,2.0,4.35,26.1,,,
+defect+safety,60,Beauty_and_Personal_Care,problem-share alert,43,36,8.3,2.9-21.8,0.54,135.0,30.0,92,6.0,3.87,44.2,92.0,15.2,59.5
+defect+safety,60,Beauty_and_Personal_Care,star-only rule,60,54,20.4,11.8-32.9,1.31,112.0,14.0,159,5.0,3.57,56.7,92.0,13.0,47.0
+defect+safety,60,Beauty_and_Personal_Care,random eligible day,257,198,15.5,11.3-21.4,1.0,96.0,3.0,229,1.0,4.36,22.2,,,
+defect+safety,60,Clothing_Shoes_and_Jewelry,problem-share alert,83,77,11.7,6.3-20.7,1.57,89.0,18.0,159,4.0,4.07,39.8,202.0,8.4,124.0
+defect+safety,60,Clothing_Shoes_and_Jewelry,star-only rule,111,98,15.3,9.5-23.7,2.06,155.0,13.0,183,3.0,3.7,53.2,202.0,5.4,113.0
+defect+safety,60,Clothing_Shoes_and_Jewelry,random eligible day,619,480,7.4,5.5-10.2,1.0,106.0,3.0,251,1.0,4.33,21.5,,,
+defect+safety,60,Electronics,problem-share alert,140,132,20.5,14.5-28.1,1.42,93.0,9.0,245,5.0,3.91,39.3,165.0,29.1,40.0
+defect+safety,60,Electronics,star-only rule,120,112,17.0,11.1-25.0,1.18,46.0,8.0,152,4.0,3.66,55.0,165.0,12.7,97.0
+defect+safety,60,Electronics,random eligible day,421,351,14.4,11.2-18.6,1.0,100.0,4.0,330,2.0,4.25,28.0,,,
+defect+safety,60,Home_and_Kitchen,problem-share alert,165,145,21.4,15.5-28.7,1.54,72.5,8.0,356,4.0,4.02,43.0,205.0,20.5,75.0
+defect+safety,60,Home_and_Kitchen,star-only rule,151,132,16.7,11.3-23.9,1.2,81.5,9.5,231,4.0,3.54,45.7,205.0,13.7,43.5
+defect+safety,60,Home_and_Kitchen,random eligible day,732,568,13.9,11.3-17.0,1.0,106.0,3.0,472,1.0,4.4,19.9,,,
+defect+safety,60,Toys_and_Games,problem-share alert,68,58,24.1,15.0-36.5,2.28,52.0,9.0,181,5.0,3.99,41.2,72.0,23.6,15.0
+defect+safety,60,Toys_and_Games,star-only rule,63,55,18.2,10.2-30.3,1.72,61.5,16.0,180,4.0,3.6,58.7,72.0,11.1,83.5
+defect+safety,60,Toys_and_Games,random eligible day,253,201,10.6,6.9-15.4,1.0,95.0,4.0,175,1.0,4.35,21.3,,,
