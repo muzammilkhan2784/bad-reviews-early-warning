@@ -1,0 +1,11 @@
+**
+!api/
+!api/**
+!vector/
+!vector/**
+!dashboard/
+!dashboard/**
+**/__pycache__/
+**/*.pyc
+dashboard/dist/
+dashboard/node_modules/

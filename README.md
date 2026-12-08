@@ -49,6 +49,23 @@ The repo holds only small files:
 
 See [docs/columns.md](docs/columns.md). Everyone codes against these names.
 
+## Dashboard and API
+
+From the repo root, start the dashboard, FastAPI, MongoDB, and Milvus:
+
+```bash
+docker compose up --build
+```
+
+Open [the dashboard](http://localhost:8080) or [the API docs](http://localhost:8080/api/docs).
+An empty database gets synthetic reviews, alerts, action cards, and three
+example recall matches. The search becomes available after the first MiniLM
+model download and indexing job finish. Use [the recall view](http://localhost:8080/recalls)
+to download its match table.
+
+See [dashboard setup and data import](api/README.md) for the Kafka replay connection,
+the four real input tables, the CPSC recall check, and the complaint evidence export.
+
 ## Run the cleaning job (on the cluster)
 
 ```bash

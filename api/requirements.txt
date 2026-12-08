@@ -1,0 +1,6 @@
+duckdb==1.4.3
+pymongo==4.15.5
+fastapi==0.121.3
+uvicorn==0.38.0
+pymilvus==2.5.18
+requests==2.32.5
