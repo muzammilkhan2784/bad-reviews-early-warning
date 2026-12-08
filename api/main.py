@@ -1,9 +1,13 @@
 """Read-only API for the batch results and current Kafka replay."""
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from functools import lru_cache
 import os
+from pathlib import Path
+import threading
 from typing import Annotated
 
+import duckdb
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pymongo import MongoClient
@@ -13,6 +17,64 @@ from api.storage import active_snapshot, connect, database
 
 PUBLIC_FIELDS = {"_id": 0, "snapshot": 0}
 TIMING_BUCKETS = ("dead_on_arrival", "early", "durability", "wear_out", "unknown")
+
+# Backtest outputs (read-only) from alerts/backtest.py, 30-day defect+safety rule.
+DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
+FLAGS_FILE = DATA_DIR / "backtest" / "flags_defect_safety_30d.parquet"
+DETAIL_GLOB = DATA_DIR / "product_daily_detail_ds" / "**" / "*.parquet"
+REVIEWS_GLOB = DATA_DIR / "reviews_clean" / "**" / "*.parquet"
+LABELS_GLOB = DATA_DIR / "reviews_labeled" / "**" / "*.parquet"
+DATA_END = "2023-09-12"  # last review date, from alerts/results/backtest_settings.txt
+
+
+@lru_cache(maxsize=1)
+def backtest_outcomes():
+    """Per flagged product: rating when flagged, when it fell, and the star-only rule's flag."""
+    if not FLAGS_FILE.is_file():
+        return {}
+    try:
+        return _read_outcomes()
+    except duckdb.Error:
+        return {}
+
+
+def _read_outcomes():
+    with duckdb.connect() as sql:
+        # n_safety_30d / n_defect_30d: labelled reviews in the 30 days up to the flag.
+        cursor = sql.execute("""
+            WITH a AS (
+                SELECT * FROM read_parquet(?) WHERE rule = 'problem-share alert' AND draw = 0
+            ), s AS (
+                SELECT parent_asin, flag_date FROM read_parquet(?) WHERE rule = 'star-only rule' AND draw = 0
+            ), mix AS (
+                SELECT a.parent_asin,
+                       count(*) FILTER (WHERE l.complaint_type = 'safety') AS n_safety_30d,
+                       count(*) FILTER (WHERE l.complaint_type = 'defect') AS n_defect_30d
+                FROM a
+                JOIN read_parquet(?, hive_partitioning = true) r
+                  ON r.parent_asin = a.parent_asin
+                 AND r.review_date BETWEEN CAST(a.flag_date AS DATE) - INTERVAL 29 DAY AND CAST(a.flag_date AS DATE)
+                JOIN read_parquet(?, hive_partitioning = true) l USING (review_id)
+                GROUP BY a.parent_asin
+            )
+            SELECT a.parent_asin, CAST(a.flag_date AS DATE) AS flag_date, a.rating_at_flag,
+                   CAST(a.fall_date AS DATE) AS fall_date, a.lead_days, a.already_dropped,
+                   a.bad_after_flag, CAST(s.flag_date AS DATE) AS star_only_date,
+                   coalesce(mix.n_safety_30d, 0) AS n_safety_30d,
+                   coalesce(mix.n_defect_30d, 0) AS n_defect_30d
+            FROM a LEFT JOIN s USING (parent_asin) LEFT JOIN mix USING (parent_asin)
+        """, [str(FLAGS_FILE), str(FLAGS_FILE), str(REVIEWS_GLOB), str(LABELS_GLOB)])
+        columns = [column[0] for column in cursor.description]
+        rows = cursor.fetchall()
+    out = {}
+    for values in rows:
+        row = dict(zip(columns, values))
+        for field in ("flag_date", "fall_date", "star_only_date"):
+            row[field] = row[field].isoformat() if row[field] else None
+        if row["lead_days"] is not None:
+            row["lead_days"] = int(row["lead_days"])
+        out[row.pop("parent_asin")] = row
+    return out
 
 
 @asynccontextmanager
@@ -81,7 +143,7 @@ def first_alerts(db, scope):
 
 
 @app.get("/api/alerts")
-def alerts(data: Dataset, limit: Limit = 100, department: str | None = None):
+def alerts(data: Dataset, limit: Annotated[int, Query(ge=1, le=500)] = 100, department: str | None = None):
     db, active = data
     scope = {"snapshot": active["snapshot"]}
     if department:
@@ -94,7 +156,8 @@ def alerts(data: Dataset, limit: Limit = 100, department: str | None = None):
         PUBLIC_FIELDS,
     )
     by_id = {product["parent_asin"]: product for product in products}
-    return [row | by_id.get(row["parent_asin"], {}) for row in items]
+    outcomes = backtest_outcomes()
+    return [row | by_id.get(row["parent_asin"], {}) | outcomes.get(row["parent_asin"], {}) for row in items]
 
 
 @app.get("/api/departments")
@@ -147,6 +210,35 @@ def product_history(parent_asin: str, data: Dataset, request: Request):
     }
 
 
+@app.get("/api/products/{parent_asin}/outcome")
+def product_outcome(parent_asin: str):
+    """What happened after the flag (backtest), the usual problem share that day, and the overall rating over time."""
+    outcome = backtest_outcomes().get(parent_asin)
+    if outcome is None:
+        return {"found": False, "data_end": DATA_END}
+    baseline = own = dept = None
+    overall = []
+    try:
+        with duckdb.connect() as sql:
+            # Read-only: one row per product-day from alerts/product_daily.py.
+            found = sql.execute(
+                "SELECT CAST(date AS VARCHAR), avg_rating_to_date, baseline_share, own_share, dept_normal "
+                "FROM read_parquet(?, hive_partitioning = true) WHERE parent_asin = ? ORDER BY date",
+                [str(DETAIL_GLOB), parent_asin],
+            ).fetchall()
+        for day, rating, base, own_share, dept_normal in found:
+            if rating is not None:
+                overall.append([day, round(rating, 4)])
+            if day == outcome["flag_date"]:
+                baseline, own, dept = base, own_share, dept_normal
+    except duckdb.Error:
+        pass
+    return {
+        "found": True, "data_end": DATA_END, **outcome, "baseline_share": baseline,
+        "own_share": own, "dept_normal": dept, "overall_rating": overall,
+    }
+
+
 @app.get("/api/live")
 def live_feed(request: Request, limit: Limit = 50):
     live = request.app.state.live
@@ -161,11 +253,30 @@ def live_feed(request: Request, limit: Limit = 50):
     return {"status": "replaying" if info else "waiting", "run": info, "alerts": entries}
 
 
+# One Milvus client for the whole process. Opening and closing a client per request broke
+# searches that were still running (pymilvus shares one connection per address).
+_milvus_lock = threading.Lock()
+_milvus_client = None
+
+
+def milvus_client(fresh=False):
+    global _milvus_client
+    from pymilvus import MilvusClient
+
+    if fresh or _milvus_client is None:
+        _milvus_client = MilvusClient(
+            uri=os.getenv("MILVUS_URI", "http://localhost:19530"),
+            token=os.getenv("MILVUS_TOKEN", ""),
+            timeout=10,
+        )
+    return _milvus_client
+
+
 @app.get("/api/products/{parent_asin}/similar-complaints")
 def similar_complaints(parent_asin: str, data: Dataset, limit: Annotated[int, Query(ge=1, le=50)] = 8):
     from pymilvus.exceptions import MilvusException
 
-    from vector.search import evidence_for_product, milvus
+    from vector.search import evidence_for_product
 
     db, active = data
     snapshot = active["snapshot"]
@@ -174,12 +285,33 @@ def similar_complaints(parent_asin: str, data: Dataset, limit: Annotated[int, Qu
     index = db.vector_indexes.find_one({"_id": snapshot})
     if index is None:
         return {"status": "not_indexed", "complaints": []}
+    evidence = None
+    with _milvus_lock:
+        for attempt in (0, 1):
+            try:
+                evidence = evidence_for_product(db, milvus_client(fresh=attempt > 0), snapshot, index, parent_asin, limit)
+                break
+            except MilvusException as exc:
+                if attempt:
+                    raise HTTPException(503, "The complaint search is temporarily unavailable") from exc
+    stars = review_stars(parent_asin, [row["review_id"] for row in evidence])
+    return {"status": "ready", "complaints": [row | {"rating": stars.get(row["review_id"])} for row in evidence]}
+
+
+def review_stars(parent_asin, review_ids):
+    """Star rating of each quoted review (read-only lookup in reviews_clean)."""
+    if not review_ids:
+        return {}
     try:
-        with milvus() as client:
-            evidence = evidence_for_product(db, client, snapshot, index, parent_asin, limit)
-    except MilvusException as exc:
-        raise HTTPException(503, "The complaint search is temporarily unavailable") from exc
-    return {"status": "ready", "complaints": evidence}
+        with duckdb.connect() as sql:
+            found = sql.execute(
+                "SELECT review_id, rating FROM read_parquet(?, hive_partitioning = true) "
+                "WHERE parent_asin = ? AND list_contains(?, review_id)",
+                [str(REVIEWS_GLOB), parent_asin, review_ids],
+            ).fetchall()
+    except duckdb.Error:
+        return {}
+    return dict(found)
 
 
 def recall_rows(db, check):

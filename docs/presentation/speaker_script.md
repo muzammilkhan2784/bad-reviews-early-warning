@@ -147,21 +147,21 @@ Rohit will show you where all of this ends up.
 
 Thanks. This is the dashboard. It is built with React and Plotly, with FastAPI and MongoDB behind it.
 
-The first page compares the departments. Electronics has the highest share of quality complaints, about 10 percent of all its reviews.
+We built it like a short report, not a wall of boxes. The first page opens with the answer: after an alert the rating falls about 1 time in 5, on a random day about 1 in 9.
 
-The heatmap shows the same thing month by month, so you can see when a department gets worse.
+On the right, the heatmap shows each department month by month. Darker means more 'it broke' or 'it's unsafe' reviews that month. Electronics is the highest in most months.
 
-Then there is the list of flagged products, and a live feed that fills up while the Kafka replay runs.
+Below it is the list of all 362 flagged products, and for each one what happened next: did the rating fall, or not.
 
 ## Slide 12: The dashboard: what to fix (Rohit, 1:15)
 
-When you open a flagged product you see its story.
+When you open a flagged product you see its story in one chart.
 
-This is a TCL TV. The red line is the share of defect reviews. The dotted line is our first alert, in October 2019.
+This is a TCL TV. The black line on top is the star rating shoppers saw. The orange bars below are days when complaints were above the alert line.
 
-Under the chart is the action card. It says who should act, here the seller. It names the main complaint, the part that fails, here the screen, and when it fails.
+We flagged it on 21 October 2019 at 3.83 stars. The rating fell to 3.53 about 47 days later. That orange band is the warning time.
 
-Then a short tip written for the seller, with a real quote from a buyer.
+On the right is what to fix: the part that failed, here the screen, who should fix it, here the seller, and a short tip with a real buyer quote.
 
 Below that we show similar complaints. We turn reviews into vectors with MiniLM and search them in Milvus, so the seller can read the evidence.
 
