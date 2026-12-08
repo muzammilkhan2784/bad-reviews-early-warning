@@ -53,11 +53,11 @@ The cleaning ran on the full data. The numbers below the first row are from the 
 | Part | Result |
 |---|---|
 | Cleaning (full data) | 217.5M raw reviews -> 214.9M clean, 14.5M products, about 3 hours on NYU Dataproc. Parquet is 7x faster to query than the raw JSON. |
-| Classifier | Quality problem or not: precision 0.76, recall 0.55, F1 0.64 (hybrid, 135 hand-labelled test reviews). Exact match over 10 types: 0.50. Labeller agreement 0.83 (kappa 0.79). |
-| Alerts | 329 flagged products. 18.9% are followed by a 0.3-star rating fall within a year, 1.7x a random day (11.1%). Alerts fire at a median 4.01 stars; a star-only rule fires at 3.70 and about 5 weeks later. The edge over the star-only rule on hit rate is not proven on the sample. |
-| Control vs treatment | Flagged products keep twice the 1-2 star share of matched products for the next 90 days, and lose 0.06 stars vs 0.01. |
-| Money (rough) | About $47 in avoided returns per flagged product, $554K a year across 5 departments (80% range $212K to $1.3M). Assumptions in `alerts/results/money_estimate.md`. |
-| Streaming | 17,033 Beauty reviews replayed through Kafka: 42 alerts on 15 products, identical to a plain Python run and to the batch table. |
+| Classifier | Quality problem or not: precision 0.79, recall 0.66, F1 0.72 (word lists alone, 135 hand-labelled test reviews; 0.73 with the Spark ML hybrid). Exact match over 10 types: 0.60. The first version of the word lists scored F1 0.59 and put 45.5% of bad reviews in "other"; the wider lists put 38.2% there. Labeller agreement 0.83 (kappa 0.79). |
+| Alerts | 362 flagged products. 19.8% are followed by a 0.3-star rating fall within a year, 1.8x a random day (11.1%). Alerts fire at a median 4.00 stars; a star-only rule fires at 3.74 and about 4 weeks later. The edge over the star-only rule on hit rate is not proven on the sample. |
+| Control vs treatment | Flagged products keep almost twice the 1-2 star share of matched products for the next 90 days, and lose 0.06 stars vs 0.01. |
+| Money (rough) | About $41 in avoided returns per flagged product, $716K a year across 5 departments (80% range $289K to $1.6M). Assumptions in `alerts/results/money_estimate.md`. |
+| Streaming | 17,033 Beauty reviews replayed through Kafka: 32 alerts on 15 products, identical to a plain Python run and to the batch table. |
 | Recall check | 2,506 CPSC recalls (2015 to 2023) against the sample: 3 candidate matches, none flagged. Needs the full data. |
 
 ## Folders

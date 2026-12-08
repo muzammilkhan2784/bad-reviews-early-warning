@@ -79,10 +79,10 @@ the producer: `docker compose restart spark`. Stop everything with `docker compo
 ## Test run (Dec 8, team sample, Beauty_and_Personal_Care from 2022-01-01)
 
 - Problem review = defect or safety, labelled inside the stream by `classify/rules.py`.
-- History before 2022: 2,480 products, department normal problem share 3.3%.
+- History before 2022: 2,480 products, department normal problem share 3.4%.
 - Stream: 17,033 reviews, 1,190 products, all 17,033 processed.
-- 135 products joined the watch list, 42 alerts fired on 15 products.
-- The 42 alerts match a plain Python run of `alert_rule.py` over the same reviews exactly
+- 132 products joined the watch list, 32 alerts fired on 15 products.
+- The 32 alerts match a plain Python run of `alert_rule.py` over the same reviews exactly
   (same products, same dates), so the Kafka partitions and micro-batches keep each product's
   reviews in order.
 - The same 15 products are the ones the batch table (`alerts/product_daily.py`) flags from 2022 on,

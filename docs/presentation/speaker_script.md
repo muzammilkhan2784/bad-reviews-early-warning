@@ -73,7 +73,7 @@ We have ten complaint types. The two that matter most are defect and safety. Tho
 
 We started from the MapReduce word counts and built word lists for each type. If a review fits more than one type, the most serious one wins.
 
-On the sample, 30 percent of bad reviews are defects and about 1.5 percent are safety. Almost half are 'other', like 'not worth it', and we leave those out on purpose.
+On the sample, 34 percent of bad reviews are defects and about 2 percent are safety. A bit over a third are 'other', like 'not worth it', and we leave those out on purpose.
 
 ## Slide 6: How good is the classifier (Tanisha, 1:15)
 
@@ -81,9 +81,11 @@ To test it, two of us labelled 300 reviews by hand. On the 30 reviews we both la
 
 We compared four methods: the word lists, a Spark ML model, a model trained on the hand labels, and a hybrid.
 
-The hybrid is best. Across all ten types it gets about half of the reviews exactly right. That sounds low, but ten classes is hard and many reviews are vague.
+Our first word lists put almost half of the bad reviews in 'other'. So we read samples of those, added the phrases the lists missed, and removed the wrong matches. The score on test reviews we never tuned on went from 0.59 to 0.72.
 
-What matters for alerts is one question: is this a quality problem or not. There the precision is 76 percent. So when we say defect or safety, we are right about three times out of four.
+Now the word lists and the hybrid are about level. Across all ten types they get 6 in 10 reviews exactly right. That sounds low, but ten classes is hard and many reviews are vague.
+
+What matters for alerts is one question: is this a quality problem or not. There the precision is 79 percent. So when we say defect or safety, we are right about four times out of five.
 
 We also pull out the part that failed and how long it lasted. Most failures happen in the first 90 days.
 
@@ -107,9 +109,9 @@ The big question is: do the alerts come before the rating falls?
 
 We replayed history in date order. For each flagged product we asked: does its rating fall by 0.3 stars within a year?
 
-For our alert the answer is yes 19 percent of the time. For a random day it is 11 percent. So an alert is 1.7 times more likely than chance to be followed by a fall.
+For our alert the answer is yes 20 percent of the time. For a random day it is 11 percent. So an alert is 1.8 times more likely than chance to be followed by a fall.
 
-We also compared with a simple rule that only looks at stars. Our alert fires when the product still shows 4.0 stars. The star rule waits until 3.7. And our warning comes about five weeks earlier.
+We also compared with a simple rule that only looks at stars. Our alert fires when the product still shows 4.0 stars. The star rule waits until 3.7. And our warning comes about four weeks earlier.
 
 To be honest about it: most alerts are not followed by a fall. And on the small sample we cannot yet prove we beat the star rule on hit rate. An alert means look at this product now.
 
@@ -117,13 +119,13 @@ To be honest about it: most alerts are not followed by a fall. And on the small 
 
 Next we compared flagged products with similar products that were not flagged. Same department, same price range, same number of reviews.
 
-In the 90 days after the alert, flagged products keep getting twice the share of bad reviews. The problem does not go away by itself.
+In the 90 days after the alert, flagged products keep getting almost twice the share of bad reviews. The problem does not go away by itself.
 
 When we also match on rating, flagged products lose 0.06 stars in 90 days. The matched ones lose 0.01.
 
-We also made a rough money estimate, only for returns. It comes to about 47 dollars per flagged product, or around 550 thousand dollars a year across the five departments.
+We also made a rough money estimate, only for returns. It comes to about 41 dollars per flagged product, or around 700 thousand dollars a year across the five departments.
 
-That number rests on assumptions, and we list every one. The range is 200 thousand to 1.3 million.
+That number rests on assumptions, and we list every one. The range is 300 thousand to 1.6 million.
 
 Back to Muzammil for the live part.
 
@@ -135,7 +137,7 @@ So I replay the reviews through Kafka in date order, sped up. One week of review
 
 Spark Structured Streaming keeps a small state for each product: its last 30 days. It runs Tanisha's classifier on each new review and applies Quincy's rule.
 
-In our test we replayed 17 thousand Beauty reviews. 42 alerts fired on 15 products.
+In our test we replayed 17 thousand Beauty reviews. 32 alerts fired on 15 products.
 
 We checked it two ways. The alerts match a plain Python run exactly. And the 15 products are the same 15 that the batch job flags. So live and batch agree.
 
@@ -145,7 +147,7 @@ Rohit will show you where all of this ends up.
 
 Thanks. This is the dashboard. It is built with React and Plotly, with FastAPI and MongoDB behind it.
 
-The first page compares the departments. Electronics has the highest share of quality complaints, about 8 percent of all its reviews.
+The first page compares the departments. Electronics has the highest share of quality complaints, about 10 percent of all its reviews.
 
 The heatmap shows the same thing month by month, so you can see when a department gets worse.
 
@@ -155,7 +157,7 @@ Then there is the list of flagged products, and a live feed that fills up while 
 
 When you open a flagged product you see its story.
 
-This is a TCL TV. The red line is the share of defect reviews. The dotted line is our first alert, in November 2019.
+This is a TCL TV. The red line is the share of defect reviews. The dotted line is our first alert, in October 2019.
 
 Under the chart is the action card. It says who should act, here the seller. It names the main complaint, the part that fails, here the screen, and when it fails.
 
@@ -171,7 +173,7 @@ To wrap up. Review text does warn earlier than the star rating. Our alerts fire 
 
 The whole pipeline works end to end, from raw JSON to a live dashboard, and the batch and streaming paths give the same answer.
 
-The limits. The numbers today are from a 0.3 percent sample, so the ranges are wide. The classifier is right about three times out of four on quality problems, not always. And on the sample we found only three possible recall matches, so that check needs the full data.
+The limits. The numbers today are from a 0.3 percent sample, so the ranges are wide. The classifier is right about four times out of five on quality problems, not always. And on the sample we found only three possible recall matches, so that check needs the full data.
 
 Next we run the alert jobs on all 215 million reviews, and add a trained model on top of the word lists.
 

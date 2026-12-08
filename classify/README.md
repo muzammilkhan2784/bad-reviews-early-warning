@@ -14,7 +14,7 @@ Output tables (see `docs/columns.md`):
 | file | what it does |
 |---|---|
 | `rules.py` | the word lists and all the logic (complaint type, owner, failure days/bucket, failed part) |
-| `test_rules.py` | 37 tricky cases ("break out" = safety, "not worth it" = other…). Run `python test_rules.py` after any change |
+| `test_rules.py` | 184 tricky cases ("break out" = safety, "not worth it" = other…). Run `python test_rules.py` after any change |
 | `01_label_reviews.ipynb` | applies the rules with Spark → `reviews_labeled` + summary CSVs in `results/` |
 | `02_make_labeling_sheet.ipynb` | picks 300 bad reviews → `hand_labels.xlsx` (the answer sheet) |
 | `sheet_layout.py` | the sheet layout: labeller split, tune/test split, owner formula, agreement_check tab |
@@ -74,21 +74,29 @@ Everything in `reviews_labeled` comes from keyword rules (`rules.py`) and a Spar
 Nothing is sent to ChatGPT/Claude, so it scales to the full 34M reviews. Only the optional seller-tip text in
 notebook 04 can use an LLM (a few hundred products).
 
-## Results on the hand labels (Dec 7)
+## Results on the hand labels (Dec 8, wider word lists)
 
 300 reviews labelled by Tanisha (1–150) and Muzammil (151–300). Rules were tuned on rows 1–100 only;
 scores below are on the **135 random reviews in rows 101–300** (`results/model_comparison.csv`).
 
 | method | accuracy | macro-F1 | quality problem precision | recall | F1 |
 |---|---|---|---|---|---|
-| A word lists | 47% | 0.32 | 76% | 48% | 0.59 |
-| B model (weak labels) | 48% | 0.41 | 73% | 50% | 0.59 |
-| C model (hand labels) | 42% | 0.18 | 64% | 47% | 0.54 |
-| D hybrid | 50% | 0.32 | 76% | 55% | 0.64 |
+| A word lists | 60% | 0.43 | 79% | 66% | 0.72 |
+| B model (weak labels) | 60% | 0.47 | 82% | 64% | 0.72 |
+| C model (hand labels) | 47% | 0.21 | 79% | 52% | 0.63 |
+| D hybrid | 62% | 0.44 | 77% | 69% | 0.73 |
 
-* Tuning raised rows 1–100 from 52% to 81%, but the test rows stayed at about 50%: the new phrases did not carry over
-  to unseen reviews. This is reported as is.
-* The word lists are precise for safety (92%), fake, packaging, but miss about half of real defects (they stay `other`).
+First version of the word lists (Dec 7), same test rows: A 47% / F1 0.59, D hybrid 50% / F1 0.64.
+
+* Tuning on rows 1–100 alone did not carry over to the test rows (they stayed at about 50%). What did work: reading
+  samples of the 93k unlabelled bad reviews that landed in `other`, adding 151 checked patterns for the complaints the
+  lists missed ("lasted 3 months", "then died", "only one of three worked"), and fixing wrong matches ("toxic smell",
+  "on Fire TV", Beauty "doesn't last"). The test rows were never looked at for this and were scored once at the end.
+* `other` fell from 45.5% to 38.2% of bad reviews. On the test rows the lists still say `other` 40% of the time and the
+  hand labels 28%, so some real complaints are still missed.
+* The word lists are precise for safety (92%), fake, packaging, and now find about 6 in 10 real defects (was 5 in 10).
+* `python score_rules.py --reviews <reviews_clean>` scores `rules.py` on the hand labels without Spark.
+* The wider lists label about 4x slower than the first version.
   So `reviews_labeled` **undercounts** problems; trends over time and between departments are still comparable
   because the same rules run everywhere.
 * Labeller agreement on 30 double-labelled rows (15 each, labelled blind): 83%, Cohen's kappa 0.78.

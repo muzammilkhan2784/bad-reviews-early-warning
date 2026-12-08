@@ -54,28 +54,28 @@ On the full data: `spark-submit --py-files alerts/config.py alerts/<script>.py -
 <reviews_labeled>`. Use the default matching options for `control_treatment.py` (the ones above are for the small
 sample) and `money.py --product-share 1`.
 
-## Results on the sample (Dec 7, defect + safety, 30-day window)
+## Results on the sample (Dec 8, wider word lists, defect + safety, 30-day window)
 
 Tables are in `results/`. The sample is small (0.3% of products), so read these as first results.
 
 | Rule | Followed by a 0.3-star fall within a year | vs random | Median warning | Rating when flagged |
 |---|---|---|---|---|
-| **Our alert** | **18.9%** (95% range 14.8-23.7) | **1.7x** | **92 days** | **4.01** |
-| Star-only rule (same number of flags) | 17.4% (13.5-22.1) | 1.6x | 55 days | 3.70 |
+| **Our alert** (362 products) | **19.8%** (95% range 15.9-24.5) | **1.8x** | **82 days** | **4.00** |
+| Star-only rule (same number of flags) | 16.8% (13.2-21.2) | 1.5x | 54 days | 3.74 |
 | Random day (base rate) | 11.1% (9.4-13.1) | 1.0x | | 4.36 |
 
 - **Alerts beat chance** and fire while the product still shows about 4 stars, about 3 months before the rating falls.
 - **The edge over a star-only rule is not proven yet** (ranges overlap); the full data should tell.
-- **30 days is the best window.** 14 is no better than chance; 60 is no better than 30.
-- **Most alerts (81%) are not followed by a fall.** An alert means "look at this product now", not a prediction.
-- **By department:** best in Toys, Home and Electronics. Clothing and Beauty are too uncertain to call: Clothing
-  ratings fall mostly over fit (25%) and listing (11%) complaints, not defects (21%), and the defect labels there
-  look right.
-- **Control vs treatment:** flagged products keep twice the 1-2 star share of matched products (27.5% vs 13.7%) in
+- **30 days is the best window** (1.8x chance; 14 days 1.5x, 60 days 1.6x).
+- **Most alerts (80%) are not followed by a fall.** An alert means "look at this product now", not a prediction.
+- **By department:** best in Toys (3.2x chance), then Electronics and Home (about 1.5x). Clothing is too uncertain
+  to call, and in Beauty the alert is no better than chance: Beauty has few defect complaints, and Clothing ratings
+  fall mostly over fit (28%) and listing (11%) complaints, not defects (24%).
+- **Control vs treatment:** flagged products keep almost twice the 1-2 star share of matched products (26.8% vs 14.3%) in
   the 90 days after the alert. Matched on rating too, they lose 0.06 stars vs 0.01 (difference -0.05, range -0.08
   to -0.02). Nobody acted on these alerts, so this is what happens if nobody does.
-- **Money:** about $47 in returns per flagged product over 90 days, $554K a year across the 5 departments (80%
-  range $212K-$1.3M, from a Monte Carlo). Lost sales and safety costs are not included.
+- **Money:** about $41 in returns per flagged product over 90 days, $716K a year across the 5 departments (80%
+  range $289K-$1.6M, from a Monte Carlo). Lost sales and safety costs are not included.
 
 ## Notes
 
