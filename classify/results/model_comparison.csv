@@ -1,13 +1,13 @@
 reviews,method,accuracy,macro_f1,quality_precision,quality_recall,quality_f1,n
-"test rows, random (headline)",A word lists,0.474,0.318,0.757,0.483,0.589,135
-"test rows, random (headline)",B model (weak labels),0.481,0.406,0.725,0.5,0.592,135
-"test rows, random (headline)","C model (hand labels, CV)",0.422,0.176,0.643,0.466,0.54,135
-"test rows, random (headline)",D hybrid,0.496,0.321,0.762,0.552,0.64,135
-"test rows, all",A word lists,0.495,0.502,0.745,0.487,0.589,200
-"test rows, all",B model (weak labels),0.43,0.35,0.698,0.474,0.565,200
-"test rows, all","C model (hand labels, CV)",0.36,0.149,0.581,0.462,0.514,200
-"test rows, all",D hybrid,0.51,0.506,0.75,0.538,0.627,200
-"tune rows, all (rules were tuned on these)",A word lists,0.81,0.794,0.947,0.947,0.947,100
-"tune rows, all (rules were tuned on these)",B model (weak labels),0.55,0.383,0.821,0.605,0.697,100
-"tune rows, all (rules were tuned on these)","C model (hand labels, CV)",0.33,0.124,0.531,0.447,0.486,100
-"tune rows, all (rules were tuned on these)",D hybrid,0.8,0.788,0.923,0.947,0.935,100
+"test rows, random (headline)",A word lists,0.6,0.434,0.792,0.655,0.717,135
+"test rows, random (headline)",B model (weak labels),0.6,0.468,0.822,0.638,0.718,135
+"test rows, random (headline)","C model (hand labels, CV)",0.474,0.208,0.789,0.517,0.625,135
+"test rows, random (headline)",D hybrid,0.615,0.437,0.769,0.69,0.727,135
+"test rows, all",A word lists,0.61,0.57,0.781,0.641,0.704,200
+"test rows, all",B model (weak labels),0.545,0.484,0.787,0.615,0.691,200
+"test rows, all","C model (hand labels, CV)",0.395,0.157,0.667,0.513,0.58,200
+"test rows, all",D hybrid,0.625,0.574,0.768,0.679,0.721,200
+"tune rows, all (rules were tuned on these)",A word lists,0.78,0.664,0.902,0.974,0.937,100
+"tune rows, all (rules were tuned on these)",B model (weak labels),0.63,0.544,0.871,0.711,0.783,100
+"tune rows, all (rules were tuned on these)","C model (hand labels, CV)",0.3,0.119,0.571,0.526,0.548,100
+"tune rows, all (rules were tuned on these)",D hybrid,0.78,0.664,0.902,0.974,0.937,100

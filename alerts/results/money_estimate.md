@@ -1,13 +1,13 @@
 # Money estimate (rough)
 
-What fixing a flagged product at alert time could save in **returns** over the 90 days after the alert (`alerts/money.py`, reviews_sample).
+What fixing a flagged product at alert time could save in **returns** over the 90 days after the alert (`alerts/money.py`, data/reviews_clean).
 
 | | Median | 80% range |
 |---|---|---|
-| Extra bad reviews vs matched products (measured) | 1.6 | 0.7 - 2.4 |
-| Returns avoided per product | 5 | 2 - 10 |
-| Money saved per flagged product | $47 | $18 - $105 |
-| **Money saved per year, 5 departments** (12,000 flagged products) | **$554K** | **$212K - $1.3M** |
+| Extra bad reviews vs matched products (measured) | 1.3 | 0.7 - 1.9 |
+| Returns avoided per product | 4 | 2 - 8 |
+| Money saved per flagged product | $41 | $17 - $91 |
+| **Money saved per year, 5 departments** (17,667 flagged products) | **$716K** | **$289K - $1.6M** |
 
 **How:** extra bad reviews x share a fix prevents x share of the 90 days after the fix lands / share of unhappy buyers who write a review x share who return x the product's price x cost of a return.
 
@@ -15,14 +15,14 @@ What fixing a flagged product at alert time could save in **returns** over the 9
 
 | Input | Low | Central | High | Source |
 |---|---|---|---|---|
-| Extra bad reviews per product | 0.7 | 1.6 | 2.4 | Measured: control vs treatment, matched on rating too (125 products; range = 80%) |
+| Extra bad reviews per product | 0.7 | 1.3 | 1.9 | Measured: control vs treatment, matched on rating too (143 products; range = 80%) |
 | Share of the extra bad reviews a fix prevents | 25% | 50% | 100% | Assumption (no source) |
 | Days from the alert until fixed units reach buyers | 60 days | 30 days | 14 days | Assumption (no source) |
 | Share of unhappy buyers who write a review | 10% | 5% | 2% | No source found; surveys overstate it |
 | Share of unhappy buyers who return the item | 30% | 50% | 70% | Assumption (no source) |
 | Cost of one return as a share of the item price | 20% | 27% | 30% | Appriss 30%, Optoro 27%, Eightx floor 21% |
 
-Prices are each product's own (missing: department median). Flagged products per year: 36 first alerts in 2022, scaled up from the sample (0.003 of products).
+Prices are each product's own (missing: department median). Flagged products per year: 53 first alerts in 2022, scaled up from the sample (0.003 of products).
 
 **Biggest drivers of the range:** extra bad reviews x price, share of unhappy buyers who write a review, share of the extra bad reviews a fix prevents. The measured one will narrow on the full data; the others need outside information.
 

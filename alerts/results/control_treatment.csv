@@ -1,17 +1,17 @@
 matched_on,measure,period,flagged,matched_controls,difference,diff_95_low,diff_95_high,products,flagged_with_follow_up,flagged_matched
-dept + year + price + review count,rating_at_index,before (balance check),3.8668,4.3137,-0.4469,-0.5321,-0.3687,238,329.0,238.0
-dept + year + price + review count,stars_prev_90d,before (balance check),3.676,4.2494,-0.5735,-0.6713,-0.4853,238,329.0,238.0
-dept + year + price + review count,bad_share_prev_90d,before (balance check),0.2906,0.1335,0.1571,0.1341,0.1802,238,329.0,238.0
-dept + year + price + review count,reviews_prev_90d,before (balance check),38.2101,31.7203,6.4898,1.3247,11.0056,238,329.0,238.0
-dept + year + price + review count,rating_change_90d,next 90 days,-0.0473,-0.0159,-0.0314,-0.061,0.0009,238,329.0,238.0
-dept + year + price + review count,stars_next_90d,next 90 days,3.6796,4.2369,-0.5573,-0.6518,-0.466,238,329.0,238.0
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.275,0.1368,0.1382,0.114,0.1626,238,329.0,238.0
-dept + year + price + review count,reviews_next_90d,next 90 days,47.8361,27.2242,20.6119,13.0549,29.0109,238,329.0,238.0
-dept + year + price + review count + rating (0.5 stars),rating_at_index,before (balance check),4.1403,4.1995,-0.0593,-0.0902,-0.0297,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),stars_prev_90d,before (balance check),3.9394,4.1309,-0.1915,-0.2656,-0.1233,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),bad_share_prev_90d,before (balance check),0.2251,0.1574,0.0678,0.048,0.0866,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),reviews_prev_90d,before (balance check),45.64,35.7469,9.8931,2.6811,17.0077,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0586,-0.0091,-0.0495,-0.0795,-0.0213,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.8883,4.1228,-0.2345,-0.3483,-0.1134,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2245,0.1658,0.0587,0.0292,0.0879,125,329.0,125.0
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,48.856,28.1473,20.7087,11.9601,31.6237,125,329.0,125.0
+dept + year + price + review count,rating_at_index,before (balance check),3.9009,4.3018,-0.4009,-0.4809,-0.3269,267,362.0,267.0
+dept + year + price + review count,stars_prev_90d,before (balance check),3.703,4.2407,-0.5377,-0.6271,-0.4495,267,362.0,267.0
+dept + year + price + review count,bad_share_prev_90d,before (balance check),0.2829,0.1342,0.1487,0.1281,0.1718,267,362.0,267.0
+dept + year + price + review count,reviews_prev_90d,before (balance check),38.9925,34.7026,4.29,-1.7265,9.4766,267,362.0,267.0
+dept + year + price + review count,rating_change_90d,next 90 days,-0.0476,-0.0172,-0.0304,-0.0565,-0.0007,267,362.0,267.0
+dept + year + price + review count,stars_next_90d,next 90 days,3.7126,4.2038,-0.4912,-0.5901,-0.3955,267,362.0,267.0
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.2683,0.1428,0.1254,0.1007,0.1481,267,362.0,267.0
+dept + year + price + review count,reviews_next_90d,next 90 days,48.8127,29.3762,19.4365,12.1972,27.038,267,362.0,267.0
+dept + year + price + review count + rating (0.5 stars),rating_at_index,before (balance check),4.16,4.2185,-0.0585,-0.085,-0.031,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),stars_prev_90d,before (balance check),3.958,4.1583,-0.2003,-0.2655,-0.1376,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),bad_share_prev_90d,before (balance check),0.2181,0.1473,0.0708,0.0526,0.0883,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),reviews_prev_90d,before (balance check),47.1818,41.04,6.1418,-2.4154,14.0745,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0569,-0.008,-0.0488,-0.0772,-0.0219,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.9466,4.1329,-0.1863,-0.2922,-0.0845,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2101,0.1602,0.0499,0.0221,0.0752,143,362.0,143.0
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,53.5455,34.2287,19.3168,8.966,30.9704,143,362.0,143.0

@@ -1,41 +1,41 @@
 matched_on,measure,period,flagged,matched_controls,difference,diff_95_low,diff_95_high,products,flagged_with_follow_up,flagged_matched,department
-dept + year + price + review count,rating_change_90d,next 90 days,-0.0127,-0.0203,0.0077,-0.0673,0.0857,17,,,Beauty_and_Personal_Care
-dept + year + price + review count,stars_next_90d,next 90 days,3.9267,4.1889,-0.2622,-0.5791,0.0545,17,,,Beauty_and_Personal_Care
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.2255,0.1578,0.0677,-0.0219,0.1522,17,,,Beauty_and_Personal_Care
-dept + year + price + review count,reviews_next_90d,next 90 days,69.3529,40.9608,28.3922,-2.3137,66.849,17,,,Beauty_and_Personal_Care
-dept + year + price + review count,rating_change_90d,next 90 days,-0.0065,-0.0104,0.0038,-0.0566,0.0802,43,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count,stars_next_90d,next 90 days,3.8345,4.2373,-0.4029,-0.5821,-0.2194,43,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.2282,0.1349,0.0933,0.0487,0.14,43,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count,reviews_next_90d,next 90 days,72.814,28.9686,43.8453,20.6328,72.6805,43,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count,rating_change_90d,next 90 days,-0.0403,-0.0274,-0.013,-0.0574,0.0277,60,,,Electronics
-dept + year + price + review count,stars_next_90d,next 90 days,3.7409,4.1545,-0.4136,-0.5479,-0.279,60,,,Electronics
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.2624,0.1591,0.1032,0.071,0.138,60,,,Electronics
-dept + year + price + review count,reviews_next_90d,next 90 days,38.95,34.2056,4.7444,-9.3344,19.6989,60,,,Electronics
-dept + year + price + review count,rating_change_90d,next 90 days,-0.0586,-0.0124,-0.0462,-0.0979,0.003,85,,,Home_and_Kitchen
-dept + year + price + review count,stars_next_90d,next 90 days,3.5973,4.3172,-0.7199,-0.9013,-0.5381,85,,,Home_and_Kitchen
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.297,0.1176,0.1795,0.1353,0.2254,85,,,Home_and_Kitchen
-dept + year + price + review count,reviews_next_90d,next 90 days,35.0,22.1527,12.8473,2.7506,21.095,85,,,Home_and_Kitchen
-dept + year + price + review count,rating_change_90d,next 90 days,-0.1017,-0.0092,-0.0925,-0.2057,0.0433,33,,,Toys_and_Games
-dept + year + price + review count,stars_next_90d,next 90 days,3.4514,4.2041,-0.7528,-1.0777,-0.4378,33,,,Toys_and_Games
-dept + year + price + review count,bad_share_next_90d,next 90 days,0.3274,0.1372,0.1903,0.1203,0.2674,33,,,Toys_and_Games
-dept + year + price + review count,reviews_next_90d,next 90 days,53.4242,18.2444,35.1798,17.9882,58.6306,33,,,Toys_and_Games
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0152,-0.0091,-0.0061,-0.1144,0.115,9,,,Beauty_and_Personal_Care
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,4.0375,4.1407,-0.1033,-0.4594,0.2506,9,,,Beauty_and_Personal_Care
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.1997,0.1588,0.041,-0.0354,0.128,9,,,Beauty_and_Personal_Care
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,73.2222,43.5,29.7222,-14.8361,92.2361,9,,,Beauty_and_Personal_Care
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0367,-0.0145,-0.0222,-0.0661,0.0276,28,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,4.0017,4.0981,-0.0963,-0.3755,0.1965,28,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.1832,0.1682,0.015,-0.0584,0.0809,28,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,77.2857,27.1905,50.0952,26.0343,84.8671,28,,,Clothing_Shoes_and_Jewelry
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0381,-0.0165,-0.0217,-0.0631,0.0218,30,,,Electronics
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.9635,4.0847,-0.1212,-0.2829,0.0361,30,,,Electronics
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2064,0.1714,0.035,-0.0118,0.0829,30,,,Electronics
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,38.2,41.0833,-2.8833,-18.6867,10.7008,30,,,Electronics
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0691,-0.0048,-0.0644,-0.1235,-0.0167,45,,,Home_and_Kitchen
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.7911,4.1266,-0.3355,-0.5515,-0.1349,45,,,Home_and_Kitchen
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2545,0.1724,0.0821,0.0321,0.1357,45,,,Home_and_Kitchen
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,35.4444,19.65,15.7944,9.3071,21.976,45,,,Home_and_Kitchen
-dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.1467,0.0043,-0.151,-0.2994,-0.0399,13,,,Toys_and_Games
-dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.7039,4.2385,-0.5347,-0.8566,-0.1898,13,,,Toys_and_Games
-dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2688,0.1298,0.139,0.065,0.2104,13,,,Toys_and_Games
-dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,41.7692,19.141,22.6282,10.4359,35.9269,13,,,Toys_and_Games
+dept + year + price + review count,rating_change_90d,next 90 days,-0.0241,-0.0333,0.0092,-0.0381,0.0585,20,,,Beauty_and_Personal_Care
+dept + year + price + review count,stars_next_90d,next 90 days,3.9275,4.2118,-0.2844,-0.558,-0.0028,20,,,Beauty_and_Personal_Care
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.2198,0.1554,0.0644,-0.0177,0.1395,20,,,Beauty_and_Personal_Care
+dept + year + price + review count,reviews_next_90d,next 90 days,75.95,37.8917,38.0583,5.9454,75.1631,20,,,Beauty_and_Personal_Care
+dept + year + price + review count,rating_change_90d,next 90 days,-0.005,-0.0103,0.0053,-0.0436,0.0713,52,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count,stars_next_90d,next 90 days,3.9012,4.2142,-0.313,-0.4887,-0.154,52,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.2166,0.1397,0.0769,0.0383,0.1183,52,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count,reviews_next_90d,next 90 days,64.0192,32.9385,31.0808,9.5082,55.3349,52,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count,rating_change_90d,next 90 days,-0.0452,-0.0342,-0.011,-0.0494,0.0273,68,,,Electronics
+dept + year + price + review count,stars_next_90d,next 90 days,3.6705,4.0412,-0.3707,-0.5232,-0.2201,68,,,Electronics
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.2753,0.1852,0.09,0.0497,0.1299,68,,,Electronics
+dept + year + price + review count,reviews_next_90d,next 90 days,43.9559,38.4588,5.4971,-9.8862,19.6502,68,,,Electronics
+dept + year + price + review count,rating_change_90d,next 90 days,-0.0538,-0.0072,-0.0466,-0.097,0.0007,96,,,Home_and_Kitchen
+dept + year + price + review count,stars_next_90d,next 90 days,3.6847,4.3038,-0.6191,-0.7981,-0.4505,96,,,Home_and_Kitchen
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.2827,0.1178,0.1649,0.1224,0.2119,96,,,Home_and_Kitchen
+dept + year + price + review count,reviews_next_90d,next 90 days,36.6146,23.0682,13.5464,6.8485,20.9417,96,,,Home_and_Kitchen
+dept + year + price + review count,rating_change_90d,next 90 days,-0.1204,-0.0123,-0.1081,-0.2223,0.0344,31,,,Toys_and_Games
+dept + year + price + review count,stars_next_90d,next 90 days,3.4366,4.2281,-0.7915,-1.1379,-0.4625,31,,,Toys_and_Games
+dept + year + price + review count,bad_share_next_90d,next 90 days,0.3261,0.1244,0.2017,0.1184,0.2798,31,,,Toys_and_Games
+dept + year + price + review count,reviews_next_90d,next 90 days,54.2258,17.5183,36.7075,17.3628,62.6841,31,,,Toys_and_Games
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0463,-0.031,-0.0153,-0.0773,0.0469,9,,,Beauty_and_Personal_Care
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,4.045,4.1185,-0.0734,-0.2554,0.1085,9,,,Beauty_and_Personal_Care
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.1836,0.1753,0.0083,-0.0335,0.0492,9,,,Beauty_and_Personal_Care
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,97.3333,41.7222,55.6111,-4.5056,123.3347,9,,,Beauty_and_Personal_Care
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.017,-0.0126,-0.0044,-0.0438,0.0351,33,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,4.1201,4.1195,0.0006,-0.2178,0.2233,33,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.1579,0.1641,-0.0062,-0.0582,0.0464,33,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,67.0909,30.9525,36.1384,12.8615,67.1909,33,,,Clothing_Shoes_and_Jewelry
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.0409,-0.0156,-0.0253,-0.0627,0.0113,36,,,Electronics
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.8771,4.0362,-0.1591,-0.3212,-0.0058,36,,,Electronics
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2239,0.1851,0.0388,-0.0084,0.0893,36,,,Electronics
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,55.0278,49.8611,5.1667,-22.0622,29.1434,36,,,Electronics
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.062,-0.0016,-0.0604,-0.1169,-0.0124,52,,,Home_and_Kitchen
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.9243,4.1876,-0.2633,-0.4434,-0.088,52,,,Home_and_Kitchen
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2258,0.1449,0.0808,0.0384,0.1263,52,,,Home_and_Kitchen
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,39.4231,27.8096,11.6135,1.1741,22.8182,52,,,Home_and_Kitchen
+dept + year + price + review count + rating (0.5 stars),rating_change_90d,next 90 days,-0.1891,0.0148,-0.2038,-0.3421,-0.0752,13,,,Toys_and_Games
+dept + year + price + review count + rating (0.5 stars),stars_next_90d,next 90 days,3.7199,4.2258,-0.5059,-0.8926,-0.1295,13,,,Toys_and_Games
+dept + year + price + review count + rating (0.5 stars),bad_share_next_90d,next 90 days,0.2599,0.1325,0.1275,0.0527,0.2015,13,,,Toys_and_Games
+dept + year + price + review count + rating (0.5 stars),reviews_next_90d,next 90 days,41.2308,19.7436,21.4872,8.5635,35.9744,13,,,Toys_and_Games
