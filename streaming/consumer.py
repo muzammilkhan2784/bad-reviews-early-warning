@@ -73,12 +73,37 @@ def parse_args():
     return p.parse_args()
 
 
-def load_history(spark, a):
+def complaint_type_udf():
+    """Tanisha's keyword classifier (classify/rules.py) as a Spark UDF.
+
+    Only 1 to 2 star reviews are labelled, like reviews_labeled (Table 2);
+    everything else is "none". If rules.py is not shipped with the job the
+    UDF is None and the rule falls back to 1 to 2 stars.
+    """
+    try:
+        import rules  # noqa: F401  (shipped with --py-files)
+    except ImportError:
+        return None
+
+    def label(text, department, title, rating):
+        if rating is None or rating > 2:
+            return "none"
+        import rules as _rules
+        return _rules.label_review(text or "", department, title)["complaint_type"]
+
+    return F.udf(label, T.StringType())
+
+
+def load_history(spark, a, label):
     """Batch step: department normal share and per-product history before --start."""
     hist = (spark.read.parquet(a.history)
             .where((F.col("department") == a.department)
                    & (F.col("review_ts") < F.to_timestamp(F.lit(a.start)))))
-    problem = F.col("rating") <= 2
+    if label is None:
+        problem = F.col("rating") <= 2
+    else:
+        hist = hist.withColumn("complaint_type", label("text", "department", "title", "rating")).cache()
+        problem = F.col("complaint_type").isin(sorted(R.PROBLEM_TYPES))
     dept_normal = hist.agg(F.avg(problem.cast("double"))).first()[0]
     rows = (hist.groupBy("parent_asin")
             .agg(F.count("*").alias("n"),
@@ -153,7 +178,11 @@ def main():
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
 
-    dept_normal, seed = load_history(spark, a)
+    label = complaint_type_udf()
+    problem_rule = ("complaint_type in " + ", ".join(sorted(R.PROBLEM_TYPES)) + " (classify/rules.py)"
+                    if label is not None else "1-2 stars (rules.py not shipped)")
+    print(f"Problem review = {problem_rule}", flush=True)
+    dept_normal, seed = load_history(spark, a, label)
     print(f"History before {a.start} for {a.department}: {len(seed):,} products, "
           f"department normal problem share {dept_normal:.1%}", flush=True)
 
@@ -163,7 +192,7 @@ def main():
     db.product_status.create_index("parent_asin", unique=True)
     db.run_info.insert_one({"department": a.department, "start": a.start,
                             "dept_normal": dept_normal, "products_in_history": len(seed),
-                            "rule": {**cfg.__dict__, "problem": "1-2 stars until complaint_type exists"}})
+                            "rule": {**cfg.__dict__, "problem": problem_rule}})
 
     reviews = (spark.readStream.format("kafka")
                .option("kafka.bootstrap.servers", a.kafka)
@@ -174,6 +203,11 @@ def main():
                .select(F.from_json(F.col("value").cast("string"), REVIEW_SCHEMA).alias("r"))
                .select("r.*")
                .withColumn("review_ts", F.timestamp_millis("review_ts_ms")))
+    if label is not None:
+        # Classify each review as it arrives, unless the producer already sent a label.
+        reviews = reviews.withColumn(
+            "complaint_type",
+            F.coalesce(F.col("complaint_type"), label("text", "department", "title", "rating")))
 
     results = reviews.groupBy("parent_asin").applyInPandasWithState(
         make_state_fn(dept_normal, seed, cfg), OUT_SCHEMA, "state string",

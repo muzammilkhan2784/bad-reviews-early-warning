@@ -1,11 +1,11 @@
 """Watch list and 30-day alert rule used by the streaming demo.
 
-The numbers in RuleConfig are stand-ins until Quincy's batch rule (alerts/)
-is final. Change them here and both the consumer and any test pick them up.
+The numbers in RuleConfig match the batch rule in alerts/config.py (AlertConfig).
+Change them in both places so the live demo and product_daily agree.
 
 Rule, per product (parent_asin):
-  - A review is a "problem" when Tanisha's complaint_type is defect, safety,
-    fake or expired. Until that column exists, any 1 to 2 star review counts.
+  - A review is a "problem" when Tanisha's complaint_type is defect or safety
+    (as in the proposal). Until that column exists, any 1 to 2 star review counts.
   - Watch list: the product joins after its first problem review.
   - Alert: a watched product alerts when, over the last 30 days,
       * it has at least min_reviews reviews and min_problems problem reviews, and
@@ -18,13 +18,13 @@ Rule, per product (parent_asin):
 import datetime as dt
 from dataclasses import dataclass
 
-PROBLEM_TYPES = {"defect", "safety", "fake", "expired"}
+PROBLEM_TYPES = {"defect", "safety"}
 
 
 @dataclass(frozen=True)
 class RuleConfig:
     window_days: int = 30
-    min_reviews: int = 5      # reviews in the last 30 days
+    min_reviews: int = 10     # reviews in the last 30 days
     min_problems: int = 3     # problem reviews in the last 30 days
     ratio: float = 2.0        # 30-day share must be this many times the baseline
     min_history: int = 20     # older reviews needed before the product's own share is used

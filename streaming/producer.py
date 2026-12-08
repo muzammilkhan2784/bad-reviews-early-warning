@@ -72,7 +72,7 @@ def main():
                 "product_title": (r.product_title or "")[:150],
                 "rating": int(r.rating),
                 "title": (r.title or "")[:150],
-                "text": (r.text or "")[:300],
+                "text": (r.text or "")[:1500],
                 "review_ts_ms": int(r.review_ts.value // 1_000_000),
             })
         sent += len(g)

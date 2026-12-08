@@ -54,13 +54,14 @@ services:
         condition: service_started
     volumes:
       - ./:/app:ro
+      - ../classify/rules.py:/classify/rules.py:ro
       - ${SAMPLE_PATH:?Set SAMPLE_PATH in streaming/.env}:/data/reviews_sample.parquet:ro
     command:
       - /opt/spark/bin/spark-submit
       - --master
       - local[*]
       - --py-files
-      - /app/alert_rule.py
+      - /app/alert_rule.py,/classify/rules.py
       - /app/consumer.py
       - --history
       - /data/reviews_sample.parquet

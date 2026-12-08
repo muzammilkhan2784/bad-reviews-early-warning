@@ -27,18 +27,19 @@ reviews_clean Parquet --producer.py--> Kafka topic "reviews" (3 partitions, keye
 | `live_feed.py` | Prints alerts from MongoDB as they fire. |
 | `docker-compose.yml`, `Dockerfile.spark` | Kafka, MongoDB and Spark 3.5.3 in Docker. |
 
-## The rule (stand-in numbers until Quincy's are final)
+## The rule (same numbers as `alerts/config.py`)
 
-- **Problem review:** `complaint_type` is defect, safety, fake or expired. Until Tanisha's
-  classifier output is in the stream, any 1 to 2 star review counts.
+- **Problem review:** `complaint_type` is defect or safety. The consumer runs Tanisha's
+  keyword classifier (`classify/rules.py`) on every 1 to 2 star review as it arrives, and on
+  the history, so the stream and the batch table use the same definition.
 - **Watch list:** a product joins after its first problem review.
-- **Alert:** a watched product with at least **5** reviews and **3** problem reviews in the last
+- **Alert:** a watched product with at least **10** reviews and **3** problem reviews in the last
   30 days, whose 30-day problem share is at least **2x** its usual share. "Usual" is the
   department's normal share, or the product's own older share if that is higher and it has
   20+ older reviews.
 - The alert clears when the share falls back to usual. `alert_date` keeps the first day it fired.
 
-To change the numbers, edit `RuleConfig` in `alert_rule.py`.
+To change the numbers, edit `RuleConfig` in `alert_rule.py` and `AlertConfig` in `alerts/config.py` together.
 
 ## Run it
 
@@ -75,19 +76,22 @@ Terminal 3, play the reviews (Beauty_and_Personal_Care, Jan 2022 to Sep 2023, ab
 To run again, restart the consumer first (it clears MongoDB and starts from new messages), then
 the producer: `docker compose restart spark`. Stop everything with `docker compose down`.
 
-## Test run (Dec 6, team sample, Beauty_and_Personal_Care from 2022-01-01)
+## Test run (Dec 8, team sample, Beauty_and_Personal_Care from 2022-01-01)
 
-- History before 2022: 2,480 products, department normal problem share 16.0%.
+- Problem review = defect or safety, labelled inside the stream by `classify/rules.py`.
+- History before 2022: 2,480 products, department normal problem share 3.3%.
 - Stream: 17,033 reviews, 1,190 products, all 17,033 processed.
-- 316 products joined the watch list, 89 alerts fired.
-- The 89 alerts match a plain Python run of `alert_rule.py` over the same reviews exactly
+- 135 products joined the watch list, 42 alerts fired on 15 products.
+- The 42 alerts match a plain Python run of `alert_rule.py` over the same reviews exactly
   (same products, same dates), so the Kafka partitions and micro-batches keep each product's
   reviews in order.
+- The same 15 products are the ones the batch table (`alerts/product_daily.py`) flags from 2022 on,
+  so the live rule and the batch rule agree.
 
-## Still to plug in
+## How the pieces connect
 
-| From | What | Where it goes |
+| From | What | Where it is used |
 |---|---|---|
-| Quincy | Final alert numbers (minimum reviews, how far above usual) | `RuleConfig` in `alert_rule.py` |
-| Rohit | MongoDB database and collection names the dashboard reads | `--db` in `consumer.py`, collection names in `make_sink` |
-| Tanisha | `complaint_type` per review | Add it to the producer message; the consumer already reads it |
+| Quincy | Alert numbers (10 reviews, 3 problems, 2x usual) | `RuleConfig` in `alert_rule.py`, same as `alerts/config.py` |
+| Tanisha | `complaint_type` per review | `classify/rules.py` runs as a Spark UDF in `consumer.py` |
+| Rohit | Live alert feed in the dashboard | The API reads the `bad_reviews` database: start the dashboard with `LIVE_MONGO_URI=mongodb://host.docker.internal:27017` |

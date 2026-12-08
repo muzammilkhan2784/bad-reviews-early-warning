@@ -59,7 +59,7 @@ Labeling rules (agreed Dec 6):
 
 ## Table 3: product_daily (Quincy)
 
-One row per product per day.
+One row per product on each day its numbers change (a review comes in or leaves the 30-day window). Draw it as step lines.
 
 | Column | Meaning |
 |---|---|
@@ -89,6 +89,6 @@ One row per flagged product.
 - Tanisha: start from the raw review file. You only need text and rating.
 - Quincy: treat every review with is_negative = true as a problem for now. Switch to complaint_type when Table 2 exists.
   Table 2 only has 1 to 2 star reviews, so left-join it to Table 1 and treat missing rows as none.
-  Count a review as a problem when complaint_type is anything except other or price (or missing).
+  Count a review as a problem when complaint_type is defect or safety (as in the proposal).
   n_reviews_30d still counts every review from Table 1.
 - Rohit: use made-up rows with these column names, then swap in the real tables.
