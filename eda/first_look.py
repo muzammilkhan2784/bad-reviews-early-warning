@@ -173,7 +173,7 @@ for lab, colr in zip(labels, SEQ):
     left += pb[lab].values
 ax.set_xlim(0, 100)
 ax.set_xlabel("Share of products (%)")
-ax.set_title("Most products have very few reviews")
+ax.set_title("Most products have very few reviews", pad=42)
 ax.grid(False)
 ax.legend(ncol=5, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=8.5,
           title="Reviews per product:", title_fontsize=8.5, alignment="left")

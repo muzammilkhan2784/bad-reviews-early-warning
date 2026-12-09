@@ -73,7 +73,7 @@ The cleaning ran on the full data. The numbers below the first row are from the 
 | vector/ | Embeddings, Milvus, seller tips |
 | api/ | FastAPI backend |
 | dashboard/ | React + Plotly dashboard |
-| docs/ | Shared column list, data notes, charts, dashboard screenshots, presentation |
+| docs/ | Shared column list, data notes, charts, dashboard screenshots, report, presentation |
 
 ## Shared column list
 
@@ -123,7 +123,8 @@ docker compose exec api python -m api.import_results --reviews-clean /data/revie
 LIVE_MONGO_URI=mongodb://host.docker.internal:27017 docker compose up -d api
 ```
 
-## Presentation
+## Report and presentation
 
+The project report (PDF and Word) is in [docs/report](docs/report).
 Slides and the speaker script are in [docs/presentation](docs/presentation).
 Dashboard screenshots (real sample data) are in [docs/screenshots](docs/screenshots).
