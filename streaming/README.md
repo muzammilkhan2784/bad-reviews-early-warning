@@ -11,7 +11,8 @@ reviews_clean Parquet --producer.py--> Kafka topic "reviews" (3 partitions, keye
                                            30-day window per product, watch list, alert rule
                                                  |
                                                  v
-                                   MongoDB: product_status, watchlist, alerts
+                                   MongoDB: product_status, watchlist, alerts,
+                                            product_reviews (the 1-2 star reviews)
                                                  |
                                                  v
                                    live_feed.py (terminal) / Rohit's dashboard
@@ -38,6 +39,10 @@ reviews_clean Parquet --producer.py--> Kafka topic "reviews" (3 partitions, keye
   department's normal share, or the product's own older share if that is higher and it has
   20+ older reviews.
 - The alert clears when the share falls back to usual. `alert_date` keeps the first day it fired.
+
+The consumer also stores each product's 1-2 star reviews in `product_reviews`. The dashboard API uses
+them to make a "What to fix" card for a product it has never seen. A message with no review id, product,
+rating or date is skipped, so one bad message cannot stop the stream.
 
 To change the numbers, edit `RuleConfig` in `alert_rule.py` and `AlertConfig` in `alerts/config.py` together.
 
@@ -74,7 +79,8 @@ Terminal 3, play the reviews (Beauty_and_Personal_Care, Jan 2022 to Sep 2023, ab
 ```
 
 To run again, restart the consumer first (it clears MongoDB and starts from new messages), then
-the producer: `docker compose restart spark`. Stop everything with `docker compose down`.
+the producer: `docker compose restart spark`. Wait for a **new** "Start the producer now" line, or the
+first reviews are missed. Stop everything with `docker compose down`.
 
 ## Test run (Dec 8, team sample, Beauty_and_Personal_Care from 2022-01-01)
 

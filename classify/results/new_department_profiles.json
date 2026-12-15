@@ -1,0 +1,432 @@
+{
+ "Appliances": {
+  "n": 120,
+  "ref_problem_share": 0.55,
+  "best": "clothing",
+  "profiles": {
+   "other": {
+    "accuracy": 0.675,
+    "problem_precision": 0.862,
+    "problem_recall": 0.758,
+    "problem_f1": 0.806
+   },
+   "home": {
+    "accuracy": 0.675,
+    "problem_precision": 0.862,
+    "problem_recall": 0.758,
+    "problem_f1": 0.806
+   },
+   "beauty": {
+    "accuracy": 0.642,
+    "problem_precision": 0.898,
+    "problem_recall": 0.667,
+    "problem_f1": 0.765
+   },
+   "electronics": {
+    "accuracy": 0.675,
+    "problem_precision": 0.85,
+    "problem_recall": 0.773,
+    "problem_f1": 0.81
+   },
+   "toys": {
+    "accuracy": 0.667,
+    "problem_precision": 0.847,
+    "problem_recall": 0.758,
+    "problem_f1": 0.8
+   },
+   "clothing": {
+    "accuracy": 0.675,
+    "problem_precision": 0.877,
+    "problem_recall": 0.758,
+    "problem_f1": 0.813
+   }
+  }
+ },
+ "Automotive": {
+  "n": 120,
+  "ref_problem_share": 0.508,
+  "best": "electronics",
+  "profiles": {
+   "other": {
+    "accuracy": 0.617,
+    "problem_precision": 0.878,
+    "problem_recall": 0.59,
+    "problem_f1": 0.706
+   },
+   "home": {
+    "accuracy": 0.617,
+    "problem_precision": 0.878,
+    "problem_recall": 0.59,
+    "problem_f1": 0.706
+   },
+   "beauty": {
+    "accuracy": 0.6,
+    "problem_precision": 0.941,
+    "problem_recall": 0.525,
+    "problem_f1": 0.674
+   },
+   "electronics": {
+    "accuracy": 0.617,
+    "problem_precision": 0.86,
+    "problem_recall": 0.607,
+    "problem_f1": 0.712
+   },
+   "toys": {
+    "accuracy": 0.6,
+    "problem_precision": 0.857,
+    "problem_recall": 0.59,
+    "problem_f1": 0.699
+   },
+   "clothing": {
+    "accuracy": 0.625,
+    "problem_precision": 0.878,
+    "problem_recall": 0.59,
+    "problem_f1": 0.706
+   }
+  }
+ },
+ "Baby_Products": {
+  "n": 120,
+  "ref_problem_share": 0.6,
+  "best": "electronics",
+  "profiles": {
+   "other": {
+    "accuracy": 0.608,
+    "problem_precision": 0.868,
+    "problem_recall": 0.639,
+    "problem_f1": 0.736
+   },
+   "home": {
+    "accuracy": 0.608,
+    "problem_precision": 0.868,
+    "problem_recall": 0.639,
+    "problem_f1": 0.736
+   },
+   "beauty": {
+    "accuracy": 0.6,
+    "problem_precision": 0.915,
+    "problem_recall": 0.597,
+    "problem_f1": 0.723
+   },
+   "electronics": {
+    "accuracy": 0.617,
+    "problem_precision": 0.87,
+    "problem_recall": 0.653,
+    "problem_f1": 0.746
+   },
+   "toys": {
+    "accuracy": 0.608,
+    "problem_precision": 0.868,
+    "problem_recall": 0.639,
+    "problem_f1": 0.736
+   },
+   "clothing": {
+    "accuracy": 0.6,
+    "problem_precision": 0.868,
+    "problem_recall": 0.639,
+    "problem_f1": 0.736
+   }
+  }
+ },
+ "Cell_Phones_and_Accessories": {
+  "n": 120,
+  "ref_problem_share": 0.633,
+  "best": "electronics",
+  "profiles": {
+   "other": {
+    "accuracy": 0.683,
+    "problem_precision": 0.877,
+    "problem_recall": 0.75,
+    "problem_f1": 0.809
+   },
+   "home": {
+    "accuracy": 0.683,
+    "problem_precision": 0.877,
+    "problem_recall": 0.75,
+    "problem_f1": 0.809
+   },
+   "beauty": {
+    "accuracy": 0.633,
+    "problem_precision": 0.909,
+    "problem_recall": 0.658,
+    "problem_f1": 0.763
+   },
+   "electronics": {
+    "accuracy": 0.717,
+    "problem_precision": 0.884,
+    "problem_recall": 0.803,
+    "problem_f1": 0.841
+   },
+   "toys": {
+    "accuracy": 0.683,
+    "problem_precision": 0.877,
+    "problem_recall": 0.75,
+    "problem_f1": 0.809
+   },
+   "clothing": {
+    "accuracy": 0.7,
+    "problem_precision": 0.877,
+    "problem_recall": 0.75,
+    "problem_f1": 0.809
+   }
+  }
+ },
+ "Health_and_Household": {
+  "n": 120,
+  "ref_problem_share": 0.333,
+  "best": "beauty",
+  "profiles": {
+   "other": {
+    "accuracy": 0.625,
+    "problem_precision": 0.659,
+    "problem_recall": 0.675,
+    "problem_f1": 0.667
+   },
+   "home": {
+    "accuracy": 0.625,
+    "problem_precision": 0.659,
+    "problem_recall": 0.675,
+    "problem_f1": 0.667
+   },
+   "beauty": {
+    "accuracy": 0.692,
+    "problem_precision": 0.818,
+    "problem_recall": 0.675,
+    "problem_f1": 0.74
+   },
+   "electronics": {
+    "accuracy": 0.625,
+    "problem_precision": 0.659,
+    "problem_recall": 0.675,
+    "problem_f1": 0.667
+   },
+   "toys": {
+    "accuracy": 0.633,
+    "problem_precision": 0.667,
+    "problem_recall": 0.7,
+    "problem_f1": 0.683
+   },
+   "clothing": {
+    "accuracy": 0.608,
+    "problem_precision": 0.643,
+    "problem_recall": 0.675,
+    "problem_f1": 0.659
+   }
+  }
+ },
+ "Office_Products": {
+  "n": 120,
+  "ref_problem_share": 0.592,
+  "best": "electronics",
+  "profiles": {
+   "other": {
+    "accuracy": 0.492,
+    "problem_precision": 0.864,
+    "problem_recall": 0.535,
+    "problem_f1": 0.661
+   },
+   "home": {
+    "accuracy": 0.492,
+    "problem_precision": 0.864,
+    "problem_recall": 0.535,
+    "problem_f1": 0.661
+   },
+   "beauty": {
+    "accuracy": 0.467,
+    "problem_precision": 0.914,
+    "problem_recall": 0.451,
+    "problem_f1": 0.604
+   },
+   "electronics": {
+    "accuracy": 0.508,
+    "problem_precision": 0.837,
+    "problem_recall": 0.577,
+    "problem_f1": 0.683
+   },
+   "toys": {
+    "accuracy": 0.483,
+    "problem_precision": 0.844,
+    "problem_recall": 0.535,
+    "problem_f1": 0.655
+   },
+   "clothing": {
+    "accuracy": 0.483,
+    "problem_precision": 0.864,
+    "problem_recall": 0.535,
+    "problem_f1": 0.661
+   }
+  }
+ },
+ "Patio_Lawn_and_Garden": {
+  "n": 120,
+  "ref_problem_share": 0.558,
+  "best": "clothing",
+  "profiles": {
+   "other": {
+    "accuracy": 0.658,
+    "problem_precision": 0.825,
+    "problem_recall": 0.701,
+    "problem_f1": 0.758
+   },
+   "home": {
+    "accuracy": 0.658,
+    "problem_precision": 0.825,
+    "problem_recall": 0.701,
+    "problem_f1": 0.758
+   },
+   "beauty": {
+    "accuracy": 0.683,
+    "problem_precision": 0.88,
+    "problem_recall": 0.657,
+    "problem_f1": 0.752
+   },
+   "electronics": {
+    "accuracy": 0.65,
+    "problem_precision": 0.797,
+    "problem_recall": 0.701,
+    "problem_f1": 0.746
+   },
+   "toys": {
+    "accuracy": 0.658,
+    "problem_precision": 0.81,
+    "problem_recall": 0.701,
+    "problem_f1": 0.752
+   },
+   "clothing": {
+    "accuracy": 0.658,
+    "problem_precision": 0.814,
+    "problem_recall": 0.716,
+    "problem_f1": 0.762
+   }
+  }
+ },
+ "Pet_Supplies": {
+  "n": 120,
+  "ref_problem_share": 0.533,
+  "best": "clothing",
+  "profiles": {
+   "other": {
+    "accuracy": 0.667,
+    "problem_precision": 0.82,
+    "problem_recall": 0.781,
+    "problem_f1": 0.8
+   },
+   "home": {
+    "accuracy": 0.667,
+    "problem_precision": 0.82,
+    "problem_recall": 0.781,
+    "problem_f1": 0.8
+   },
+   "beauty": {
+    "accuracy": 0.658,
+    "problem_precision": 0.891,
+    "problem_recall": 0.641,
+    "problem_f1": 0.745
+   },
+   "electronics": {
+    "accuracy": 0.667,
+    "problem_precision": 0.82,
+    "problem_recall": 0.781,
+    "problem_f1": 0.8
+   },
+   "toys": {
+    "accuracy": 0.667,
+    "problem_precision": 0.82,
+    "problem_recall": 0.781,
+    "problem_f1": 0.8
+   },
+   "clothing": {
+    "accuracy": 0.683,
+    "problem_precision": 0.82,
+    "problem_recall": 0.781,
+    "problem_f1": 0.8
+   }
+  }
+ },
+ "Sports_and_Outdoors": {
+  "n": 120,
+  "ref_problem_share": 0.592,
+  "best": "home",
+  "profiles": {
+   "other": {
+    "accuracy": 0.7,
+    "problem_precision": 0.889,
+    "problem_recall": 0.789,
+    "problem_f1": 0.836
+   },
+   "home": {
+    "accuracy": 0.708,
+    "problem_precision": 0.891,
+    "problem_recall": 0.803,
+    "problem_f1": 0.844
+   },
+   "beauty": {
+    "accuracy": 0.683,
+    "problem_precision": 0.946,
+    "problem_recall": 0.746,
+    "problem_f1": 0.835
+   },
+   "electronics": {
+    "accuracy": 0.7,
+    "problem_precision": 0.889,
+    "problem_recall": 0.789,
+    "problem_f1": 0.836
+   },
+   "toys": {
+    "accuracy": 0.7,
+    "problem_precision": 0.889,
+    "problem_recall": 0.789,
+    "problem_f1": 0.836
+   },
+   "clothing": {
+    "accuracy": 0.717,
+    "problem_precision": 0.889,
+    "problem_recall": 0.789,
+    "problem_f1": 0.836
+   }
+  }
+ },
+ "Tools_and_Home_Improvement": {
+  "n": 120,
+  "ref_problem_share": 0.608,
+  "best": "home",
+  "profiles": {
+   "other": {
+    "accuracy": 0.658,
+    "problem_precision": 0.873,
+    "problem_recall": 0.753,
+    "problem_f1": 0.809
+   },
+   "home": {
+    "accuracy": 0.683,
+    "problem_precision": 0.902,
+    "problem_recall": 0.753,
+    "problem_f1": 0.821
+   },
+   "beauty": {
+    "accuracy": 0.633,
+    "problem_precision": 0.926,
+    "problem_recall": 0.685,
+    "problem_f1": 0.787
+   },
+   "electronics": {
+    "accuracy": 0.667,
+    "problem_precision": 0.875,
+    "problem_recall": 0.767,
+    "problem_f1": 0.818
+   },
+   "toys": {
+    "accuracy": 0.658,
+    "problem_precision": 0.873,
+    "problem_recall": 0.753,
+    "problem_f1": 0.809
+   },
+   "clothing": {
+    "accuracy": 0.683,
+    "problem_precision": 0.902,
+    "problem_recall": 0.753,
+    "problem_f1": 0.821
+   }
+  }
+ }
+}

@@ -4,7 +4,9 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 import os
 from pathlib import Path
+import sys
 import threading
+import time
 from typing import Annotated
 
 import duckdb
@@ -14,6 +16,9 @@ from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
 
 from api.storage import active_snapshot, connect, database
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "classify"))
+import auto_cards  # noqa: E402  (classify/ holds plain scripts, not a package)
 
 PUBLIC_FIELDS = {"_id": 0, "snapshot": 0}
 TIMING_BUCKETS = ("dead_on_arrival", "early", "durability", "wear_out", "unknown")
@@ -145,7 +150,9 @@ def first_alerts(db, scope):
 @app.get("/api/alerts")
 def alerts(data: Dataset, limit: Annotated[int, Query(ge=1, le=500)] = 100, department: str | None = None):
     db, active = data
-    scope = {"snapshot": active["snapshot"]}
+    # Full-data snapshots store every flagged product's first alert but list only the
+    # showcase products (the ones with a history and a "What to fix" card).
+    scope = {"snapshot": active["snapshot"], "showcase": {"$ne": False}}
     if department:
         scope["department"] = department
     cursor = first_alerts(db, scope)
@@ -186,6 +193,37 @@ def departments(data: Dataset):
     return {"summary": summary, "monthly": monthly, "failure_timing": timing}
 
 
+COMPARE_SECONDS = 30
+_comparison = {}
+
+
+def live_comparison(live, department):
+    """Other live products' complaints in the department, to tell what is unusual about one. Cached briefly."""
+    made, found = _comparison.get(department, (0, None))
+    if found is None or time.monotonic() - made > COMPARE_SECONDS:
+        found = [(r["parent_asin"], department, r.get("title"), r.get("text"), r["complaint_type"])
+                 for r in live.product_reviews.find(
+                     {"department": department, "complaint_type": {"$in": ["defect", "safety"]}},
+                     {"_id": 0, "parent_asin": 1, "title": 1, "text": 1, "complaint_type": 1}).limit(5000)]
+        _comparison[department] = (time.monotonic(), found)
+    return found
+
+
+def live_card(live, product):
+    """The "What to fix" card for a product that so far exists only in the live feed, made by
+    rules from the reviews received up to now. None until it has a defect or safety complaint."""
+    asin, department = product["parent_asin"], product.get("department")
+    reviews = list(live.product_reviews.find({"parent_asin": asin}, {"_id": 0}))
+    if not reviews:
+        return None
+    others = [row for row in live_comparison(live, department) if row[0] != asin]
+    alert = live.alerts.find_one({"parent_asin": asin}, {"_id": 0}, sort=[("_id", 1)]) or product
+    numbers = {k: alert.get(k) for k in ("alert_date", "n_reviews_30d", "n_problem_30d", "problem_share_30d",
+                                         "baseline_share")}
+    return auto_cards.cards_from_reviews(
+        {asin: {"product": product, "alert": numbers, "reviews": reviews}}, others).get(asin)
+
+
 @app.get("/api/products/{parent_asin}")
 def product_history(parent_asin: str, data: Dataset, request: Request):
     db, active = data
@@ -197,11 +235,12 @@ def product_history(parent_asin: str, data: Dataset, request: Request):
     if not (product or card or history or event):
         try:
             live = request.app.state.live.product_status.find_one({"parent_asin": parent_asin}, {"_id": 0})
+            card = live_card(request.app.state.live, live) if live else None
         except ConnectionFailure:
             live = None
         if live is None:
             raise HTTPException(404, "Product not found")
-        return {"product": live, "alert_date": live.get("alert_date"), "history": [], "action_card": None}
+        return {"product": live, "alert_date": live.get("alert_date"), "history": [], "action_card": card}
     return {
         "product": product or {"parent_asin": parent_asin, "department": (event or {}).get("department")},
         "alert_date": (event.get("alert_date") or event["date"]) if event else None,

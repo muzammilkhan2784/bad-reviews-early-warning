@@ -30,6 +30,7 @@ def create_indexes(db):
             [(key, ASCENDING) for key in ("snapshot", *keys)], unique=True
         )
     db.alerts.create_index([("snapshot", 1), ("parent_asin", 1), ("date", 1)])
+    db.alerts.create_index([("snapshot", 1), ("showcase", 1), ("department", 1), ("date", 1)])
 
 
 def active_snapshot(db):

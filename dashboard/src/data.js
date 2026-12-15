@@ -7,6 +7,16 @@ export const departments = {
   Clothing_Shoes_and_Jewelry: 'Clothing, Shoes & Jewelry',
   Toys_and_Games: 'Toys & Games',
   Beauty_and_Personal_Care: 'Beauty & Personal Care',
+  Cell_Phones_and_Accessories: 'Cell Phones & Accessories',
+  Tools_and_Home_Improvement: 'Tools & Home Improvement',
+  Automotive: 'Automotive',
+  Sports_and_Outdoors: 'Sports & Outdoors',
+  Health_and_Household: 'Health & Household',
+  Pet_Supplies: 'Pet Supplies',
+  Patio_Lawn_and_Garden: 'Patio, Lawn & Garden',
+  Office_Products: 'Office Products',
+  Baby_Products: 'Baby Products',
+  Appliances: 'Appliances',
 };
 
 export const departmentName = (id) => departments[id] || id || 'Unknown department';

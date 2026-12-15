@@ -166,6 +166,7 @@ def main():
     ingest = commands.add_parser("index")
     ingest.add_argument("--reviews-clean")
     ingest.add_argument("--reviews-labeled")
+    ingest.add_argument("--complaints", help="Full data: the showcase reviews table from pipeline/serving_tables.py")
     ingest.add_argument("--if-ready", action="store_true")
     ingest.add_argument("--seed-demo", action="store_true", help="Skip indexing when a real snapshot is active")
     ingest.add_argument("--batch-size", type=int, default=256)
@@ -199,6 +200,14 @@ def main():
                     if args.reviews_clean or args.reviews_labeled:
                         parser.error("Publish the real results before indexing real reviews")
                     load_demo(sql)
+                elif args.complaints:
+                    # Full data: pipeline/serving_tables.py reviews_clean (showcase products' 1-2 star
+                    # reviews, already labeled). Shaped like the two tables the index query joins.
+                    glob = str(Path(args.complaints) / "*.parquet") if Path(args.complaints).is_dir() else args.complaints
+                    sql.execute("CREATE VIEW complaints AS SELECT * FROM read_parquet(?)", [glob])
+                    sql.execute("CREATE VIEW reviews_clean AS SELECT review_id, parent_asin, department, title, "
+                                "text, helpful_vote, is_negative FROM complaints")
+                    sql.execute("CREATE VIEW reviews_labeled AS SELECT review_id, complaint_type FROM complaints")
                 else:
                     if not (args.reviews_clean and args.reviews_labeled):
                         parser.error("Pass --reviews-clean and --reviews-labeled for the active real snapshot")

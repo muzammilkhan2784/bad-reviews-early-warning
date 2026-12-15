@@ -344,3 +344,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 
 @media (prefers-reduced-motion: reduce) {
   .status.running .status-dot, .livelog li.fresh { animation: none; }
 }
+
+.repair-steps { list-style: decimal; margin: 8px 0 0; padding-left: 20px; line-height: 1.5; }
+.repair-steps li + li { margin-top: 4px; }
+.repair-quote { margin: 12px 0; font-style: italic; }

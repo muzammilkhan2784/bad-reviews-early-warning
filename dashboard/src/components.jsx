@@ -231,7 +231,15 @@ export function RepairNote({ card }) {
   return <dl className="repair">
     <div><dt>Part that failed</dt><dd>{card.failed_part ? card.failed_part.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase()) : '—'}</dd></div>
     <div><dt>Who should fix it</dt><dd>{owner}</dd></div>
-    <div><dt>Suggested fix</dt><dd>{repairText(card.recommendation)}<span className="repair-source">Written automatically from this product’s reviews, not by hand.</span></dd></div>
+    <div><dt>Suggested fix</dt><dd>{repairText(card.recommendation)}
+      {Array.isArray(card.steps) && card.steps.length > 0 && <ol className="repair-steps">
+        {card.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+      {card.quote && <p className="repair-quote">One buyer wrote: “{card.quote}”</p>}
+      <span className="repair-source">{card.written_by === 'llm'
+        ? 'Written for this product from its own reviews and checked against them: every number and the quote come from its data.'
+        : card.written_by === 'rules'
+          ? 'Built by rules (no AI) from this product’s numbers and the phrases its complaints repeat.'
+          : 'Written automatically from this product’s reviews, not by hand.'}</span></dd></div>
   </dl>;
 }
 

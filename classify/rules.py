@@ -40,9 +40,20 @@ OWNER = {
 FAILURE_TYPES = {"defect", "safety"}   # only these get failure_days / part
 
 
+# The 10 departments added for the full run use the rule set that agreed best with a
+# blind reference labeling of 120 sampled 1-2 star reviews each (see classify/README.md).
+EXTRA_DEPARTMENTS = {
+    "health_and_household": "beauty",
+    "tools_and_home_improvement": "home",
+    "cell_phones_and_accessories": "electronics",
+}
+
+
 def dept_key(department):
     """Map the department file name to a short key."""
     d = (department or "").lower()
+    if d in EXTRA_DEPARTMENTS:
+        return EXTRA_DEPARTMENTS[d]
     if "beauty" in d:
         return "beauty"
     if "electronic" in d:

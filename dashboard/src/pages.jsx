@@ -5,7 +5,7 @@ import {
   RuleSteps, Section, ShareBar,
 } from './components';
 import {
-  backtest, badReviewCount, complaintTypes, exampleAsin, recallCheck, recalledModel, recallReview, rule as defaultRule, actionCardCount,
+  backtest, badReviewCount, complaintTypes, exampleAsin, recallCheck, recalledModel, recallReview, rule as defaultRule,
 } from './findings';
 import {
   cleanText, clip, dateLabel, departmentName, number, outcomeOf, percent, rankDepartments, SLIPPING_TEXT, stars, storyOf,
@@ -299,9 +299,7 @@ export function Product() {
           <Section kicker="What to fix">
             <h2 className="headline">What the seller could change</h2>
             {card ? <RepairNote card={card} />
-              : <Empty title="No repair note for this product yet."
-                why={`Repair notes exist for ${actionCardCount} of the ${backtest.flagged} flagged products so far, and this isn't one of them yet.`}
-                next="The complaints below show what buyers said." />}
+              : <Empty title="Nothing to fix yet." why="This product has no defect or safety complaints so far." />}
           </Section>
           {history.length > 0 && <SimilarComplaints asin={asin} />}
         </>;

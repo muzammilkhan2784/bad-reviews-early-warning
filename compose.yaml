@@ -12,7 +12,7 @@ x-backend: &backend
     LIVE_MONGO_DB: ${LIVE_MONGO_DB:-bad_reviews}
     MILVUS_URI: http://milvus:19530
   volumes:
-    - ./data:/data
+    - ${SERVE_DIR:-./data}:/data
 
 services:
   mongo:
@@ -67,7 +67,7 @@ services:
       HF_HUB_DISABLE_XET: "1"
     volumes:
       - model_cache:/models
-      - ./data:/data
+      - ${SERVE_DIR:-./data}:/data
     command: ["python", "-m", "vector.search", "index", "--seed-demo", "--if-ready"]
     depends_on:
       seed:

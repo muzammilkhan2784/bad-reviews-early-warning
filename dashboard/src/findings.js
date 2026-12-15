@@ -28,8 +28,6 @@ export const rule = { window_days: 30, ratio: 2, min_reviews: 10, min_problems: 
 // classify/results/model_comparison.csv ("test rows, random", A word lists, quality precision/recall).
 export const classifierCheck = { precision: 0.79, recall: 0.66, handLabelled: 135 };
 
-// Repair notes written for flagged products: classify/results/action_cards.csv.
-export const actionCardCount = 25;
 
 // Complaint mix of all 1-2 star reviews: classify/results/complaint_types.csv.
 // owner: who can fix it (amazon = Amazon, vendor = the seller or brand).

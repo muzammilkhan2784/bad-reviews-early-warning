@@ -238,6 +238,9 @@ def write_csv(path, matches):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reviews-clean", help="The review table used for the active real snapshot")
+    parser.add_argument("--products", help="Full data: one row per product (parent_asin, department, "
+                        "product_title, store) from pipeline/serving_tables.py products_all, used instead "
+                        "of scanning every review")
     parser.add_argument("--recalls-json", help="Optional saved CPSC JSON array")
     parser.add_argument("--start", type=date.fromisoformat, help="First recall date to fetch, YYYY-MM-DD")
     parser.add_argument("--end", type=date.fromisoformat, default=date.today(), help="Last recall date to fetch, YYYY-MM-DD")
@@ -258,9 +261,14 @@ def main():
             return
         if active["mode"] == "demo":
             load_demo(sql)
+        elif args.products:
+            # Same columns the match query reads from reviews_clean, one row per product.
+            glob = str(Path(args.products) / "*.parquet") if Path(args.products).is_dir() else args.products
+            sql.execute("CREATE VIEW reviews_clean AS SELECT parent_asin, department, product_title, store, "
+                        "CAST(NULL AS DATE) AS review_date FROM read_parquet(?)", [glob])
         else:
             if not args.reviews_clean:
-                parser.error("--reviews-clean is required for the active real snapshot")
+                parser.error("--reviews-clean (or --products) is required for the active real snapshot")
             load_sources(sql, {"reviews_clean": args.reviews_clean})
         if args.seed_demo:
             raw, source = demo_recalls(), "demo"

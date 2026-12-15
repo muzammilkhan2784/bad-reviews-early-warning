@@ -12,16 +12,17 @@ runs separately and can take longer on the first launch while it downloads
 
 ## Load the team results
 
-Put the four tables under the ignored `data/` directory. Use local Parquet files
+Put the three tables under the ignored `data/` directory. Use local Parquet files
 or entire Spark Parquet directories copied from HDFS or Drive. The importer also
-accepts CSV files with the same headers, such as Tanisha’s action cards.
+accepts CSV files with the same headers. The "What to fix" cards are made by rules
+during the import. To use your own cards instead, add `--action-cards /data/your_cards.json`;
+any flagged product missing from that file still gets a rule-made card.
 
 ```bash
 docker compose exec api python -m api.import_results \
   --reviews-clean /data/reviews_clean \
   --reviews-labeled /data/reviews_labeled \
-  --product-daily /data/product_daily \
-  --action-cards /data/action_cards
+  --product-daily /data/product_daily
 ```
 
 Each successful import publishes a new snapshot. The API sees the new results
@@ -75,7 +76,10 @@ under the action card and at `GET /api/products/{parent_asin}/similar-complaints
 The evidence export includes `parent_asin` and `review_id` for `SIMILAR_PATH` in
 [classify notebook 04](../classify/04_seller_tips.ipynb), plus rank and cosine
 similarity. The notebook can retrieve the review text and use it to build the
-seller-tip prompt. The dashboard displays the imported action cards.
+seller-tip prompt. The dashboard does not need this: its cards come from the import.
+
+The search index and the recall check belong to one import, so run both again after
+every new import.
 
 ## Check CPSC recalls
 

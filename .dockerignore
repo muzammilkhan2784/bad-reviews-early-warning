@@ -1,6 +1,11 @@
 **
 !api/
 !api/**
+!classify/rules.py
+!classify/rule_cards.py
+!classify/symptoms.py
+!classify/seller_cards.py
+!classify/auto_cards.py
 !vector/
 !vector/**
 !dashboard/

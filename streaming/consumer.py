@@ -9,6 +9,8 @@ product, apply the watch list and alert rule, and write results to MongoDB.
      product_status  one document per product (Table 3 columns, latest values)
      watchlist       one document each time a product joins the watch list
      alerts          one document each time an alert fires (live feed)
+     product_reviews each product's 1-2 star reviews (history and stream), which the
+                     dashboard's "What to fix" card for a new product is made from
      run_info        the run's settings and department normal
 
 Runs inside the `spark` service of docker-compose.yml. See README.md.
@@ -56,6 +58,7 @@ OUT_SCHEMA = T.StructType([
     T.StructField("n_alerts", T.LongType()),
     T.StructField("last_problem", T.StringType()),
     T.StructField("n_batch_reviews", T.LongType()),
+    T.StructField("bad_reviews", T.StringType()),      # JSON list, on status rows only
 ])
 OUT_COLS = [f.name for f in OUT_SCHEMA.fields]
 
@@ -94,6 +97,9 @@ def complaint_type_udf():
     return F.udf(label, T.StringType())
 
 
+REVIEW_FIELDS = ["review_id", "parent_asin", "department", "rating", "title", "text", "review_date", "complaint_type"]
+
+
 def load_history(spark, a, label):
     """Batch step: department normal share and per-product history before --start."""
     hist = (spark.read.parquet(a.history)
@@ -112,7 +118,17 @@ def load_history(spark, a, label):
             .collect())
     seed = {r.parent_asin: (int(r.n), int(r.p), r.first_problem.isoformat() if r.first_problem else None)
             for r in rows}
-    return (dept_normal if dept_normal is not None else 0.15), seed
+    bad = (hist.where("rating <= 2").withColumn("review_date", F.date_format("review_ts", "yyyy-MM-dd")))
+    if label is None:
+        bad = bad.withColumn("complaint_type", F.lit(None).cast("string"))
+    return (dept_normal if dept_normal is not None else 0.15), seed, bad.select(*REVIEW_FIELDS, "helpful_vote")
+
+
+def bad_reviews_json(pdf):
+    """This batch's 1-2 star reviews of one product, as JSON."""
+    bad = pdf[pdf["rating"] <= 2].copy()
+    bad["review_date"] = pd.to_datetime(bad["review_ts"]).dt.strftime("%Y-%m-%d")
+    return bad[REVIEW_FIELDS].to_json(orient="records") if len(bad) else None
 
 
 def make_state_fn(dept_normal, seed, cfg):
@@ -129,6 +145,7 @@ def make_state_fn(dept_normal, seed, cfg):
         out = pd.DataFrame(rows)
         out["parent_asin"] = asin
         out["n_batch_reviews"] = len(pdf)
+        out["bad_reviews"] = [bad_reviews_json(pdf) if r["kind"] == "status" else None for r in rows]
         yield out[OUT_COLS]
     return fn
 
@@ -145,9 +162,14 @@ def make_sink(db):
         alerts = sorted((r for r in rows if r["kind"] == "alert"), key=lambda r: r["date"])
         db.product_status.bulk_write([
             UpdateOne({"parent_asin": r["parent_asin"]},
-                      {"$set": {k: v for k, v in r.items() if k not in ("kind", "n_batch_reviews")}},
+                      {"$set": {k: v for k, v in r.items() if k not in ("kind", "n_batch_reviews", "bad_reviews")}},
                       upsert=True)
             for r in status])
+        bad = [x for r in status if r["bad_reviews"] for x in json.loads(r["bad_reviews"])]
+        if bad:      # upsert: Spark may run a batch twice after a failure
+            db.product_reviews.bulk_write(
+                [UpdateOne({"review_id": x["review_id"]}, {"$set": x}, upsert=True) for x in bad], ordered=False)
+        watch, alerts = ([{k: v for k, v in r.items() if k != "bad_reviews"} for r in rows_] for rows_ in (watch, alerts))
         if watch:
             db.watchlist.insert_many([dict(r, batch_id=batch_id) for r in watch])
         if alerts:
@@ -182,14 +204,25 @@ def main():
     problem_rule = ("complaint_type in " + ", ".join(sorted(R.PROBLEM_TYPES)) + " (classify/rules.py)"
                     if label is not None else "1-2 stars (rules.py not shipped)")
     print(f"Problem review = {problem_rule}", flush=True)
-    dept_normal, seed = load_history(spark, a, label)
+    dept_normal, seed, old_bad = load_history(spark, a, label)
     print(f"History before {a.start} for {a.department}: {len(seed):,} products, "
           f"department normal problem share {dept_normal:.1%}", flush=True)
 
     db = MongoClient(a.mongo)[a.db]
-    for name in ("product_status", "watchlist", "alerts", "run_info"):
+    for name in ("product_status", "watchlist", "alerts", "run_info", "product_reviews"):
         db[name].drop()
     db.product_status.create_index("parent_asin", unique=True)
+    db.product_reviews.create_index("review_id", unique=True)
+    db.product_reviews.create_index("parent_asin")
+    db.product_reviews.create_index([("department", 1), ("complaint_type", 1)])
+    chunk = []
+    for r in old_bad.dropDuplicates(["review_id"]).toLocalIterator():
+        chunk.append(r.asDict())
+        if len(chunk) == 5000:
+            db.product_reviews.insert_many(chunk)
+            chunk = []
+    if chunk:
+        db.product_reviews.insert_many(chunk)
     db.run_info.insert_one({"department": a.department, "start": a.start,
                             "dept_normal": dept_normal, "products_in_history": len(seed),
                             "rule": {**cfg.__dict__, "problem": problem_rule}})
@@ -202,7 +235,9 @@ def main():
                .load()
                .select(F.from_json(F.col("value").cast("string"), REVIEW_SCHEMA).alias("r"))
                .select("r.*")
-               .withColumn("review_ts", F.timestamp_millis("review_ts_ms")))
+               .withColumn("review_ts", F.timestamp_millis("review_ts_ms"))
+               # One broken message must not stop the feed: skip anything without these fields.
+               .dropna(subset=["review_id", "parent_asin", "rating", "review_ts"]))
     if label is not None:
         # Classify each review as it arrives, unless the producer already sent a label.
         reviews = reviews.withColumn(

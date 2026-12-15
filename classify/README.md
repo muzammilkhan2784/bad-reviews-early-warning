@@ -8,6 +8,8 @@ Output tables (see `docs/columns.md`):
 * **`reviews_labeled`**: `review_id, complaint_type, owner, failure_days, failure_bucket, failed_part`.
   Only 1–2★ reviews are in it; any review not in it counts as `none`.
 * **`action_cards`**: `parent_asin, owner, main_problem, failed_part, failure_bucket, recommendation`.
+  The cards in the dashboard also have `steps`, `quote`, `quote_review_id` and `written_by`
+  (see "What to fix cards" below).
 
 ## Files
 
@@ -19,7 +21,13 @@ Output tables (see `docs/columns.md`):
 | `02_make_labeling_sheet.ipynb` | picks 300 bad reviews → `hand_labels.xlsx` (the answer sheet) |
 | `sheet_layout.py` | the sheet layout: labeller split, tune/test split, owner formula, agreement_check tab |
 | `03_train_and_compare.ipynb` | Spark ML (TF-IDF + logistic regression) vs word lists: precision, recall, F1 |
-| `04_seller_tips.ipynb` | one card + tip per flagged product → `action_cards` |
+| `04_seller_tips.ipynb` | the first version of the cards: one sentence template per product (replaced by the files below) |
+| `auto_cards.py` | makes the "What to fix" card for any product from its reviews. The dashboard import and the API call it |
+| `symptoms.py` | the ~30 kinds of failure the cards know ("leaks", "would not charge", "caused a rash") and what to test for each |
+| `rule_cards.py` | builds the card: phrase finder + step library |
+| `seller_cards.py` | the check every card must pass, and an optional way to have an AI write cards instead |
+| `test_symptoms.py` | 32 cases for `symptoms.py` |
+| `label_reviews.py` | the labels as a Spark job, used for the full 15-department run |
 
 ## Complaint types (most serious first)
 
@@ -71,8 +79,7 @@ Rules agreed with the group:
 ## No AI calls per review
 
 Everything in `reviews_labeled` comes from keyword rules (`rules.py`) and a Spark ML logistic regression.
-Nothing is sent to ChatGPT/Claude, so it scales to the full 34M reviews. Only the optional seller-tip text in
-notebook 04 can use an LLM (a few hundred products).
+Nothing is sent to ChatGPT/Claude, so it scales to the full 34M reviews. The "What to fix" cards are made by rules too.
 
 ## Results on the hand labels (Dec 8, wider word lists)
 
@@ -101,6 +108,65 @@ First version of the word lists (Dec 7), same test rows: A 47% / F1 0.59, D hybr
   because the same rules run everywhere.
 * Labeller agreement on 30 double-labelled rows (15 each, labelled blind): 83%, Cohen's kappa 0.78.
   On the yes/no question "is this a defect or safety problem?" the two labellers agreed on 97%.
+
+## The 10 departments added for the full run
+
+The word lists were written for the first 5 departments. For each of the 10 added ones we picked which
+existing rule set to apply (`EXTRA_DEPARTMENTS` in `rules.py`):
+
+1. 120 random 1-2 star reviews per department, labelled by every rule set.
+2. The same reviews labelled blind by an AI reader (Claude Sonnet) using the type table above. These are
+   **AI reference labels, not hand labels**, so treat the numbers as a rough check.
+3. Score = F1 on the yes/no question "defect or safety?" (what the alerts use). We switch away from the
+   default rules only when another rule set is clearly better (at least 0.03 higher).
+
+| department | rule set used | F1 (default rules → used) |
+|---|---|---|
+| Health & Household | beauty | 0.67 → 0.74 |
+| Cell Phones & Accessories | electronics | 0.81 → 0.84 |
+| Tools & Home Improvement | home (as before) | 0.81 → 0.82 |
+| Sports & Outdoors | default | 0.84 |
+| Appliances | default | 0.81 |
+| Pet Supplies | default | 0.80 |
+| Patio, Lawn & Garden | default | 0.76 |
+| Baby Products | default | 0.74 |
+| Automotive | default | 0.71 |
+| Office Products | default | 0.66 |
+
+Full scores for every rule set: `results/new_department_profiles.json`. Office Products and Automotive are
+the weakest fit (their complaints — ink, toner, car parts — have no word lists of their own yet).
+
+## What to fix cards
+
+The first cards (notebook 04) filled one sentence template, so every product read the same. Now each
+card is built by rules from that product's own reviews. **No AI and no manual step:**
+
+* `api/import_results.py` makes a card for every flagged product during the data import.
+* When a live alert fires for a product that has no card, the API makes one when its page is opened.
+
+How a card is made:
+
+1. **Evidence** (`auto_cards.py`): count the product's complaints, the parts buyers name and when it fails.
+2. **What buyers describe** (`symptoms.py`): look for about 30 kinds of failure in the defect and safety
+   reviews. Negations are skipped, so "does not leak" is not a leak.
+3. **Phrases** (`rule_cards.py`): words that show up at least 3 times as often as in the rest of the
+   department ("shrunk", "heel broke", "splinters").
+4. **Steps**: when it fails picks the first step (first week = factory or packing, first 3 months =
+   material or assembly, later = wear). The part and the failure pick the test. Safety always comes first.
+5. **Quote**: the sentence that best names the failure and the part, copied word for word.
+6. **Check** (`seller_cards.check_card`): every number must be in the evidence, the quote must be in one
+   of the product's reviews, and the steps must be concrete.
+
+Results: all 362 flagged products pass the check. So do 1,639 other products that were never flagged.
+For 225 of those no part or failure stands out, so the card says that and gives general advice.
+The cards are in `results/action_cards_rules.json`.
+
+The rules are stiffer than a person's writing. They cannot explain a cause the reviews only hint at, and a
+wrong `failed_part` label gives a wrong test step. Read the reviews below the card before acting.
+
+**Optional.** If you want an AI to write the cards instead, `seller_cards.py prepare` writes one evidence
+packet per product and a writing guide, and `seller_cards.py finish` runs the same check on the answers.
+Pass the result to the import with `--action-cards`. The project does not need this.
 
 ## Known limits
 
