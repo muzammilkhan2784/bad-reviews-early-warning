@@ -1,0 +1,4 @@
+problem,window_days,star_threshold,rule,flagged_products,with_full_year_after,hit_rate_%,hit_rate_95ci,lift_vs_random,median_lead_days,bad_reviews_flag_to_fall_median,bad_reviews_flag_to_fall_total,bad_reviews_90d_after_flag_median,median_rating_at_flag,already_dropped_when_flagged_%,catchable_rating_drops,drops_flagged_early_%,drops_median_warning_days
+defect+safety,30,3.167,problem-share alert,225405,205862,18.8,18.6-18.9,1.42,81.0,11.0,770045,7.0,4.01,43.7,289517.0,18.4,50.0
+defect+safety,30,3.167,star-only rule,226917,203538,17.0,16.9-17.2,1.29,76.0,12.0,708269,7.0,3.76,53.2,289517.0,13.8,50.0
+defect+safety,30,3.167,random eligible day,902271,700179,13.2,13.1-13.3,1.0,97.0,4.0,906993,2.0,4.38,24.3,,,

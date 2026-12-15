@@ -116,23 +116,31 @@ def outcomes(d, flags, bt: BacktestConfig) -> pd.DataFrame:
     at_flag = (at_flag.join(ever, "parent_asin", "left")
                .withColumn("already_dropped", F.coalesce(F.col("first_drop") <= F.col("flag_date"), F.lit(False))))
 
-    j = d.select("parent_asin", "date", "n_reviews_day", "n_negative_day", "avg_rating_to_date") \
-         .join(at_flag, "parent_asin")
-    later = (F.col("date") > F.col("flag_date"))
-    within = later & (F.col("date") <= F.date_add("flag_date", H))
-    fell = within & (F.col("n_reviews_day") > 0) & \
-        (F.col("avg_rating_to_date") <= F.col("rating_at_flag") - bt.drop_stars)
-    g = j.groupBy("parent_asin", "department", "rule", "draw", "flag_date", "rating_at_flag",
-                  "already_dropped").agg(
-        F.min(F.when(fell, F.col("date"))).alias("fall_date"),
-        F.sum(F.when(later & (F.col("date") <= F.date_add("flag_date", bt.after_days)),
-                     F.col("n_negative_day")).otherwise(0)).alias("bad_after_flag"))
-    # Bad reviews from the flag up to the fall (only for flags that were followed by a fall).
+    # Only the days in the year after each flag matter (the fall and the bad-review counts
+    # all fall inside it), so keep just those rows before grouping. On the full data this
+    # cuts the product-day x flag rows several times over; the results are the same.
     keys = ["parent_asin", "rule", "draw"]
+    later = (F.col("date") > F.col("flag_date"))
+    j = (d.select("parent_asin", "date", "n_reviews_day", "n_negative_day", "avg_rating_to_date")
+         .join(at_flag.select(*keys, "flag_date", "rating_at_flag"), "parent_asin")
+         .filter(later & (F.col("date") <= F.date_add("flag_date", H))))
+    fell = (F.col("n_reviews_day") > 0) & \
+        (F.col("avg_rating_to_date") <= F.col("rating_at_flag") - bt.drop_stars)
+    agg = j.groupBy(*keys).agg(
+        F.min(F.when(fell, F.col("date"))).alias("fall_date"),
+        F.sum(F.when(F.col("date") <= F.date_add("flag_date", bt.after_days),
+                     F.col("n_negative_day")).otherwise(0)).alias("bad_after_flag"))
+    # Flags with no later days keep a row (no fall, no bad reviews after).
+    g = (at_flag.select(*keys, "department", "flag_date", "rating_at_flag", "already_dropped")
+         .join(agg, keys, "left")
+         .withColumn("bad_after_flag", F.coalesce(F.col("bad_after_flag"), F.lit(0).cast("long"))))
+    # Bad reviews from the flag up to the fall (only for flags that were followed by a fall).
     k = j.join(g.select(*keys, "fall_date"), keys)
     to_fall = (k.filter(later & (F.col("date") <= F.col("fall_date")))
                .groupBy(*keys).agg(F.sum("n_negative_day").alias("bad_flag_to_fall")))
-    out = g.join(to_fall, keys, "left").toPandas()
+    out = g.join(to_fall, keys, "left").select(
+        "parent_asin", "department", "rule", "draw", "flag_date", "rating_at_flag",
+        "already_dropped", "fall_date", "bad_after_flag", "bad_flag_to_fall").toPandas()
     for c in ("flag_date", "fall_date"):
         out[c] = pd.to_datetime(out[c])
     out["lead_days"] = (out.fall_date - out.flag_date).dt.days
@@ -199,46 +207,66 @@ def main():
     p.add_argument("--windows", default="14,30,60")
     p.add_argument("--results", default=os.path.join(HERE, "results"))
     p.add_argument("--products-out", default="data/backtest", help="per-flag details, one Parquet per run")
+    p.add_argument("--runs", default=None,
+                   help="which runs, e.g. 'defect+safety:14,defect+safety:30,1-2 stars:30' "
+                        "(default: both problem types x every --windows value)")
+    p.add_argument("--draws", type=int, default=BT.random_draws,
+                   help="random eligible days per product (5 on the sample; 1 is plenty on the full data)")
+    p.add_argument("--detail", default=None,
+                   help="optional product_daily detail already built (product_daily.py --detail-output), "
+                        "reused for the run named in --detail-run")
+    p.add_argument("--detail-run", default="defect+safety:30",
+                   help="which run --detail was built for, e.g. '1-2 stars:30' or 'defect+safety:14' "
+                        "(product_daily.py --window, with or without --labeled)")
     a = p.parse_args()
-    bt = BT
+    bt = BacktestConfig(random_draws=a.draws)
 
     spark = get_spark("backtest")
     reviews = spark.read.parquet(a.input).select(
         "review_id", "parent_asin", "department", "review_date", "rating", "is_negative")
     data_end = reviews.filter(F.col("department") != "All_Beauty").agg(F.max("review_date")).first()[0]
-    modes = [("1-2 stars", None)]
-    if a.labeled:
-        modes.append(("defect+safety", spark.read.parquet(a.labeled)))
+    labels = spark.read.parquet(a.labeled) if a.labeled else None
+    if a.runs:
+        runs = [(m.strip(), int(w)) for m, w in (r.rsplit(":", 1) for r in a.runs.split(","))]
+    else:
+        runs = [(m, int(w)) for m in (["1-2 stars"] + (["defect+safety"] if labels is not None else []))
+                for w in a.windows.split(",")]
 
     rows, dept_rows = [], []
     os.makedirs(a.products_out, exist_ok=True)
-    for mode, labeled in modes:
-        for w in (int(x) for x in a.windows.split(",")):
-            cfg = AlertConfig(window_days=w)
-            d = prepare(build(reviews, cfg, labeled), cfg, bt).cache()
-            flags, threshold = flag_days(d, data_end, bt)
-            flags = flags.cache()
-            oc = outcomes(d, flags, bt)
-            rec = drop_recall(d, flags, bt)
-            d.unpersist()
-            flags.unpersist()
-            tag = f"{'stars' if labeled is None else 'defect_safety'}_{w}d"
-            oc.to_parquet(os.path.join(a.products_out, f"flags_{tag}.parquet"), index=False)
-            rec.to_parquet(os.path.join(a.products_out, f"drops_{tag}.parquet"), index=False)
-            for r in summarize(oc, rec, data_end, bt):
-                rows.append({"problem": mode, "window_days": w,
-                             "star_threshold": None if threshold is None else round(threshold, 3), **r})
-            for dep in sorted(oc.department.unique()):
-                for r in summarize(oc[oc.department == dep], rec[rec.department == dep], data_end, bt):
-                    dept_rows.append({"problem": mode, "window_days": w, "department": dep, **r})
-            print(f"done: {mode}, {w}-day window", flush=True)
+    for mode, w in runs:
+        labeled = labels if mode == "defect+safety" else None
+        if mode == "defect+safety" and labeled is None:
+            raise SystemExit("defect+safety runs need --labeled")
+        cfg = AlertConfig(window_days=w)
+        if a.detail and f"{mode}:{w}" == a.detail_run.strip():
+            detail = spark.read.parquet(a.detail)
+        else:
+            detail = build(reviews, cfg, labeled)
+        d = prepare(detail, cfg, bt).cache()
+        flags, threshold = flag_days(d, data_end, bt)
+        flags = flags.cache()
+        oc = outcomes(d, flags, bt)
+        rec = drop_recall(d, flags, bt)
+        d.unpersist()
+        flags.unpersist()
+        tag = f"{'stars' if labeled is None else 'defect_safety'}_{w}d"
+        oc.to_parquet(os.path.join(a.products_out, f"flags_{tag}.parquet"), index=False)
+        rec.to_parquet(os.path.join(a.products_out, f"drops_{tag}.parquet"), index=False)
+        for r in summarize(oc, rec, data_end, bt):
+            rows.append({"problem": mode, "window_days": w,
+                         "star_threshold": None if threshold is None else round(threshold, 3), **r})
+        for dep in sorted(oc.department.unique()):
+            for r in summarize(oc[oc.department == dep], rec[rec.department == dep], data_end, bt):
+                dept_rows.append({"problem": mode, "window_days": w, "department": dep, **r})
+        print(f"done: {mode}, {w}-day window", flush=True)
 
     out = pd.DataFrame(rows)
     os.makedirs(a.results, exist_ok=True)
     out.to_csv(os.path.join(a.results, "backtest_summary.csv"), index=False)
     pd.DataFrame(dept_rows).to_csv(os.path.join(a.results, "backtest_by_department.csv"), index=False)
     with open(os.path.join(a.results, "backtest_settings.txt"), "w") as f:
-        f.write(f"input={a.input}\nlabeled={a.labeled}\ndata_end={data_end}\n")
+        f.write(f"input={a.input}\nlabeled={a.labeled}\ndata_end={data_end}\nruns={runs}\n")
         f.write(f"alert rule={asdict(AlertConfig())} (window varies)\nbacktest={asdict(bt)}\n")
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 30)

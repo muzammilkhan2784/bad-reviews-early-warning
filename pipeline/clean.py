@@ -15,7 +15,7 @@ Output : <out_path>/department=<Dept>/year=<YYYY>/*.parquet
 import sys
 import time
 
-from pyspark.sql import SparkSession, functions as F, types as T
+from pyspark.sql import Observation, SparkSession, functions as F, types as T
 
 dept = sys.argv[1]
 raw_root = sys.argv[2] if len(sys.argv) > 2 else "data/raw"
@@ -50,10 +50,52 @@ meta_schema = T.StructType([
     T.StructField("price", T.StringType()),            # number, text or missing: read as text
 ])
 
+def total_bytes(pattern):
+    """Size of the files matching a path pattern (works for local disk and HDFS)."""
+    jvm = spark.sparkContext._jvm
+    path = jvm.org.apache.hadoop.fs.Path(pattern)
+    found = path.getFileSystem(spark.sparkContext._jsc.hadoopConfiguration()).globStatus(path)
+    return sum(f.getLen() for f in found) if found else 0
+
+
+def read_jsonl(pattern, schema):
+    """Read gzipped JSON lines using every core.
+
+    A .gz file cannot be split, so spark.read.json parses the whole file on one
+    core (an hour for Home and Kitchen). Reading plain lines is quick, so we read
+    the lines, spread them over many tasks, and parse the JSON there. from_json
+    uses the same parser and schema as spark.read.json, and blank lines are
+    skipped the same way, so the rows are identical.
+    """
+    parts = max(8, int(total_bytes(pattern) / 64e6))    # about one task per 64 MB of gzip
+    return (spark.read.text(pattern)
+            .filter(F.trim("value") != "")
+            .repartition(parts, F.xxhash64("value"))   # by hash: a plain repartition() first sorts
+                                                       # the whole file in one task to stay repeatable
+            .select(F.from_json("value", schema).alias("j"))
+            .select("j.*"))
+
+
+def keep_one(df, key, first=()):
+    """Keep one row per key, and the same row on every run.
+
+    dropDuplicates keeps whichever copy it meets first, which depends on how the
+    file was split up. The raw files hold a few copies that differ only in a
+    detail (for example 95 vs 94 helpful votes), so pick by value instead: the
+    row with the largest values, comparing the `first` columns first.
+    """
+    order = list(first) + [c for c in df.columns if c not in key and c not in first]
+    return (df.groupBy(*key).agg(F.max(F.struct(*order)).alias("_keep"))
+            .select(*key, *[F.col(f"_keep.{c}").alias(c) for c in order])
+            .select(*df.columns))
+
+
 t0 = time.time()
-reviews_raw = spark.read.schema(review_schema).json(f"{raw}/{dept}.jsonl*")
-meta_raw = spark.read.schema(meta_schema).json(f"{raw}/meta_{dept}.jsonl*")
-n_raw = reviews_raw.count()
+# Count the raw reviews in the same pass as the cleaning, instead of reading twice.
+raw_count = Observation("raw_reviews")
+reviews_raw = read_jsonl(f"{raw}/{dept}.jsonl*", review_schema).observe(
+    raw_count, F.count(F.lit(1)).alias("n"))
+meta_raw = read_jsonl(f"{raw}/meta_{dept}.jsonl*", meta_schema)
 
 reviews = (
     reviews_raw
@@ -68,7 +110,8 @@ reviews = (
     .filter(F.length("text") > 0)                      # we need the words
     .filter(F.col("rating").between(1, 5))
     .filter(F.col("year").between(1996, 2023))         # the dataset's real range
-    .dropDuplicates(["user_id", "parent_asin", "timestamp", "text"])
+    # Exact duplicates (same user, product, time and text): keep the copy with the most helpful votes.
+    .transform(lambda d: keep_one(d, ["user_id", "parent_asin", "timestamp", "text"], first=["helpful_vote"]))
     .withColumn("review_id", F.sha2(F.concat_ws(
         "|", "user_id", "parent_asin", F.col("timestamp").cast("string"), "text"), 256))
     .withColumn("text_len", F.length("text"))
@@ -85,7 +128,7 @@ meta = (
             F.regexp_replace("price", "[^0-9.]", "").alias("price_txt"))
     .withColumn("price", F.when(F.col("price_txt") != "", F.col("price_txt").cast("double")))
     .drop("price_txt")
-    .dropDuplicates(["parent_asin"])
+    .transform(lambda d: keep_one(d, ["parent_asin"]))
 )
 
 clean = reviews.join(meta, "parent_asin", "left")
@@ -112,8 +155,12 @@ cols = ["review_id", "parent_asin", "asin", "user_id", "department", "main_categ
       .partitionBy("department", "year")
       .parquet(out))
 
+n_raw = raw_count.get["n"]
+
 # Read back what we wrote and report the numbers for docs/data_notes.md.
-written = spark.read.parquet(out).filter(F.col("department") == dept)
+# Read only this department's folder, so several departments can be cleaned at once.
+written = (spark.read.option("basePath", out).parquet(f"{out}/department={dept}")
+           .filter(F.col("department") == dept))
 s = written.agg(
     F.count("*").alias("n"),
     F.sum(F.col("product_title").isNotNull().cast("int")).alias("matched"),

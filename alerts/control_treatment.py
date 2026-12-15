@@ -169,6 +169,12 @@ def main():
     p.add_argument("--results", default=os.path.join(HERE, "results"))
     p.add_argument("--data-out", default="data/control_treatment",
                    help="matched pairs and week-by-week rating paths, for charts.py")
+    p.add_argument("--detail", default=None,
+                   help="optional product_daily detail already built with the same --labeled "
+                        "(product_daily.py --detail-output), so it is not rebuilt")
+    p.add_argument("--prices-out", default=None,
+                   help="optional: also save one price per product (parent_asin, department, price) "
+                        "for money.py, so it never has to load every review")
     a = p.parse_args()
 
     spark = get_spark("control-treatment")
@@ -178,8 +184,11 @@ def main():
     labeled = spark.read.parquet(a.labeled) if a.labeled else None
     data_end = reviews.agg(F.max("review_date")).first()[0]
     prices = reviews.groupBy("parent_asin").agg(F.max("price").alias("price"))
+    if a.prices_out:
+        (reviews.groupBy("parent_asin", "department").agg(F.max("price").alias("price"))
+         .write.mode("overwrite").parquet(a.prices_out))
     cfg = AlertConfig(window_days=30)
-    detail = build(reviews, cfg, labeled).cache()
+    detail = (spark.read.parquet(a.detail) if a.detail else build(reviews, cfg, labeled)).cache()
 
     tables = []
     for match_rating in (False, True):

@@ -102,6 +102,7 @@ def main():
     # --- measured: extra bad reviews x the product's own price -------------------------------
     m = extra_bad_reviews(a.control_treatment, "rating")
     reviews = pd.read_parquet(a.input, columns=["parent_asin", "department", "price"])
+    n_depts = reviews.department.nunique()   # departments in the data (for the labels)
     price = reviews.groupby("parent_asin").price.max()
     dept_median = (reviews.drop_duplicates("parent_asin").groupby("department").price.median())
     m["price"] = m.parent_asin.map(price)
@@ -154,7 +155,7 @@ def main():
         ("returns_avoided_per_product", *pct(returns)),
         ("money_saved_per_product", *pct(per_product)),
         ("flagged_products_per_year", *pct(years)),
-        ("money_saved_per_year_5_departments", *pct(per_year_money)),
+        ("money_saved_per_year_all_departments", *pct(per_year_money)),
     ]
     out = pd.DataFrame(rows, columns=["measure", "median", "p10", "p90"])
     os.makedirs(a.results, exist_ok=True)
@@ -182,8 +183,9 @@ def main():
         "| Extra bad reviews vs matched products (measured) | {} | {} - {} |".format(*map(one, r.loc["extra_bad_reviews_per_product"])),
         "| Returns avoided per product | {} | {} - {} |".format(*map(whole, r.loc["returns_avoided_per_product"])),
         "| Money saved per flagged product | {} | {} - {} |".format(*map(dollars, r.loc["money_saved_per_product"])),
-        "| **Money saved per year, 5 departments** ({} flagged products) | **{}** | **{} - {}** |".format(
-            whole(r.loc["flagged_products_per_year", "median"]), *map(dollars, r.loc["money_saved_per_year_5_departments"])),
+        "| **Money saved per year, {} departments** ({} flagged products) | **{}** | **{} - {}** |".format(
+            n_depts, whole(r.loc["flagged_products_per_year", "median"]),
+            *map(dollars, r.loc["money_saved_per_year_all_departments"])),
         "",
         "**How:** extra bad reviews x share a fix prevents x share of the 90 days after the fix lands / share of unhappy "
         "buyers who write a review x share who return x the product's price x cost of a return.",
@@ -206,10 +208,11 @@ def main():
         f"Prices are each product's own (missing: department median). Flagged products per year: {per_year_sample} "
         f"first alerts in {a.year}" + (f", scaled up from the sample ({a.product_share:g} of products)." if a.product_share < 1 else "."),
         "",
-        f"**Biggest drivers of the range:** {top3}. The measured one will narrow on the full data; the others need "
-        "outside information.",
+        f"**Biggest drivers of the range:** {top3}. "
+        + ("The measured one will narrow on the full data; the others need outside information."
+           if a.product_share < 1 else "The measured one comes from the full data; the others need outside information."),
         "",
-        "**Not included:** lost sales from the lower rating, problems lasting past 90 days (on the sample the 1-2 star "
+        "**Not included:** lost sales from the lower rating, problems lasting past 90 days (the 1-2 star "
         "share doesn't fade by itself), safety costs, and the cost of the fix.",
         "",
         "Sources: [NRF / Appriss Retail 2023](https://nrf.com/research/2023-consumer-returns-retail-industry), "

@@ -55,12 +55,17 @@ def mark_problems(reviews: DataFrame, cfg: AlertConfig, labeled: DataFrame = Non
         return r.select("parent_asin", "department", "review_date", "rating",
                         F.col("is_negative").alias("is_problem"))
     r = r.select("review_id", "parent_asin", "department", "review_date", "rating")
-    r = r.join(labeled.select("review_id", "complaint_type"), "review_id", "left")
+    # reviews_labeled only holds 1-2 star reviews, so only those need the join;
+    # 3-5 star reviews are never a problem. Same result as joining every review,
+    # but the full data joins about 60M rows instead of 380M.
+    bad = r.filter(F.col("rating") <= 2).join(labeled.select("review_id", "complaint_type"), "review_id", "left")
     is_problem = F.coalesce(F.col("complaint_type").isin(list(cfg.problem_types)), F.lit(False))
-    return r.select("parent_asin", "department", "review_date", "rating", is_problem.alias("is_problem"))
+    cols = ["parent_asin", "department", "review_date", "rating"]
+    return (bad.select(*cols, is_problem.alias("is_problem"))
+            .unionByName(r.filter(~(F.col("rating") <= 2)).select(*cols, F.lit(False).alias("is_problem"))))
 
 
-def department_normal(day_counts: DataFrame, cfg: AlertConfig) -> DataFrame:
+def department_normal(day_counts: DataFrame, cfg: AlertConfig, max_day=None) -> DataFrame:
     """Department's normal problem share for every calendar day, from earlier days only.
 
     Share over the previous cfg.dept_normal_days days (not counting today). When
@@ -69,7 +74,8 @@ def department_normal(day_counts: DataFrame, cfg: AlertConfig) -> DataFrame:
     """
     dept_day = day_counts.groupBy("department", "day").agg(
         F.sum("n_day").alias("n"), F.sum("p_day").alias("p"))
-    max_day = dept_day.agg(F.max("day")).first()[0]
+    if max_day is None:
+        max_day = dept_day.agg(F.max("day")).first()[0]
     calendar = (dept_day.groupBy("department").agg(F.min("day").alias("d0"))
                 .select("department", F.explode(F.sequence("d0", F.lit(max_day))).alias("day")))
     dense = calendar.join(dept_day, ["department", "day"], "left").fillna(0, ["n", "p"])
@@ -98,7 +104,9 @@ def build(reviews: DataFrame, cfg: AlertConfig = DEFAULT, labeled: DataFrame = N
 
     # 2. Add a zero row on the day each review day leaves the window (day + W),
     #    up to the last day in the data, so the counts drop back when it does.
-    last_day = day_counts.agg(F.max("day")).first()[0]
+    #    (The last day comes from the review dates alone, so the join above is not run an extra time.)
+    last_day = (reviews.filter(F.col("department") != PRACTICE_DEPT)
+                .agg(F.expr("unix_date(max(review_date))")).first()[0])
     drop_out = (day_counts.select("parent_asin", "department", (F.col("day") + W).alias("day"))
                 .filter(F.col("day") <= last_day)
                 .withColumn("n_day", F.lit(0)).withColumn("p_day", F.lit(0))
@@ -123,7 +131,10 @@ def build(reviews: DataFrame, cfg: AlertConfig = DEFAULT, labeled: DataFrame = N
 
     # 4. Baseline = the higher of the department normal and the product's own
     #    share before the window (only with enough older reviews).
-    days = days.join(department_normal(days.filter(F.col("n_day") > 0), cfg), ["department", "day"], "left")
+    #    The days with reviews are exactly day_counts, so the normal is built from it directly.
+    #    It is small (departments x days), so it is broadcast instead of shuffled.
+    normal = department_normal(day_counts, cfg, max_day=last_day)
+    days = days.join(F.broadcast(normal), ["department", "day"], "left")
     hist_n = F.col("n_total") - F.col("n_win")
     hist_p = F.col("p_total") - F.col("p_win")
     days = (days

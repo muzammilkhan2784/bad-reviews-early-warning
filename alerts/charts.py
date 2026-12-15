@@ -191,6 +191,38 @@ def chart_by_department():
     save(fig, "backtest_by_department.png")
 
 
+# ---- 4b. the full-data run (15 departments) -----------------------------------
+def chart_full_run():
+    """alerts/results/full_run/ holds the same backtest on all 380M clean reviews."""
+    d = pd.read_csv(os.path.join(RESULTS, "full_run", "backtest_by_department.csv"))
+    order = d[d.rule == RULES[0]].set_index("department")["lift_vs_random"].sort_values().index.tolist()
+    fig, ax = plt.subplots(figsize=(8, 6.4))
+    marks = {RULES[2]: dict(s=110, facecolor="none", edgecolor=RANDOM, linewidth=2, zorder=3),
+             RULES[1]: dict(s=48, color=STAR, marker="D", edgecolor="white", linewidth=1, zorder=4),
+             RULES[0]: dict(s=70, color=OURS, edgecolor="white", linewidth=1.5, zorder=5)}
+    for y, dep in enumerate(order):
+        hit = d[d.department == dep].set_index("rule")["hit_rate_%"]
+        ax.plot([hit.min(), hit.max()], [y, y], color=GRID, lw=3, zorder=1)
+        for rule, style in marks.items():
+            ax.scatter(hit[rule], y, **style)
+        lift = d[(d.department == dep) & (d.rule == RULES[0])]["lift_vs_random"].iloc[0]
+        ax.text(hit.max() + 0.8, y, f"{lift:.2f}x", va="center", fontsize=9, color=INK)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([NICE.get(x, x.replace("_and_", " & ").replace("_", " ")) for x in order])
+    ax.set_xlim(0, 26)
+    ax.set_xlabel("flags followed by a rating fall within a year (%)")
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    for rule in RULES:
+        ax.scatter([], [], label=RULE_LABEL[rule], **{k: v for k, v in marks[rule].items() if k != "zorder"})
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=9, borderaxespad=0.3)
+    ax.set_title("On the full data, the alert is above a random day in all 15 departments", pad=46)
+    ax.text(0, 1.09, "Number = how many times the random-day rate. Beauty and Clothing are barely above it.",
+            transform=ax.transAxes, color=MUTED, fontsize=9)
+    fig.savefig(os.path.join(CHARTS, "full_backtest_15_departments.png"))
+    plt.close(fig)
+
+
 # ---- 5. what pulls Clothing ratings down --------------------------------------
 def chart_clothing_mix():
     r = pd.read_parquet(os.path.join(ROOT, "reviews_sample"),
@@ -370,6 +402,7 @@ if __name__ == "__main__":
     chart_rating_at_flag()
     chart_lead_time()
     chart_by_department()
+    chart_full_run()
     chart_clothing_mix()
     chart_example()
     chart_control_treatment()

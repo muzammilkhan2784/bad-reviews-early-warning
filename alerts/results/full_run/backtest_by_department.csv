@@ -1,0 +1,46 @@
+problem,window_days,department,rule,flagged_products,with_full_year_after,hit_rate_%,hit_rate_95ci,lift_vs_random,median_lead_days,bad_reviews_flag_to_fall_median,bad_reviews_flag_to_fall_total,bad_reviews_90d_after_flag_median,median_rating_at_flag,already_dropped_when_flagged_%,catchable_rating_drops,drops_flagged_early_%,drops_median_warning_days
+defect+safety,30,Appliances,problem-share alert,1275,1159,21.8,19.5-24.3,1.7,92.0,13.0,5213,6.0,4.14,45.8,1452.0,23.1,53.0
+defect+safety,30,Appliances,star-only rule,1072,941,19.6,17.1-22.2,1.52,90.5,14.0,4583,7.0,3.91,59.0,1452.0,13.9,72.0
+defect+safety,30,Appliances,random eligible day,4070,3328,12.9,11.8-14.0,1.0,128.5,6.0,6134,2.0,4.42,28.5,,,
+defect+safety,30,Automotive,problem-share alert,7378,6786,16.0,15.2-16.9,1.49,96.0,12.0,21194,6.0,4.05,47.1,8529.0,18.5,57.0
+defect+safety,30,Automotive,star-only rule,6924,6269,15.8,14.9-16.7,1.47,97.0,13.0,19220,6.0,3.8,57.0,8529.0,14.0,53.0
+defect+safety,30,Automotive,random eligible day,28000,22452,10.8,10.4-11.2,1.0,108.0,5.0,23568,2.0,4.41,27.6,,,
+defect+safety,30,Baby_Products,problem-share alert,3248,3064,16.8,15.5-18.2,1.48,93.5,13.0,9772,6.0,4.11,43.5,3825.0,19.1,54.0
+defect+safety,30,Baby_Products,star-only rule,2868,2690,14.0,12.8-15.4,1.23,101.5,14.0,7598,6.0,3.86,57.6,3825.0,11.8,52.0
+defect+safety,30,Baby_Products,random eligible day,13213,10666,11.4,10.8-12.0,1.0,115.0,4.0,10491,1.0,4.46,24.1,,,
+defect+safety,30,Beauty_and_Personal_Care,problem-share alert,11074,9746,16.0,15.3-16.7,1.06,106.0,16.0,42681,8.0,4.05,52.9,19580.0,11.7,50.0
+defect+safety,30,Beauty_and_Personal_Care,star-only rule,15715,13708,16.8,16.2-17.4,1.12,86.0,13.0,51010,7.0,3.81,57.0,19580.0,14.0,50.0
+defect+safety,30,Beauty_and_Personal_Care,random eligible day,61754,44568,15.1,14.7-15.4,1.0,95.0,4.0,62676,2.0,4.35,25.8,,,
+defect+safety,30,Cell_Phones_and_Accessories,problem-share alert,23548,21985,22.9,22.3-23.4,1.25,62.5,10.0,93768,8.0,3.81,34.6,25865.0,23.6,45.0
+defect+safety,30,Cell_Phones_and_Accessories,star-only rule,21883,20301,19.8,19.3-20.4,1.09,57.0,11.0,78668,8.0,3.5,41.1,25865.0,16.0,47.0
+defect+safety,30,Cell_Phones_and_Accessories,random eligible day,62658,53946,18.3,17.9-18.6,1.0,84.5,5.0,105323,3.0,4.22,22.7,,,
+defect+safety,30,Clothing_Shoes_and_Jewelry,problem-share alert,22184,20152,9.2,8.8-9.6,1.07,101.5,14.0,40843,7.0,4.13,48.4,41245.0,9.3,49.0
+defect+safety,30,Clothing_Shoes_and_Jewelry,star-only rule,28313,24721,10.1,9.7-10.5,1.17,85.0,13.0,49336,6.0,3.85,56.0,41245.0,9.9,49.0
+defect+safety,30,Clothing_Shoes_and_Jewelry,random eligible day,139683,104981,8.7,8.5-8.8,1.0,98.0,4.0,76266,1.0,4.36,24.0,,,
+defect+safety,30,Electronics,problem-share alert,34638,32295,20.6,20.1-21.0,1.29,86.0,11.0,133839,7.0,3.98,41.3,38021.0,24.7,53.0
+defect+safety,30,Electronics,star-only rule,29530,27198,17.8,17.3-18.2,1.12,84.0,13.0,105887,7.0,3.74,52.3,38021.0,15.3,55.0
+defect+safety,30,Electronics,random eligible day,95557,80268,15.9,15.7-16.2,1.0,100.0,5.0,143213,3.0,4.29,27.1,,,
+defect+safety,30,Health_and_Household,problem-share alert,10655,9476,16.5,15.8-17.3,1.22,93.0,14.0,42199,8.0,4.12,49.9,18700.0,12.1,51.0
+defect+safety,30,Health_and_Household,star-only rule,14526,12737,15.8,15.2-16.5,1.17,77.0,13.0,46825,7.0,3.86,56.6,18700.0,13.1,46.0
+defect+safety,30,Health_and_Household,random eligible day,59763,44750,13.5,13.2-13.8,1.0,98.0,4.0,55409,2.0,4.41,25.4,,,
+defect+safety,30,Home_and_Kitchen,problem-share alert,39520,35495,19.8,19.4-20.2,1.45,82.0,11.0,145560,6.0,4.04,44.1,50639.0,19.0,51.0
+defect+safety,30,Home_and_Kitchen,star-only rule,38427,33873,17.8,17.4-18.2,1.3,76.0,12.0,125232,7.0,3.78,54.6,50639.0,13.3,52.0
+defect+safety,30,Home_and_Kitchen,random eligible day,166285,124686,13.7,13.5-13.8,1.0,98.0,4.0,162852,1.0,4.43,22.8,,,
+defect+safety,30,Office_Products,problem-share alert,6270,5756,20.3,19.3-21.4,1.71,100.0,13.0,25633,7.0,4.05,47.8,8562.0,16.5,60.0
+defect+safety,30,Office_Products,star-only rule,6355,5744,19.9,18.9-20.9,1.68,95.0,13.0,25890,7.0,3.81,58.3,8562.0,12.6,51.0
+defect+safety,30,Office_Products,random eligible day,32383,25182,11.8,11.4-12.2,1.0,106.0,4.0,32262,1.0,4.51,20.4,,,
+defect+safety,30,Patio_Lawn_and_Garden,problem-share alert,14574,13341,22.3,21.6-23.0,1.62,58.0,10.0,49223,6.0,3.88,43.7,14992.0,23.0,41.0
+defect+safety,30,Patio_Lawn_and_Garden,star-only rule,14858,13481,20.9,20.3-21.6,1.52,57.0,11.0,51892,7.0,3.62,51.1,14992.0,18.6,44.0
+defect+safety,30,Patio_Lawn_and_Garden,random eligible day,45914,36552,13.8,13.4-14.1,1.0,90.0,5.0,52942,2.0,4.32,27.4,,,
+defect+safety,30,Pet_Supplies,problem-share alert,10398,9348,19.3,18.5-20.1,1.49,77.0,12.0,38450,7.0,3.98,45.0,11907.0,20.8,51.0
+defect+safety,30,Pet_Supplies,star-only rule,10747,9604,16.9,16.2-17.7,1.3,76.0,12.0,33972,7.0,3.76,54.2,11907.0,16.8,52.0
+defect+safety,30,Pet_Supplies,random eligible day,34187,25850,13.0,12.6-13.4,1.0,88.0,4.0,35669,2.0,4.31,29.9,,,
+defect+safety,30,Sports_and_Outdoors,problem-share alert,10193,9602,16.4,15.6-17.1,1.41,76.0,10.0,25998,5.0,4.11,44.8,12099.0,19.2,52.0
+defect+safety,30,Sports_and_Outdoors,star-only rule,8549,7917,15.3,14.5-16.1,1.32,71.5,12.0,21860,6.0,3.83,56.7,12099.0,12.1,51.0
+defect+safety,30,Sports_and_Outdoors,random eligible day,41433,33757,11.6,11.3-12.0,1.0,104.0,4.0,30680,1.0,4.44,23.1,,,
+defect+safety,30,Tools_and_Home_Improvement,problem-share alert,18506,16766,19.8,19.2-20.4,1.35,91.0,12.0,64267,6.0,4.08,43.9,20988.0,22.0,54.0
+defect+safety,30,Tools_and_Home_Improvement,star-only rule,15288,13670,18.8,18.1-19.4,1.28,84.0,13.0,53186,7.0,3.81,56.9,20988.0,12.9,53.0
+defect+safety,30,Tools_and_Home_Improvement,random eligible day,64065,47212,14.7,14.4-15.0,1.0,107.0,4.0,70318,2.0,4.41,24.7,,,
+defect+safety,30,Toys_and_Games,problem-share alert,11944,10891,20.7,19.9-21.4,1.87,54.0,9.0,31405,5.0,3.87,37.9,13113.0,22.1,45.0
+defect+safety,30,Toys_and_Games,star-only rule,11862,10684,19.1,18.4-19.9,1.73,57.0,10.0,33110,6.0,3.54,46.0,13113.0,17.0,45.0
+defect+safety,30,Toys_and_Games,random eligible day,53306,41981,11.0,10.7-11.3,1.0,92.0,4.0,39190,1.0,4.45,18.6,,,

@@ -1,0 +1,6 @@
+input=hdfs or local: clean/reviews
+labeled=hdfs or local: out/reviews_labeled
+data_end=2023-09-14
+runs=[('defect+safety', 30)]
+alert rule={'window_days': 30, 'min_reviews': 10, 'min_problems': 3, 'ratio': 2.0, 'min_history': 20, 'dept_normal_days': 365, 'dept_min_reviews': 100, 'problem_types': ('defect', 'safety')} (window varies)
+backtest={'drop_stars': 0.3, 'rating_min_reviews': 20, 'horizon_days': 365, 'after_days': 90, 'random_draws': 1, 'seed': 7}
