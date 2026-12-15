@@ -82,7 +82,7 @@ One row per flagged product.
 | main_problem | The main complaint type |
 | failed_part | The part that fails most |
 | failure_bucket | When it usually fails |
-| recommendation | Short AI-written tip for the seller |
+| recommendation | What buyers report and what to fix, written by rules from the product's reviews |
 
 ## Working without waiting
 

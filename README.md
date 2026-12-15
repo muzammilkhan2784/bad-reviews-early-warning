@@ -11,7 +11,8 @@ Star ratings react slowly. This system reads the review text, picks out real
 quality problems (defect and safety complaints), and raises an alert when a
 product's share of those problems jumps, before the average rating drops.
 For each flagged product it shows what fails, when it fails, and who should
-fix it (the seller or Amazon).
+fix it (the seller or Amazon), with a "What to fix" card that rules build from
+the product's own reviews. No AI service is needed to run any of it.
 
 ## Data
 
@@ -19,6 +20,7 @@ Amazon Reviews 2023 (McAuley Lab, UCSD): https://amazon-reviews-2023.github.io/
 
 Five departments: Electronics, Home_and_Kitchen, Clothing_Shoes_and_Jewelry,
 Toys_and_Games, Beauty_and_Personal_Care. All_Beauty is the small practice set.
+After the presentation we added ten more departments for the full-data alert test.
 
 Raw and clean data live on the NYU Dataproc cluster (HDFS). A small sample is
 on the team's shared Drive.
@@ -47,14 +49,16 @@ last 30 days and its problem share is at least 2x its usual share.
 
 ## Results so far
 
-The cleaning ran on the full data. The numbers below the first row are from the team sample
-(0.3% of products, every review for each), so read them as first results.
+Cleaning and the main alert test ran on the full data. The other rows are from the team sample
+(0.3% of products, every review for each), so read those as first results.
 
 | Part | Result |
 |---|---|
 | Cleaning (full data) | 217.5M raw reviews -> 214.9M clean, 14.5M products, about 3 hours on NYU Dataproc. Parquet is 7x faster to query than the raw JSON. |
+| **Alerts (full data, 15 departments)** | 380.2M clean reviews, 24.0M products, 225,405 flagged. **18.8%** of alerts are followed by a 0.3-star rating fall within a year, 1.4x a random day (13.2%) and better than a star-only rule (17.0%); the 95% ranges do not overlap. Strongest in Toys (1.9x). Beauty and Clothing are barely above chance. Tables in [`alerts/results/full_run`](alerts/results/full_run). |
 | Classifier | Quality problem or not: precision 0.79, recall 0.66, F1 0.72 (word lists alone, 135 hand-labelled test reviews; 0.73 with the Spark ML hybrid). Exact match over 10 types: 0.60. The first version of the word lists scored F1 0.59 and put 45.5% of bad reviews in "other"; the wider lists put 38.2% there. Labeller agreement 0.83 (kappa 0.79). |
-| Alerts | 362 flagged products. 19.8% are followed by a 0.3-star rating fall within a year, 1.8x a random day (11.1%). Alerts fire at a median 4.00 stars; a star-only rule fires at 3.74 and about 4 weeks later. The edge over the star-only rule on hit rate is not proven on the sample. |
+| Alerts (sample) | 362 flagged products. 19.8% are followed by a 0.3-star rating fall within a year, 1.8x a random day (11.1%). Alerts fire at a median 4.00 stars; a star-only rule fires at 3.74 and about 4 weeks later. The sample was too small to prove the edge over the star-only rule, and the full data corrects two of these numbers: 1.4x, not 1.8x, and about 5 days of extra warning, not 4 weeks. |
+| What to fix cards | Made by rules during the import, and for new products when a live alert is opened. All 362 flagged products pass the automatic check; so do 1,639 products that were never flagged (225 of those get a general card). |
 | Control vs treatment | Flagged products keep almost twice the 1-2 star share of matched products for the next 90 days, and lose 0.06 stars vs 0.01. |
 | Money (rough) | About $41 in avoided returns per flagged product, $716K a year across 5 departments (80% range $289K to $1.6M). Assumptions in `alerts/results/money_estimate.md`. |
 | Streaming | 17,033 Beauty reviews replayed through Kafka: 32 alerts on 15 products, identical to a plain Python run and to the batch table. |
@@ -73,6 +77,7 @@ The cleaning ran on the full data. The numbers below the first row are from the 
 | vector/ | Embeddings, Milvus, seller tips |
 | api/ | FastAPI backend |
 | dashboard/ | React + Plotly dashboard |
+| demo-dashboard/ | The dashboard shown in the class demo, with a replay button (port 8091) |
 | docs/ | Shared column list, data notes, charts, dashboard screenshots, report, presentation |
 
 ## Shared column list
@@ -95,7 +100,7 @@ model download and indexing job finish. Use [the recall view](http://localhost:8
 to download its match table.
 
 See [dashboard setup and data import](api/README.md) for the Kafka replay connection,
-the four real input tables, the CPSC recall check, and the complaint evidence export.
+the real input tables, the CPSC recall check, and the complaint evidence export.
 
 ## Run the cleaning job (on the cluster)
 
@@ -114,13 +119,26 @@ python alerts/product_daily.py --input reviews_sample --labeled data/reviews_lab
 
 # 2. Dashboard with the real tables
 mkdir -p data/reviews_clean && cp reviews_sample/*.parquet data/reviews_clean/
-cp classify/results/action_cards.csv data/action_cards.csv
 docker compose up --build -d
 docker compose exec api python -m api.import_results --reviews-clean /data/reviews_clean \
-  --reviews-labeled /data/reviews_labeled --product-daily /data/product_daily --action-cards /data/action_cards.csv
+  --reviews-labeled /data/reviews_labeled --product-daily /data/product_daily
+# The import also makes the "What to fix" card for every flagged product.
+# Then refresh the two parts that depend on the import:
+docker compose run --rm vector-index python -m vector.search index --reviews-clean /data/reviews_clean --reviews-labeled /data/reviews_labeled
+docker compose exec api python -m api.recalls --reviews-clean /data/reviews_clean --start 2015-01-01 --end 2023-12-31 --output /data/recall_matches.csv
 
 # 3. Live demo (see streaming/README.md), then point the dashboard at it
 LIVE_MONGO_URI=mongodb://host.docker.internal:27017 docker compose up -d api
+
+# 4. Optional: the dashboard from the class demo, on http://localhost:8091
+cd demo-dashboard && SAMPLE_PATH=/path/to/reviews_sample docker compose up -d --build
+```
+
+## Tests
+
+```bash
+python classify/test_rules.py      # 184 cases for the complaint labels
+python classify/test_symptoms.py   # 32 cases for the failure rules behind the cards
 ```
 
 ## Report and presentation

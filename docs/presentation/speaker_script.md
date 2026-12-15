@@ -157,11 +157,11 @@ Below it is the list of all 362 flagged products, and for each one what happened
 
 When you open a flagged product you see its story in one chart.
 
-This is a TCL TV. The black line on top is the star rating shoppers saw. The orange bars below are days when complaints were above the alert line.
+This is a TCL TV. The blue line on top is its average star rating over the last 30 days. The red line below is the share of reviews in the last 30 days that say it broke or is unsafe.
 
-We flagged it on 21 October 2019 at 3.83 stars. The rating fell to 3.53 about 47 days later. That orange band is the warning time.
+The dotted line is our alert, on 21 October 2019, when the overall rating was 3.83 stars. About 47 days later it had fallen to 3.53.
 
-On the right is what to fix: the part that failed, here the screen, who should fix it, here the seller, and a short tip with a real buyer quote.
+On the right is what to fix: the part that failed, here the screen, who should fix it, here the seller, and the steps to take, with a real buyer quote. Rules make this card from the product's own reviews.
 
 Below that we show similar complaints. We turn reviews into vectors with MiniLM and search them in Milvus, so the seller can read the evidence.
 
