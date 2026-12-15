@@ -1,0 +1,36 @@
+# The "Review Signal" dashboard shown in the class demo and on slides 11 and 12,
+# plus a replay button. It reads the same API as ../dashboard and joins two stacks
+# that must already be running:
+#   ../streaming:  docker compose up -d
+#   repo root:     LIVE_MONGO_URI=mongodb://host.docker.internal:27017 docker compose up -d
+# Then, with SAMPLE_PATH set to the team sample (file or folder):
+#   SAMPLE_PATH=/path/to/reviews_sample docker compose up -d --build   ->  http://localhost:8091
+# The replay button restarts the Spark container, so it mounts the Docker socket: local use only.
+name: bad-reviews-full
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "127.0.0.1:8091:80"
+    restart: unless-stopped
+    networks: [app]
+
+  replay-control:
+    build: ./control
+    restart: unless-stopped
+    volumes:
+      - ../streaming:/app:ro
+      - ${SAMPLE_PATH:-../reviews_sample}:/data/reviews_sample.parquet:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [app, stream]
+
+networks:
+  app:
+    name: bad-reviews-dashboard_default
+    external: true
+  stream:
+    name: bad-reviews-stream_default
+    external: true
