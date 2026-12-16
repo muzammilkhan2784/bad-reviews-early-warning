@@ -20,7 +20,7 @@ What fixing a flagged product at alert time could save in **returns** over the 9
 | Days from the alert until fixed units reach buyers | 60 days | 30 days | 14 days | Assumption (no source) |
 | Share of unhappy buyers who write a review | 10% | 5% | 2% | No source found; surveys overstate it |
 | Share of unhappy buyers who return the item | 30% | 50% | 70% | Assumption (no source) |
-| Cost of one return as a share of the item price | 20% | 27% | 30% | Appriss 30%, Optoro 27%, Eightx floor 21% |
+| Cost of one return as a share of the item price | 20% | 27% | 30% | Optoro 27%, Pitney Bowes 21% (both quoted by Eightx); 30% is our own |
 
 Prices are each product's own (missing: department median). Flagged products per year: 53 first alerts in 2022, scaled up from the sample (0.003 of products).
 

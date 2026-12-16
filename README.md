@@ -14,6 +14,33 @@ For each flagged product it shows what fails, when it fails, and who should
 fix it (the seller or Amazon), with a "What to fix" card that rules build from
 the product's own reviews. No AI service is needed to run any of it.
 
+## Dashboard
+
+These are real screenshots, showing the 0.3% team sample.
+
+**The main finding.** On the sample, an alert is 1.8 times as likely as a random day to be followed by a
+rating fall. On the full data it is 1.4 times (see [Results](#results-so-far)).
+
+![First page of the dashboard: after an alert the rating falls 19.8% of the time, on a random day 11.1%](docs/screenshots/01-department-overview.png)
+
+**One flagged product.** Our alert fired 47 days before this TV's rating fell.
+
+![Product page of a TCL TV with its rating and problem share over time](docs/screenshots/05a-product-top.png)
+
+**What to fix.** Rules write this card from the product's own reviews. No AI is used.
+
+![What to fix card: the part that failed, who should fix it, steps and a buyer quote](docs/screenshots/05b-product-card.png)
+
+**Live replay.** Alerts appear as reviews arrive through Kafka and Spark.
+
+![Live feed of alerts, each with its problem share and a buyer quote](docs/screenshots/06-live-alert-feed.png)
+
+| Which department has the most problems | When products break |
+|---|---|
+| ![Heatmap of problem share by department and month](docs/screenshots/02-monthly-heatmap.png) | ![Bars of failure timing by department](docs/screenshots/03-failure-timing.png) |
+| **All flagged products** | **Similar complaints, found by meaning** |
+| ![List of flagged products](docs/screenshots/04-flagged-products.png) | ![Six similar complaints about the TV](docs/screenshots/05c-similar-complaints.png) |
+
 ## Data
 
 Amazon Reviews 2023 (McAuley Lab, UCSD): https://amazon-reviews-2023.github.io/
@@ -84,7 +111,7 @@ Cleaning and the main alert test ran on the full data. The other rows are from t
 
 See [docs/columns.md](docs/columns.md). Everyone codes against these names.
 
-## Dashboard and API
+## Run the dashboard and API
 
 From the repo root, start the dashboard, FastAPI, MongoDB, and Milvus:
 
@@ -145,4 +172,4 @@ python classify/test_symptoms.py   # 32 cases for the failure rules behind the c
 
 The project report (PDF and Word) is in [docs/report](docs/report).
 Slides and the speaker script are in [docs/presentation](docs/presentation).
-Dashboard screenshots (real sample data) are in [docs/screenshots](docs/screenshots).
+All dashboard screenshots are in [docs/screenshots](docs/screenshots).

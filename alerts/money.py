@@ -45,8 +45,8 @@ ASSUMPTIONS = {
                     "Assumption, no source. For context: 17.6% of all online sales are returned "
                     "(NRF / Appriss Retail 2023)."),
     "return_cost": (0.20, 0.27, 0.30, "cost of one return as a share of the item price",
-                    "Industry estimates cluster at 20-30%: 30% (Appriss Retail), 27% (Optoro; Eightx's suggested "
-                    "central case), 21% (Eightx's suggested floor). Apparel can be higher (one estimate: 66%), and "
+                    "Published estimates: 27% (Optoro) and 21% (Pitney Bowes), both quoted by Eightx. The 30% high "
+                    "value is our own. Apparel can be higher (one estimate: 66%), and "
                     "defective items often can't be resold, so this is on the low side."),
 }
 
@@ -169,7 +169,7 @@ def main():
         "fix_lag_days": "Assumption (no source)",
         "review_rate": "No source found; surveys overstate it",
         "return_rate": "Assumption (no source)",
-        "return_cost": "Appriss 30%, Optoro 27%, Eightx floor 21%",
+        "return_cost": "Optoro 27%, Pitney Bowes 21% (both quoted by Eightx); 30% is our own",
     }
     top3 = ", ".join(name.split(" (")[0].lower() for name, _, _ in sens[:3])
     lines = [
